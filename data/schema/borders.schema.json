@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bssr-map.local/schema/borders.schema.json",
+  "title": "BSSR Historical Borders Topology (1919-1939)",
+  "type": "object",
+  "required": ["type", "transform", "arcs", "objects", "stages"],
+  "properties": {
+    "type": { "type": "string", "const": "Topology" },
+    "transform": {
+      "type": "object",
+      "required": ["scale", "translate"],
+      "properties": {
+        "scale": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+        "translate": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+      }
+    },
+    "arcs": { "type": "array", "minItems": 1 },
+    "objects": {
+      "type": "object",
+      "required": ["borders"],
+      "properties": {
+        "borders": {
+          "type": "object",
+          "required": ["type", "geometries"],
+          "properties": {
+            "type": { "type": "string", "const": "GeometryCollection" },
+            "geometries": {
+              "type": "array",
+              "minItems": 7,
+              "items": {
+                "type": "object",
+                "required": ["type", "arcs", "properties"],
+                "properties": {
+                  "type": { "type": "string", "enum": ["Polygon", "MultiPolygon"] },
+                  "properties": {
+                    "type": "object",
+                    "required": ["geometry_id"],
+                    "properties": { "geometry_id": { "type": "string" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "required": [
+          "stage_id",
+          "title",
+          "valid_from",
+          "valid_to",
+          "geometry_id",
+          "line_style",
+          "legal_act",
+          "description",
+          "sources"
+        ],
+        "properties": {
+          "stage_id": { "type": "string", "pattern": "^BR-19\\d{2}-\\d{2}$" },
+          "title": { "type": "string", "minLength": 3 },
+          "valid_from": { "type": "string", "pattern": "^19(19|2\\d|3\\d)-\\d{2}-\\d{2}$" },
+          "valid_to": { "type": "string", "pattern": "^19(19|2\\d|3\\d)-\\d{2}-\\d{2}$" },
+          "geometry_id": { "type": ["string", "null"] },
+          "line_style": { "type": "string", "enum": ["dashed", "solid"] },
+          "area_km2": { "type": ["integer", "number", "null"] },
+          "population_est": { "type": ["integer", "number", "null"] },
+          "legal_act": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 10 },
+          "no_border_reason": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "title": { "type": "string", "minLength": 1 },
+                "url": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

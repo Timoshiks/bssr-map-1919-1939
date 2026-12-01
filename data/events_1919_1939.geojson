@@ -1,0 +1,3943 @@
+{
+  "type": "FeatureCollection",
+  "name": "belarus_historical_events_1919_1939",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "EV-1919-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.0453,
+          54.7826
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-01",
+        "date": "1919-01-01",
+        "year": 1919,
+        "title": "Провозглашение Социалистической Советской Республики Белоруссии (ССРБ)",
+        "category": "политика и государственность",
+        "location_name": "Смоленск",
+        "region_historical": "Смоленская губерния (временный центр провозглашения ССРБ)",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Обнародован Манифест Временного рабоче-крестьянского советского правительства Белоруссии во главе с Д. Жилуновичем о создании ССРБ.",
+        "primary_image": "events/EV-1919-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7416,
+        "article_words": 1041,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-02",
+        "date": "1919-01-05",
+        "year": 1919,
+        "title": "Переезд правительства ССРБ в Минск и объявление Минска столицей",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "ССРБ (Минская губерния)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Временное рабоче-крестьянское правительство ССРБ переехало из Смоленска в Минск, ставший столицей советской республики.",
+        "primary_image": "events/EV-1919-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7060,
+        "article_words": 1013,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D0%BD%D1%81%D0%BA"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-03",
+        "date": "1919-01-16",
+        "year": 1919,
+        "title": "Передача Витебской, Могилёвской и Смоленской губерний из ССРБ в РСФСР",
+        "category": "границы и административное деление",
+        "location_name": "Минск",
+        "region_historical": "ССРБ / РСФСР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Пленум ЦК РКП(б) принял решение об изъятии Витебской, Могилёвской и Смоленской губерний из ССРБ; в республике остались Минская и Гродненская губернии.",
+        "primary_image": "events/EV-1919-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7175,
+        "article_words": 1042,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-04",
+        "date": "1919-02-02",
+        "year": 1919,
+        "title": "I Всебелорусский съезд Советов и принятие первой Конституции ССРБ",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "ССРБ",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "2–3 февраля в Минске прошёл I Всебелорусский съезд Советов, принявший первую Конституцию ССРБ и утвердивший её герб и флаг.",
+        "primary_image": "events/EV-1919-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6821,
+        "article_words": 1009,
+        "source_article_url": "https://be.wikipedia.org/wiki/I_%D0%A3%D1%81%D0%B5%D0%B1%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%BA%D1%96_%D0%B7%E2%80%99%D0%B5%D0%B7%D0%B4_%D0%A1%D0%B0%D0%B2%D0%B5%D1%82%D0%B0%D1%9E"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-05",
+        "date": "1919-02-27",
+        "year": 1919,
+        "title": "Образование Литовско-Белорусской ССР (Литбел)",
+        "category": "политика и государственность",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Литовско-Белорусская ССР",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "На объединённом заседании ЦИК Литовской ССР и ЦИК ССРБ в Вильно провозглашено создание ССР Литвы и Белоруссии (Литбел) со столицей в Вильно.",
+        "primary_image": "events/EV-1919-05/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7936,
+        "article_words": 1158,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%BE-%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.3167,
+          53.0868
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-06",
+        "date": "1919-03-01",
+        "year": 1919,
+        "title": "Слонимский инцидент и обострение боёв в начале советско-польской войны",
+        "category": "военные события",
+        "location_name": "Слоним",
+        "region_historical": "Литбел (Гродненская губерния)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Начало активных столкновений польских войск генерала А. Листовского с частями Красной Армии в районе Слонима и Пинска.",
+        "primary_image": "events/EV-1919-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7577,
+        "article_words": 1012,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE-%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9878,
+          52.4412
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-07",
+        "date": "1919-03-24",
+        "year": 1919,
+        "title": "Стрекопытовский мятеж в Гомеле",
+        "category": "военные события",
+        "location_name": "Гомель",
+        "region_historical": "РСФСР (Гомельский уезд)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Восстание мобилизованных красноармейцев 67-го и 68-го полков под руководством штабс-капитана В. Стрекопытова, подавленное 29 марта частями РККА.",
+        "primary_image": "events/EV-1919-07/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-07/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8085,
+        "article_words": 1214,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%B5%D0%BA%D0%BE%D0%BF%D1%8B%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D1%8F%D1%82%D0%B5%D0%B6"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-08",
+        "date": "1919-04-19",
+        "year": 1919,
+        "title": "Занятие Вильно польскими войсками; отступление правительства Литбел в Минск",
+        "category": "военные события",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Литбел / Польская администрация",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Польские части заняли Вильно; руководство Литбела эвакуировалось в Минск, а летом прекратило фактическое существование.",
+        "primary_image": "events/EV-1919-08/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-08/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7011,
+        "article_words": 946,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F_(1919)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.8131,
+          53.6694
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-09",
+        "date": "1919-04-28",
+        "year": 1919,
+        "title": "Установление польской администрации в Гродно и передача власти Гродненскому округу ZCZW",
+        "category": "границы и административное деление",
+        "location_name": "Гродно",
+        "region_historical": "Гражданское управление восточных земель (ZCZW)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "После ухода немецкого гарнизона город перешёл под контроль польских войск и включён в Гражданское управление восточных земель.",
+        "primary_image": "events/EV-1919-09/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-09/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7507,
+        "article_words": 1041,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%BE%D0%B4%D0%BD%D0%BE"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9878,
+          52.4412
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-13",
+        "date": "1919-06-01",
+        "year": 1919,
+        "title": "Образование Гомельской губернии в составе РСФСР и её хозяйственное размежевание",
+        "category": "границы и административное деление",
+        "location_name": "Гомель",
+        "region_historical": "Гомельская губерния (РСФСР)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Из уездов бывшей Могилёвской, Черниговской и Минской губерний сформирована Гомельская губерния РСФСР (просуществовала до 1926 г.).",
+        "primary_image": "events/EV-1919-13/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-13/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7013,
+        "article_words": 930,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D1%83%D0%B1%D0%B5%D1%80%D0%BD%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1919-10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1919-10",
+        "date": "1919-08-08",
+        "year": 1919,
+        "title": "Взятие Минска польскими войсками и формирование линии фронта по Березине",
+        "category": "военные события",
+        "location_name": "Минск",
+        "region_historical": "Минский округ (польская администрация)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Польский Литовско-Белорусский фронт занял Минск и вышел к реке Березине; в сентябре 1919 г. в Минск прибыл Ю. Пилсудский.",
+        "primary_image": "events/EV-1919-10/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1919-10/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6948,
+        "article_words": 946,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE-%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.505,
+          54.2279
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-01",
+        "date": "1920-05-14",
+        "year": 1920,
+        "title": "Майское наступление Западного фронта РККА на Борисов и Березину",
+        "category": "военные события",
+        "location_name": "Борисов",
+        "region_historical": "Линия фронта по реке Березине",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Войска Западного фронта под командованием М. Тухачевского начали майскую наступательную операцию в Беларуси.",
+        "primary_image": "events/EV-1920-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7255,
+        "article_words": 1099,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F_(1920)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-02",
+        "date": "1920-07-11",
+        "year": 1920,
+        "title": "Освобождение Минска частями Красной Армии в ходе июльского наступления",
+        "category": "военные события",
+        "location_name": "Минск",
+        "region_historical": "Минская губерния",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "16-я армия РККА вошла в Минск; в городе создан Минский губернский военно-революционный комитет.",
+        "primary_image": "events/EV-1920-02/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6553,
+        "article_words": 934,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%98%D1%8E%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F_(1920)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.8131,
+          53.6694
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-03",
+        "date": "1920-07-19",
+        "year": 1920,
+        "title": "Занятие Гродно войсками 3-го конного корпуса Г. Гая",
+        "category": "военные события",
+        "location_name": "Гродно",
+        "region_historical": "Гродненская губерния",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В ходе стремительного наступления Западного фронта советская кавалерия овладела Гродно и форсировала Неман.",
+        "primary_image": "events/EV-1920-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6809,
+        "article_words": 952,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%93%D0%B0%D0%B9,_%D0%93%D0%B0%D1%8F_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-04",
+        "date": "1920-07-31",
+        "year": 1920,
+        "title": "Второе провозглашение независимости Социалистической Советской Республики Белоруссии (ССРБ)",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "ССРБ (6 уездов Минской губернии)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Принята Декларация о провозглашении независимости ССРБ в составе 6 неполных уездов Минской губернии (~52,4 тыс. км²).",
+        "primary_image": "events/EV-1920-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7402,
+        "article_words": 1051,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7341,
+          52.0976
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-05",
+        "date": "1920-08-01",
+        "year": 1920,
+        "title": "Занятие Брест-Литовска частями Красной Армии",
+        "category": "военные события",
+        "location_name": "Брест (Брест-Литовск / Брест-над-Бугом)",
+        "region_historical": "Брестский уезд",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Войска 16-й армии РККА вступили в Брест-Литовск перед Варшавской операцией.",
+        "primary_image": "events/EV-1920-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6486,
+        "article_words": 885,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B5%D1%81%D1%82"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.2456,
+          52.0495
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-11",
+        "date": "1920-08-25",
+        "year": 1920,
+        "title": "Учреждение Мозырского уездного ревкома и восстановление советских органов управления в Восточном Полесье",
+        "category": "политика и государственность",
+        "location_name": "Мозырь",
+        "region_historical": "Мозырский уезд ССРБ",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "После изгнания польских войск в восточной части Мозырского уезда восстановлены советские учреждения и земельные отделы.",
+        "primary_image": "events/EV-1920-11/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-11/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7003,
+        "article_words": 968,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B7%D1%8B%D1%80%D1%8C"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.8131,
+          53.6694
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-06",
+        "date": "1920-09-20",
+        "year": 1920,
+        "title": "Неманское сражение (битвы под Гродно, Лидой и Волковыском)",
+        "category": "военные события",
+        "location_name": "Гродно",
+        "region_historical": "Понеманье",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Крупное сражение заключительного этапа советско-польской войны (20–26 сентября 1920, с завершающими боями под Лидой до 29 сентября), завершившееся отходом войск Западного фронта за линию будущего перемирия.",
+        "primary_image": "events/EV-1920-06/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7309,
+        "article_words": 1036,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BD%D0%B0_%D0%9D%D0%B5%D0%BC%D0%B0%D0%BD%D0%B5_(1920)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-07",
+        "date": "1920-10-09",
+        "year": 1920,
+        "title": "Поход генерала Л. Желиговского на Вильно и образование Срединной Литвы",
+        "category": "границы и административное деление",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Срединная Литва",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "1-я Литовско-Белорусская дивизия польской армии заняла Вильно и Ошмянский край, сформировав квазигосударственное образование «Срединная Литва».",
+        "primary_image": "events/EV-1920-07/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-07/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7106,
+        "article_words": 944,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B5%D0%B4%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%9B%D0%B8%D1%82%D0%B2%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1920-10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1920-10",
+        "date": "1920-12-13",
+        "year": 1920,
+        "title": "II Всебелорусский съезд Советов в Минске и избрание ЦИК ССРБ во главе с А. Червяковым",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "ССРБ",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "II Всебелорусский съезд Советов (13–17 декабря) утвердил высшие органы власти ССРБ; председателем ЦИК и СНК избран А. Червяков.",
+        "primary_image": "events/EV-1920-10/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1920-10/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6981,
+        "article_words": 991,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B5%D1%80%D0%B2%D1%8F%D0%BA%D0%BE%D0%B2,_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1921-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0951,
+          52.1229
+        ]
+      },
+      "properties": {
+        "id": "EV-1921-01",
+        "date": "1921-02-19",
+        "year": 1921,
+        "title": "Образование Полесского, Новогрудского и Белостокского воеводств на западнобелорусских землях",
+        "category": "границы и административное деление",
+        "location_name": "Пинск",
+        "region_historical": "Западная Беларусь (Польская Республика)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В составе Второй Речи Посполитой учреждены воеводства (Полесское с центром в Пинске/Бресте, Новогрудское и Белостокское), охватившие земли Западной Беларуси.",
+        "primary_image": "events/EV-1921-01/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1921-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6828,
+        "article_words": 972,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D0%B5%D1%81%D1%81%D0%BA%D0%BE%D0%B5_%D0%B2%D0%BE%D0%B5%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1921-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1921-02",
+        "date": "1921-03-18",
+        "year": 1921,
+        "title": "Подписание Рижского мирного договора и установление советско-польской границы через Беларусь",
+        "category": "границы и административное деление",
+        "location_name": "Минск",
+        "region_historical": "ССРБ / Западная Беларусь",
+        "on_modern_belarus_territory": true,
+        "event_scope": "border_treaty_applied",
+        "coord_precision": "city",
+        "description": "Мирный договор между РСФСР, УССР и Польшей юридически разделил белорусские земли: западная часть (~108–113 тыс. км²) отошла Польше, центральная (~52,4 тыс. км²) осталась за ССРБ.",
+        "primary_image": "events/EV-1921-02/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1921-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6592,
+        "article_words": 956,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A0%D0%B8%D0%B6%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80_(1921)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1921-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1921-03",
+        "date": "1921-03-30",
+        "year": 1921,
+        "title": "Переход к Новой экономической политике (НЭП) в ССРБ",
+        "category": "экономика и индустриализация",
+        "location_name": "Минск",
+        "region_historical": "ССРБ",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Постановлениями СНК ССРБ продразвёрстка заменена продналогом, легализованы мелкая частная торговля, аренда предприятий и кооперация.",
+        "primary_image": "events/EV-1921-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1921-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 5803,
+        "article_words": 811,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F_%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1921-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1921-04",
+        "date": "1921-04-18",
+        "year": 1921,
+        "title": "Открытие Белорусского государственного университета (БГУ) — первый набор и начало занятий (октябрь 1921)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "ССРБ",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Учреждён первый университет в Минске во главе с ректором В. И. Пичетой (торжественное открытие состоялось 30 октября 1921 года).",
+        "primary_image": "events/EV-1921-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1921-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6214,
+        "article_words": 902,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1921-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1921-05",
+        "date": "1921-07-01",
+        "year": 1921,
+        "title": "Создание Государственной библиотеки ССРБ (современная Национальная библиотека Беларуси)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "ССРБ",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "На базе формируемой с июля 1921 года фундаментальной библиотеки БГУ (директор И. Б. Симановский) в 1922 году постановлением СНК БССР (ССРБ) учреждена Белорусская государственная и университетская библиотека.",
+        "primary_image": "events/EV-1921-05/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1921-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8029,
+        "article_words": 1058,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1921-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7341,
+          52.0976
+        ]
+      },
+      "properties": {
+        "id": "EV-1921-06",
+        "date": "1921-09-01",
+        "year": 1921,
+        "title": "Первая перепись населения в польских воеводствах Западной Беларуси",
+        "category": "общество и социально-политические движения",
+        "location_name": "Брест (Брест-Литовск / Брест-над-Бугом)",
+        "region_historical": "Полесское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Всеобщая перепись населения Второй Речи Посполитой (критическая дата 30 сентября 1921 года) прошла в воеводствах Западной Беларуси (при общей оценке населения региона около 4–4,6 млн человек по данным после Рижского договора).",
+        "primary_image": "events/EV-1921-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1921-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8720,
+        "article_words": 1124,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D0%B5%D0%BF%D0%B8%D1%81%D1%8C_%D0%BD%D0%B0%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B8_1921_%D0%B3%D0%BE%D0%B4%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1921-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1921-07",
+        "date": "1921-10-30",
+        "year": 1921,
+        "title": "Первая лекция и торжественное открытие учебного года в БГУ",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "ССРБ",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В бывшем здании женской гимназии (ныне Дом БГУ) начались регулярные занятия на рабочем факультете, факультете общественных наук и медицинском факультете.",
+        "primary_image": "events/EV-1921-07/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1921-07/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8502,
+        "article_words": 1165,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D1%87%D0%B5%D1%82%D0%B0,_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1922-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1922-01",
+        "date": "1922-01-30",
+        "year": 1922,
+        "title": "Учреждение Института белорусской культуры (Инбелкульт) в Минске",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "ССРБ",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Создано первое многопрофильное научное учреждение республики — Инбелкульт (первый руководитель С. Некрашевич), ставший предшественником Академии наук.",
+        "primary_image": "events/EV-1922-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1922-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9404,
+        "article_words": 1267,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%98%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82_%D0%B1%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1922-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1922-02",
+        "date": "1922-03-24",
+        "year": 1922,
+        "title": "Присоединение Срединной Литвы к Польше (ратификация Сеймом в Варшаве)",
+        "category": "границы и административное деление",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Виленская земля",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "После постановления Виленского сейма от 20 февраля Сейм Польши в марте–апреле включил Виленщину в состав Польской Республики (позже — Виленское воеводство).",
+        "primary_image": "events/EV-1922-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1922-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7334,
+        "article_words": 1009,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B5%D0%B4%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%9B%D0%B8%D1%82%D0%B2%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1922-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1922-03",
+        "date": "1922-05-01",
+        "year": 1922,
+        "title": "Первое празднование и организация массовой «Маёвки» в Западной Беларуси и легализация белорусской фракции перед выборами в Сейм",
+        "category": "общество и социально-политические движения",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Виленская земля (Польша)",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Формирование Блока национальных меньшинств (при участии Б. Тарашкевича, С. Рак-Михайловского и др.) для участия в выборах в польский Сейм 1922 года.",
+        "primary_image": "events/EV-1922-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1922-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7818,
+        "article_words": 1004,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BE%D1%81%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%BB%D1%83%D0%B1"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1922-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.8131,
+          53.6694
+        ]
+      },
+      "properties": {
+        "id": "EV-1922-06",
+        "date": "1922-09-01",
+        "year": 1922,
+        "title": "Создание Белорусской партизанской/подпольной организации («Союз борьбы» / начало партизанских рейдов в Западной Беларуси 1922–1924)",
+        "category": "общество и социально-политические движения",
+        "location_name": "Гродно",
+        "region_historical": "Белостокское и Полесское воеводства",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Антипольское повстанческо-партизанское движение (отряды К. Орловского, В. Коржа, С. Ваупшасова и др.) в 1922–1925 гг. в Западной Беларуси.",
+        "primary_image": "events/EV-1922-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1922-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7756,
+        "article_words": 1062,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9E%D1%80%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D0%BB_%D0%9F%D1%80%D0%BE%D0%BA%D0%BE%D1%84%D1%8C%D0%B5%D0%B2%D0%B8%D1%87"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1922-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0139,
+          53.1327
+        ]
+      },
+      "properties": {
+        "id": "EV-1922-04",
+        "date": "1922-11-05",
+        "year": 1922,
+        "title": "Выборы в Сейм и Сенат Польши: образование Белорусского посольского клуба",
+        "category": "политика и государственность",
+        "location_name": "Барановичи",
+        "region_historical": "Новогрудское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "От округов Западной Беларуси избраны 11 депутатов Сейма и 3 сенатора, сформировавшие Белорусский посольский клуб для защиты национальных и земельных прав.",
+        "primary_image": "events/EV-1922-04/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1922-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7667,
+        "article_words": 1100,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BE%D1%81%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%BB%D1%83%D0%B1"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1922-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1922-05",
+        "date": "1922-12-18",
+        "year": 1922,
+        "title": "IV Всебелорусский съезд Советов и одобрение курса на создание СССР",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "IV Всебелорусский съезд Советов в Минске (14–18 декабря) поддержал объединение советских республик в Союз ССР; 30 декабря БССР вошла в число республик-учредителей СССР.",
+        "primary_image": "events/EV-1922-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1922-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8990,
+        "article_words": 1189,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80_%D0%BE%D0%B1_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8_%D0%A1%D0%A1%D0%A1%D0%A0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1923-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1923-01",
+        "date": "1923-04-15",
+        "year": 1923,
+        "title": "Принятие Декрета о развитии белорусского языка и литературы («политика белорусизации»)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Вслед за XII съездом РКП(б) ЦИК БССР развернул программу перевода делопроизводства, школ и культурных учреждений на белорусский язык.",
+        "primary_image": "events/EV-1923-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1923-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 10245,
+        "article_words": 1458,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1923-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.3278,
+          52.1286
+        ]
+      },
+      "properties": {
+        "id": "EV-1923-05",
+        "date": "1923-09-15",
+        "year": 1923,
+        "title": "Строительство первых торфоразработок и мелиоративных систем Марьиной Горки и Полесья",
+        "category": "экономика и индустриализация",
+        "location_name": "Калинковичи",
+        "region_historical": "Полесский регион",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Развёртывание плановых мелиоративных работ и торфодобычи для снабжения топливом промышленности восточных и центральных районов.",
+        "primary_image": "events/EV-1923-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1923-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8645,
+        "article_words": 1166,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%BA%D0%BE%D0%B2%D0%B8%D1%87%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1923-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1923-02",
+        "date": "1923-10-01",
+        "year": 1923,
+        "title": "Основание Коммунистической партии Западной Беларуси (КПЗБ) в Вильно",
+        "category": "общество и социально-политические движения",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Виленская земля (Польша)",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "На учредительной конференции в Вильно (октябрь 1923) создана КПЗБ как автономная организация в составе Компартии Польши.",
+        "primary_image": "events/EV-1923-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1923-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 10476,
+        "article_words": 1398,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D1%8F_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%B8%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1923-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1923-03",
+        "date": "1923-11-15",
+        "year": 1923,
+        "title": "Основание литературного объединения «Маладняк» в Минске",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Молодые писатели М. Чарот, А. Дударь, А. Александрович, А. Бабареко, А. Вольный и Я. Пуща создали массовое литературное объединение «Маладняк» (вскоре к ним присоединились П. Трус, В. Дубовка, К. Чёрный и др.).",
+        "primary_image": "events/EV-1923-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1923-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9345,
+        "article_words": 1237,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D1%8F%D0%BA_(%D0%B1%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1923-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.4572,
+          52.5567
+        ]
+      },
+      "properties": {
+        "id": "EV-1923-04",
+        "date": "1923-12-10",
+        "year": 1923,
+        "title": "Забастовочное движение лесорубов и рабочих Беловежской пущи",
+        "category": "общество и социально-политические движения",
+        "location_name": "Пружаны",
+        "region_historical": "Полесское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Крупные экономические стачки рабочих лесозаготовок в Беловежской пуще (Гайновка, Пружанский и Бельский поветы) за 8-часовой рабочий день и повышение оплаты.",
+        "primary_image": "events/EV-1923-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1923-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9508,
+        "article_words": 1291,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%83%D1%89%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1924-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.2016,
+          55.1848
+        ]
+      },
+      "properties": {
+        "id": "EV-1924-01",
+        "date": "1924-03-03",
+        "year": 1924,
+        "title": "Первое укрупнение БССР: передача восточнобелорусских уездов из состава РСФСР",
+        "category": "границы и административное деление",
+        "location_name": "Витебск",
+        "region_historical": "БССР (Витебский и Могилёвский регионы)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "По постановлению ВЦИК РСФСР и VI Чрезвычайного Всебелорусского съезда Советов в состав БССР возвращены 15 уездов и ряд волостей Витебской, Гомельской и Смоленской губерний; площадь выросла до ~110,6 тыс. км².",
+        "primary_image": "events/EV-1924-01/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1924-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 10325,
+        "article_words": 1430,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81_%D0%BE_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B5_%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%89%D0%B8%D0%BD%D1%8B_%D0%91%D0%A1%D0%A1%D0%A0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1924-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.3314,
+          53.9007
+        ]
+      },
+      "properties": {
+        "id": "EV-1924-02",
+        "date": "1924-03-14",
+        "year": 1924,
+        "title": "Включение Могилёва, Орши, Полоцка и Борисовско-Могилёвского Посожья в административную систему БССР",
+        "category": "границы и административное деление",
+        "location_name": "Могилёв",
+        "region_historical": "БССР (Могилёвский округ)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В рамках первого укрупнения БССР Могилёв, Орша, Климовичи и соседние уезды переданы под юрисдикцию Минска.",
+        "primary_image": "events/EV-1924-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1924-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9027,
+        "article_words": 1200,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D1%91%D0%B2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1924-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1924-05",
+        "date": "1924-07-15",
+        "year": 1924,
+        "title": "Постановление 2-й сессии ЦИК БССР о расширении политики белорусизации и правах нацменьшинств",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Официальное закрепление равноправия четырёх основных языков в БССР (белорусский, русский, идиш, польский) при приоритетном статусе белорусского языка в госорганах, школе и науке.",
+        "primary_image": "events/EV-1924-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1924-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7092,
+        "article_words": 986,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1924-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1924-03",
+        "date": "1924-07-17",
+        "year": 1924,
+        "title": "Переход БССР от уездно-волостного деления к округам и районам (10 округов, 100 районов)",
+        "category": "границы и административное деление",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "ЦИК БССР утвердил новое административно-территориальное деление республики: 10 округов (Минский, Витебский, Могилёвский, Бобруйский, Борисовский, Оршанский, Полоцкий, Мозырский, Калининский, Слуцкий) и 100 районов.",
+        "primary_image": "events/EV-1924-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1924-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7293,
+        "article_words": 1084,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE-%D1%82%D0%B5%D1%80%D1%80%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1924-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.2016,
+          55.1848
+        ]
+      },
+      "properties": {
+        "id": "EV-1924-07",
+        "date": "1924-11-07",
+        "year": 1924,
+        "title": "Открытие Белорусского государственного ветеринарного института в Витебске",
+        "category": "культура, наука и образование",
+        "location_name": "Витебск",
+        "region_historical": "Витебский округ БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Основан первый ветеринарный вуз республики (ныне Витебская государственная академия ветеринарной медицины).",
+        "primary_image": "events/EV-1924-07/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1924-07/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7625,
+        "article_words": 1084,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F_%D0%B2%D0%B5%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%D1%80%D0%BD%D0%BE%D0%B9_%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%8B"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1924-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1924-06",
+        "date": "1924-12-01",
+        "year": 1924,
+        "title": "Создание Белорусской государственной киностудии («Белгоскино») — первые съёмочные базы",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Учреждено управление по делам кино «Белгоскино», положившее начало белорусскому национальному кинематографу.",
+        "primary_image": "events/EV-1924-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1924-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7366,
+        "article_words": 990,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%8C%D1%84%D0%B8%D0%BB%D1%8C%D0%BC"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1925-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1925-01",
+        "date": "1925-06-24",
+        "year": 1925,
+        "title": "Создание Белорусской крестьянско-рабочей громады (БСРГ)",
+        "category": "общество и социально-политические движения",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Западная Беларусь (Польша)",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Депутаты Сейма Б. Тарашкевич, С. Рак-Михайловский, П. Волошин и П. Метла основали легальную массовую партию БСРГ, насчитывавшую к 1927 году свыше 100 тыс. членов.",
+        "primary_image": "events/EV-1925-01/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1925-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 10453,
+        "article_words": 1468,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%BE-%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D0%BC%D0%B0%D0%B4%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1925-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.3916,
+          52.3617
+        ]
+      },
+      "properties": {
+        "id": "EV-1925-05",
+        "date": "1925-07-01",
+        "year": 1925,
+        "title": "Выделение Речицкого уезда и подготовка экономических обоснований второго укрупнения БССР",
+        "category": "границы и административное деление",
+        "location_name": "Речица",
+        "region_historical": "Гомельская губерния (РСФСР)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Проведение обследований национального и хозяйственного состава населения Речицкого и Гомельского уездов накануне их передачи в БССР.",
+        "primary_image": "events/EV-1925-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1925-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 10174,
+        "article_words": 1481,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D1%87%D0%B8%D1%86%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1925-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.4258,
+          54.5092
+        ]
+      },
+      "properties": {
+        "id": "EV-1925-02",
+        "date": "1925-09-01",
+        "year": 1925,
+        "title": "Преобразование Горецкого сельхозинститута в Белорусскую государственную академию сельского хозяйства",
+        "category": "культура, наука и образование",
+        "location_name": "Орша",
+        "region_historical": "Оршанский округ БССР (Горки)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "region",
+        "description": "Крупнейший аграрный вуз республики в Горках получил статус академии, объединив подготовку агрономов, землемеров и мелиораторов.",
+        "primary_image": "events/EV-1925-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1925-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 10136,
+        "article_words": 1302,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D1%85%D0%BE%D0%B7%D1%8F%D0%B9%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1925-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1925-04",
+        "date": "1925-11-26",
+        "year": 1925,
+        "title": "Открытие радиовещания в БССР — начало работы Минской радиостанции им. Совнаркома БССР (РВ-10)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Состоялась первая регулярная радиопередача на белорусском и русском языках из Минска (позывные станции РВ-10).",
+        "primary_image": "events/EV-1925-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1925-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8948,
+        "article_words": 1200,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D1%82%D0%B5%D0%BB%D0%B5%D1%80%D0%B0%D0%B4%D0%B8%D0%BE%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1926-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1926-01",
+        "date": "1926-05-26",
+        "year": 1926,
+        "title": "Образование литературного объединения «Узвышша»",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "К. Чорный, К. Крапива, З. Бядуля, А. Бабареко и В. Дубовка создали объединение «Узвышша», оказавшее ключевое влияние на белорусский литературный модерн 1920-х.",
+        "primary_image": "events/EV-1926-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1926-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9911,
+        "article_words": 1381,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D0%B7%D1%8C%D0%BC%D0%B0_%D0%A7%D0%BE%D1%80%D0%BD%D1%8B%D0%B9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1926-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.2016,
+          55.1848
+        ]
+      },
+      "properties": {
+        "id": "EV-1926-06",
+        "date": "1926-09-15",
+        "year": 1926,
+        "title": "Открытие Белорусского государственного драматического театра (Второй БГТ, ныне театр им. Якуба Коласа) в Витебске",
+        "category": "культура, наука и образование",
+        "location_name": "Витебск",
+        "region_historical": "Витебский округ БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "На базе белорусской драматической студии в Москве в Витебске создан Второй Белорусский государственный театр (БГТ-2).",
+        "primary_image": "events/EV-1926-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1926-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8879,
+        "article_words": 1253,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%AF%D0%BA%D1%83%D0%B1%D0%B0_%D0%9A%D0%BE%D0%BB%D0%B0%D1%81%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1926-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1926-02",
+        "date": "1926-11-14",
+        "year": 1926,
+        "title": "Академическая конференция по реформе белорусского правописания и азбуки",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "14–21 ноября в Инбелкульте прошла международная конференция лингвистов (Я. Лёсик, С. Некрашевич, П. Бузук, П. Расторгуев и др.) по реформе белорусского правописания и азбуки.",
+        "primary_image": "events/EV-1926-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1926-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 10364,
+        "article_words": 1428,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BE%D0%BD%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D1%80%D0%B5%D1%84%D0%BE%D1%80%D0%BC%D0%B5_%D0%B1%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F_%D0%B8_%D0%B0%D0%B7%D0%B1%D1%83%D0%BA%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1926-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9878,
+          52.4412
+        ]
+      },
+      "properties": {
+        "id": "EV-1926-03",
+        "date": "1926-12-06",
+        "year": 1926,
+        "title": "Второе укрупнение БССР: передача Гомельского и Речицкого уездов из РСФСР",
+        "category": "границы и административное деление",
+        "location_name": "Гомель",
+        "region_historical": "БССР (Гомельский и Речицкий округа)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Постановлением Президиума ЦИК СССР в состав БССР переданы Гомельский и Речицкий уезды бывшей Гомельской губернии; площадь республики достигла ~125,6–125,9 тыс. км², население — ~4,98 млн.",
+        "primary_image": "events/EV-1926-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1926-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9158,
+        "article_words": 1312,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A3%D0%BA%D1%80%D1%83%D0%BF%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%A1%D0%A1%D0%A0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1926-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1926-04",
+        "date": "1926-12-17",
+        "year": 1926,
+        "title": "Первая Всесоюзная перепись населения на территории БССР",
+        "category": "общество и социально-политические движения",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Проведена перепись населения: в укрупнённой БССР зафиксировано 4 983 240 жителей (свыше 80 % — белорусы).",
+        "primary_image": "events/EV-1926-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1926-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7173,
+        "article_words": 943,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D0%B5%D0%BF%D0%B8%D1%81%D1%8C_%D0%BD%D0%B0%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%A1%D0%A1%D0%A1%D0%A0_(1926)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1926-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1926-05",
+        "date": "1926-12-26",
+        "year": 1926,
+        "title": "Премьера первого белорусского художественного фильма «Лесная быль» (реж. Ю. Тарич)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Состоялся выход на экраны картины «Лесная быль» по повести М. Чарота «Свинопас» — дата считается днём рождения белорусского кино.",
+        "primary_image": "events/EV-1926-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1926-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7082,
+        "article_words": 967,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D1%81%D0%BD%D0%B0%D1%8F_%D0%B1%D1%8B%D0%BB%D1%8C_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1926)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1927-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1927-01",
+        "date": "1927-01-15",
+        "year": 1927,
+        "title": "Арест лидеров БСРГ и начало разгрома массового легального движения в Западной Беларуси",
+        "category": "политика и государственность",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Западная Беларусь (Польша)",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Польская полиция арестовала депутатов Б. Тарашкевича, С. Рак-Михайловского, П. Волошина, П. Метлу; 21 марта 1927 года деятельность БСРГ официально запрещена.",
+        "primary_image": "events/EV-1927-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1927-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7385,
+        "article_words": 1005,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%BE-%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D0%BC%D0%B0%D0%B4%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1927-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.1544,
+          52.7575
+        ]
+      },
+      "properties": {
+        "id": "EV-1927-02",
+        "date": "1927-02-03",
+        "year": 1927,
+        "title": "Коссовский расстрел мирной демонстрации крестьян и рабочих",
+        "category": "общество и социально-политические движения",
+        "location_name": "Коссово",
+        "region_historical": "Полесское воеводство (Коссовский повет)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Во время митинга в защиту арестованных деятелей БСРГ польская полиция открыла огонь по собравшимся; погибло 6 человек, десятки были ранены.",
+        "primary_image": "events/EV-1927-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1927-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7929,
+        "article_words": 1080,
+        "source_article_url": "https://be.wikipedia.org/wiki/%D0%9A%D0%BE%D1%81%D0%B0%D1%9E%D1%81%D0%BA%D1%96_%D1%80%D0%B0%D1%81%D1%81%D1%82%D1%80%D1%8D%D0%BB"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1927-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1927-03",
+        "date": "1927-04-11",
+        "year": 1927,
+        "title": "Принятие новой Конституции БССР на VIII Всебелорусском съезде Советов",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Утверждена Конституция БССР 1927 года, закрепившая вхождение республики в СССР, новые границы после укрупнений 1924 и 1926 гг. и статус четырёх языков.",
+        "primary_image": "events/EV-1927-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1927-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7676,
+        "article_words": 1106,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1927-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.505,
+          54.2279
+        ]
+      },
+      "properties": {
+        "id": "EV-1927-04",
+        "date": "1927-06-09",
+        "year": 1927,
+        "title": "Упразднение Борисовского и Слуцкого округов и укрупнение окружной сетки БССР",
+        "category": "границы и административное деление",
+        "location_name": "Борисов",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В целях оптимизации управления проведено укрупнение округов (с 12 до 8 округов: Бобруйский, Витебский, Гомельский, Минский, Могилёвский, Мозырский, Оршанский, Полоцкий).",
+        "primary_image": "events/EV-1927-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1927-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7228,
+        "article_words": 984,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BE%D0%BA%D1%80%D1%83%D0%B3"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1927-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.4606,
+          54.6869
+        ]
+      },
+      "properties": {
+        "id": "EV-1927-05",
+        "date": "1927-09-01",
+        "year": 1927,
+        "title": "Начало строительства Белорусской государственной районной электростанции (БелГРЭС) на Осиновском болоте",
+        "category": "экономика и индустриализация",
+        "location_name": "Ореховск (Осинторф / БелГРЭС)",
+        "region_historical": "Оршанский округ БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Закладка крупнейшей торфяной электростанции первой пятилетки под Оршей для энергоснабжения Витебска, Орши и Могилёва.",
+        "primary_image": "events/EV-1927-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1927-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8469,
+        "article_words": 1147,
+        "source_article_url": "https://be.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%BA%D0%B0%D1%8F_%D0%94%D0%A0%D0%AD%D0%A1"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1927-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.3208,
+          52.4086
+        ]
+      },
+      "properties": {
+        "id": "EV-1927-06",
+        "date": "1927-10-01",
+        "year": 1927,
+        "title": "Открытие Добрушского целлюлозно-бумажного комбината (реконструкция и расширение «Героя Труда»)",
+        "category": "экономика и индустриализация",
+        "location_name": "Добруш",
+        "region_historical": "Гомельский округ БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Модернизация старейшей бумажной фабрики Беларуси в Добруше, ставшей крупнейшим производителем бумаги в республике.",
+        "primary_image": "events/EV-1927-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1927-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8880,
+        "article_words": 1259,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%B1%D1%80%D1%83%D1%88%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D1%83%D0%BC%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F_%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1928-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1928-01",
+        "date": "1928-02-23",
+        "year": 1928,
+        "title": "Судебный «процесс 56-ти» над руководителями БСРГ в Вильно",
+        "category": "политика и государственность",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Виленское воеводство (Польша)",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "23 февраля — 22 мая 1928 года в Виленском окружном суде прошёл крупный процесс над деятелями Белорусской крестьянско-рабочей громады.",
+        "primary_image": "events/EV-1928-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1928-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6834,
+        "article_words": 946,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%BE-%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D0%BC%D0%B0%D0%B4%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1928-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.3314,
+          53.9007
+        ]
+      },
+      "properties": {
+        "id": "EV-1928-05",
+        "date": "1928-04-01",
+        "year": 1928,
+        "title": "Создание Могилёвского шёлкового / кожевенно-обувного производства и расширение промпредприятий Посожья",
+        "category": "экономика и индустриализация",
+        "location_name": "Могилёв",
+        "region_historical": "Могилёвский округ БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Закладка ключевых предприятий индустриального узла Могилёва в канун первой пятилетки.",
+        "primary_image": "events/EV-1928-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1928-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6722,
+        "article_words": 878,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D1%91%D0%B2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1928-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9878,
+          52.4412
+        ]
+      },
+      "properties": {
+        "id": "EV-1928-02",
+        "date": "1928-05-01",
+        "year": 1928,
+        "title": "Пуск Гомельского завода сельскохозяйственного машиностроения («Гомсельмаш» — начало стройки/первых цехов 1928–1930)",
+        "category": "экономика и индустриализация",
+        "location_name": "Гомель",
+        "region_historical": "Гомельский округ БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Начало возведения завода «Гомсельмаш» — одного из флагманов машиностроительной индустриализации БССР (первая очередь введена в 1930 г.).",
+        "primary_image": "events/EV-1928-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1928-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6924,
+        "article_words": 961,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BC%D1%81%D0%B5%D0%BB%D1%8C%D0%BC%D0%B0%D1%88"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1928-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.2214,
+          53.1384
+        ]
+      },
+      "properties": {
+        "id": "EV-1928-03",
+        "date": "1928-08-01",
+        "year": 1928,
+        "title": "Начало строительства Бобруйского деревообрабатывающего комбината (ФанДОК)",
+        "category": "экономика и индустриализация",
+        "location_name": "Бобруйск",
+        "region_historical": "Бобруйский округ БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Строительство крупного лесопильно-деревообрабатывающего комбината на реке Березине в Бобруйске (основан в 1926 г., основные цеха введены в строй в 1929–1931 гг.).",
+        "primary_image": "events/EV-1928-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1928-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6236,
+        "article_words": 872,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%BD%D0%94%D0%9E%D0%9A"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1928-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1928-04",
+        "date": "1928-10-13",
+        "year": 1928,
+        "title": "Преобразование Инбелкульта в Белорусскую академию наук (БелАН)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Постановлением ЦИК и СНК БССР Инбелкульт реорганизован в Белорусскую академию наук; торжественное открытие состоялось 1 января 1929 года (первый президент В. М. Игнатовский).",
+        "primary_image": "events/EV-1928-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1928-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6655,
+        "article_words": 943,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F_%D0%BD%D0%B0%D1%83%D0%BA_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1929-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1929-01",
+        "date": "1929-01-01",
+        "year": 1929,
+        "title": "Торжественное открытие Белорусской академии наук (ныне НАН Беларуси)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В 10-ю годовщину образования БССР в Минске официально начала работу Белорусская академия наук (первый президент В. М. Игнатовский, штат 128 сотрудников, из них 87 научных).",
+        "primary_image": "events/EV-1929-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1929-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6322,
+        "article_words": 858,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F_%D0%BD%D0%B0%D1%83%D0%BA_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1929-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1929-02",
+        "date": "1929-04-01",
+        "year": 1929,
+        "title": "Принятие первого пятилетнего плана развития народного хозяйства БССР (1928/29–1932/33)",
+        "category": "экономика и индустриализация",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Утверждена программа форсированной индустриализации и массовой коллективизации сельского хозяйства республики.",
+        "primary_image": "events/EV-1929-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1929-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6304,
+        "article_words": 882,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D0%B2%D0%B0%D1%8F_%D0%BF%D1%8F%D1%82%D0%B8%D0%BB%D0%B5%D1%82%D0%BA%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1929-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1929-03",
+        "date": "1929-07-24",
+        "year": 1929,
+        "title": "Открытие трамвайного движения в Минске (смена конки электрическим трамваем)",
+        "category": "экономика и индустриализация",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Открытие системы электрического трамвая в Минске: регулярное пассажирское движение началось 13 октября 1929 года (одна из четырёх трамвайных систем Беларуси наряду с Витебском, Мозырём и Новополоцком).",
+        "primary_image": "events/EV-1929-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1929-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6877,
+        "article_words": 994,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D1%80%D0%B0%D0%BC%D0%B2%D0%B0%D0%B9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1929-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.4258,
+          54.5092
+        ]
+      },
+      "properties": {
+        "id": "EV-1929-05",
+        "date": "1929-09-01",
+        "year": 1929,
+        "title": "Открытие Обольского кирпичного завода и расширение Оршанского льнокомбината (начало стройки в 1929–1930)",
+        "category": "экономика и индустриализация",
+        "location_name": "Орша",
+        "region_historical": "Оршанский округ БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Начало строительства крупнейшего текстильного гиганта БССР — Оршанского льнокомбината (первая очередь введена в 1930 г.).",
+        "primary_image": "events/EV-1929-05/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1929-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6590,
+        "article_words": 940,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9E%D1%80%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D1%8C%D0%BD%D0%BE%D0%BA%D0%BE%D0%BC%D0%B1%D0%B8%D0%BD%D0%B0%D1%82"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1929-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.3314,
+          53.9007
+        ]
+      },
+      "properties": {
+        "id": "EV-1929-04",
+        "date": "1929-11-15",
+        "year": 1929,
+        "title": "Развёртывание сплошной коллективизации в районах БССР и ликвидация хуторской системы",
+        "category": "экономика и индустриализация",
+        "location_name": "Могилёв",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "region",
+        "description": "Массовое создание колхозов и машинно-тракторных станций (МТС) в восточнобелорусских округах, сопровождавшееся раскулачиванием зажиточных крестьян.",
+        "primary_image": "events/EV-1929-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1929-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7755,
+        "article_words": 1111,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%D0%B2_%D0%A1%D0%A1%D0%A1%D0%A0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1930-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1930-02",
+        "date": "1930-07-26",
+        "year": 1930,
+        "title": "Упразднение окружного деления в БССР и переход к двухуровневой системе «центр — район»",
+        "category": "границы и административное деление",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Вместо 8 округов введено прямое республиканское подчинение 100 районов (с последующим их укрупнением в 1931 г.).",
+        "primary_image": "events/EV-1930-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1930-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6925,
+        "article_words": 931,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%90%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1930-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9878,
+          52.4412
+        ]
+      },
+      "properties": {
+        "id": "EV-1930-03",
+        "date": "1930-10-15",
+        "year": 1930,
+        "title": "Пуск первой очереди «Гомсельмаша» в Гомеле",
+        "category": "экономика и индустриализация",
+        "location_name": "Гомель",
+        "region_historical": "Гомельский район БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Выпущена первая партия силосорезок и молотилок — «Гомсельмаш» стал крупнейшим машиностроительным заводом БССР предвоенного периода.",
+        "primary_image": "events/EV-1930-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1930-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6746,
+        "article_words": 969,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BC%D1%81%D0%B5%D0%BB%D1%8C%D0%BC%D0%B0%D1%88"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1930-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1930-05",
+        "date": "1930-11-01",
+        "year": 1930,
+        "title": "Открытие Белорусского политехнического института (БПИ) и медицинского института (БГМИ) в Минске",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "На базе факультетов БГУ в 1930–1933 гг. сформирована сеть отраслевых вузов (медицинский, политехнический, педагогический, народного хозяйства).",
+        "primary_image": "events/EV-1930-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1930-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8503,
+        "article_words": 1247,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1930-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.4606,
+          54.6869
+        ]
+      },
+      "properties": {
+        "id": "EV-1930-04",
+        "date": "1930-11-08",
+        "year": 1930,
+        "title": "Ввод в эксплуатацию первой очереди БелГРЭС в Ореховске",
+        "category": "экономика и индустриализация",
+        "location_name": "Ореховск (Осинторф / БелГРЭС)",
+        "region_historical": "Оршанский район БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Запущена мощнейшая на то время электростанция республики на торфе (БелГРЭС мощностью 10 МВт по данным базового источника).",
+        "primary_image": "events/EV-1930-04/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1930-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7230,
+        "article_words": 1067,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%AD%D0%BD%D0%B5%D1%80%D0%B3%D0%B5%D1%82%D0%B8%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1930-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.4258,
+          54.5092
+        ]
+      },
+      "properties": {
+        "id": "EV-1930-06",
+        "date": "1930-12-01",
+        "year": 1930,
+        "title": "Пуск Оршанского льнокомбината и Минской обувной фабрики им. Калинина",
+        "category": "экономика и индустриализация",
+        "location_name": "Орша",
+        "region_historical": "Оршанский район БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Введены в строй первые цехи Оршанского льнокомбината, перерабатывавшего белорусский лён в промышленные ткани.",
+        "primary_image": "events/EV-1930-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1930-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6632,
+        "article_words": 970,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9E%D1%80%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D1%8C%D0%BD%D0%BE%D0%BA%D0%BE%D0%BC%D0%B1%D0%B8%D0%BD%D0%B0%D1%82"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1931-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1931-01",
+        "date": "1931-02-04",
+        "year": 1931,
+        "title": "Самоубийство первого президента БелАН Всеволода Игнатовского в ходе кампании против «нацдемов»",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "После допросов в ОГПУ и исключения из партии покончил с собой историк и бывший нарком просвещения БССР В. М. Игнатовский.",
+        "primary_image": "events/EV-1931-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1931-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7553,
+        "article_words": 1087,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D0%BD%D0%B0%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9,_%D0%92%D1%81%D0%B5%D0%B2%D0%BE%D0%BB%D0%BE%D0%B4_%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1931-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.4514,
+          53.1561
+        ]
+      },
+      "properties": {
+        "id": "EV-1931-05",
+        "date": "1931-05-01",
+        "year": 1931,
+        "title": "Демонстрация и столкновения первомайских рабочих в Волковыске и Слониме",
+        "category": "общество и социально-политические движения",
+        "location_name": "Волковыск",
+        "region_historical": "Белостокское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Массовые первомайские выступления рабочих лесопилен и железной дороги в условиях мирового экономического кризиса в Польше.",
+        "primary_image": "events/EV-1931-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1931-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9732,
+        "article_words": 1247,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2%D1%8B%D1%81%D0%BA"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1931-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1931-02",
+        "date": "1931-07-08",
+        "year": 1931,
+        "title": "Сокращение числа районов БССР (с 100 до 77) при административной оптимизации",
+        "category": "границы и административное деление",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Проведено укрупнение сельских районов БССР с целью снижения управленческих расходов в условиях коллективизации.",
+        "primary_image": "events/EV-1931-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1931-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9501,
+        "article_words": 1279,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE-%D1%82%D0%B5%D1%80%D1%80%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1931-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.2016,
+          55.1848
+        ]
+      },
+      "properties": {
+        "id": "EV-1931-03",
+        "date": "1931-09-01",
+        "year": 1931,
+        "title": "Пуск фабрики «КИМ» в Витебске и расширение лёгкой промышленности",
+        "category": "экономика и индустриализация",
+        "location_name": "Витебск",
+        "region_historical": "Витебский район БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В Витебске введена в строй крупная чулочно-трикотажная фабрика имени КИМ — ведущее предприятие лёгкой промышленности республики.",
+        "primary_image": "events/EV-1931-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1931-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8653,
+        "article_words": 1114,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1931-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.3314,
+          53.9007
+        ]
+      },
+      "properties": {
+        "id": "EV-1931-04",
+        "date": "1931-11-01",
+        "year": 1931,
+        "title": "Ввод в строй Могилёвской фабрики искусственного волокна («Могилёвхимволокно» / Шёлкстрой)",
+        "category": "экономика и индустриализация",
+        "location_name": "Могилёв",
+        "region_historical": "Могилёвский район БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Запущено первое в БССР крупное химическое производство вискозного волокна в Могилёве.",
+        "primary_image": "events/EV-1931-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1931-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7873,
+        "article_words": 1080,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D1%91%D0%B2%D1%85%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1932-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0169,
+          53.6717
+        ]
+      },
+      "properties": {
+        "id": "EV-1932-01",
+        "date": "1932-03-14",
+        "year": 1932,
+        "title": "Асташинское вооружённое восстание крестьян в Новогрудском воеводстве",
+        "category": "общество и социально-политические движения",
+        "location_name": "Асташин (Новогрудский уезд)",
+        "region_historical": "Новогрудское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Антиналоговое крестьянское выступление в деревнях Любчанской гмины (центр — Асташин), подавленное полицией с последующими судебными процессами в Новогрудке.",
+        "primary_image": "events/EV-1932-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1932-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7992,
+        "article_words": 1112,
+        "source_article_url": "https://be.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D0%B0%D1%88%D1%8B%D0%BD%D1%81%D0%BA%D0%B0%D0%B5_%D1%9E%D0%B7%D0%B1%D1%80%D0%BE%D0%B5%D0%BD%D0%B0%D0%B5_%D0%BF%D0%B0%D1%9E%D1%81%D1%82%D0%B0%D0%BD%D0%BD%D0%B5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1932-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1932-02",
+        "date": "1932-05-01",
+        "year": 1932,
+        "title": "Строительство Дома Правительства и ансамбля новой архитектуры конструктивизма в Минске",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Активная фаза возведения Дома Правительства БССР по проекту архитектора И. Лангбарда (завершено в 1934 г.).",
+        "primary_image": "events/EV-1932-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1932-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8121,
+        "article_words": 1132,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D0%BD%D0%B3%D0%B1%D0%B0%D1%80%D0%B4,_%D0%98%D0%BE%D1%81%D0%B8%D1%84_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1932-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.3564,
+          52.2139
+        ]
+      },
+      "properties": {
+        "id": "EV-1932-03",
+        "date": "1932-06-28",
+        "year": 1932,
+        "title": "Кобринское крестьянское восстание (Новосёлки, Кобринский повет)",
+        "category": "общество и социально-политические движения",
+        "location_name": "Кобрин",
+        "region_historical": "Полесское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Восстание крестьян Кобринского повета против налогового гнёта и политики осадничества, поддержанное подпольем КПЗБ.",
+        "primary_image": "events/EV-1932-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1932-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7350,
+        "article_words": 982,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%B1%D1%80%D0%B8%D0%BD"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1932-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.0644,
+          53.5978
+        ]
+      },
+      "properties": {
+        "id": "EV-1932-04",
+        "date": "1932-07-25",
+        "year": 1932,
+        "title": "Заключение Договора о ненападении между СССР и Польшей (косвенное влияние на режим границы БССР)",
+        "category": "границы и административное деление",
+        "location_name": "Негорелое",
+        "region_historical": "Советско-польское пограничье",
+        "on_modern_belarus_territory": true,
+        "event_scope": "border_context",
+        "coord_precision": "city",
+        "description": "Подписанный на три года советско-польский пакт о ненападении временно снизил напряжённость на белорусском участке границы (ст. Негорелое — главные «западные ворота» СССР).",
+        "primary_image": "events/EV-1932-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1932-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7393,
+        "article_words": 1039,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80_%D0%BE_%D0%BD%D0%B5%D0%BD%D0%B0%D0%BF%D0%B0%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BC%D0%B5%D0%B6%D0%B4%D1%83_%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%D0%B9_%D0%B8_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%BC_%D0%A1%D0%BE%D1%8E%D0%B7%D0%BE%D0%BC"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1932-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.6386,
+          53.3014
+        ]
+      },
+      "properties": {
+        "id": "EV-1932-05",
+        "date": "1932-09-15",
+        "year": 1932,
+        "title": "Завершение строительства и пуск первой очереди Бобруйской швейной фабрики и Осиповичского деревообрабатывающего узла",
+        "category": "экономика и индустриализация",
+        "location_name": "Осиповичи",
+        "region_historical": "Центральная Беларусь (БССР)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Развитие лесохимической и деревообрабатывающей промышленности в Осиповичском районе на рубеже первой и второй пятилеток.",
+        "primary_image": "events/EV-1932-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1932-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7303,
+        "article_words": 966,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9E%D1%81%D0%B8%D0%BF%D0%BE%D0%B2%D0%B8%D1%87%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1933-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1933-05",
+        "date": "1933-05-01",
+        "year": 1933,
+        "title": "Открытие Белорусского политехнического института как самостоятельного вуза в Минске",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В 1933 году воссоздан Белорусский политехнический институт (БПИ) для подготовки инженеров промышленности и строительства.",
+        "primary_image": "events/EV-1933-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1933-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7367,
+        "article_words": 1058,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1933-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1933-01",
+        "date": "1933-05-25",
+        "year": 1933,
+        "title": "Открытие Государственного театра оперы и балета БССР (первая постановка — «Кармен»)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В Минске начал работу Белорусский государственный театр оперы и балета (постоянное здание по проекту И. Лангбарда открыто в 1939 г.).",
+        "primary_image": "events/EV-1933-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1933-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7055,
+        "article_words": 1014,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1933-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1933-02",
+        "date": "1933-08-26",
+        "year": 1933,
+        "title": "Постановление СНК БССР «Об изменениях и упрощении белорусского правописания» (реформа 1933 года)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Проведена реформа белорусской орфографии («наркомовка»), сблизившая орфографические и грамматические нормы литературного языка с русским языком.",
+        "primary_image": "events/EV-1933-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1933-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7776,
+        "article_words": 1179,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D1%84%D0%BE%D1%80%D0%BC%D0%B0_%D0%B1%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F_1933_%D0%B3%D0%BE%D0%B4%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1933-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.7147,
+          53.7131
+        ]
+      },
+      "properties": {
+        "id": "EV-1933-03",
+        "date": "1933-10-01",
+        "year": 1933,
+        "title": "Запуск Минского радиозавода / первых цехов Кричевского цементного завода (1933–1934)",
+        "category": "экономика и индустриализация",
+        "location_name": "Кричев",
+        "region_historical": "Восточная Беларусь (БССР)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Пуск Кричевского цементного завода, обеспечившего цементом капитальное строительство в БССР в годы второй пятилетки.",
+        "primary_image": "events/EV-1933-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1933-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8001,
+        "article_words": 1118,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D1%87%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%86%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1933-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.6989,
+          54.8819
+        ]
+      },
+      "properties": {
+        "id": "EV-1933-04",
+        "date": "1933-11-01",
+        "year": 1933,
+        "title": "Завершение строительства участка железной дороги Орша — Лепель и развитие транспортной сети БССР",
+        "category": "экономика и индустриализация",
+        "location_name": "Лепель",
+        "region_historical": "Северная Беларусь (БССР)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Расширение железнодорожной инфраструктуры в приграничных и северных районах БССР во второй пятилетке.",
+        "primary_image": "events/EV-1933-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1933-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7666,
+        "article_words": 1022,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%BF%D0%B5%D0%BB%D1%8C"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1934-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1934-02",
+        "date": "1934-06-08",
+        "year": 1934,
+        "title": "Проведение I съезда писателей БССР и создание Союза советских писателей Беларуси",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В Минске состоялся I съезд писателей БССР, объединивший литераторов республики (Я. Купала, Я. Колас, К. Чорный, П. Бровка и др.).",
+        "primary_image": "events/EV-1934-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1934-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8154,
+        "article_words": 1132,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%8E%D0%B7_%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1934-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.9833,
+          52.5333
+        ]
+      },
+      "properties": {
+        "id": "EV-1934-01",
+        "date": "1934-06-17",
+        "year": 1934,
+        "title": "Создание лагеря изоляции в Берёзе-Картузской",
+        "category": "политика и государственность",
+        "location_name": "Берёза (Берёза-Картузская)",
+        "region_historical": "Полесское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Распоряжением польских властей в бывших казармах городка Берёза-Картузская открыт лагерь принудительной изоляции для политических противников санационного режима (действовал до сентября 1939 г.).",
+        "primary_image": "events/EV-1934-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1934-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7945,
+        "article_words": 1090,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BD%D1%86%D0%BB%D0%B0%D0%B3%D0%B5%D1%80%D1%8C_%D0%B2_%D0%91%D0%B5%D1%80%D1%91%D0%B7%D0%B5-%D0%9A%D0%B0%D1%80%D1%82%D1%83%D0%B7%D1%81%D0%BA%D0%BE%D0%B9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1934-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.7989,
+          52.2489
+        ]
+      },
+      "properties": {
+        "id": "EV-1934-05",
+        "date": "1934-07-01",
+        "year": 1934,
+        "title": "Продовольственные и земельные волнения крестьян Полесья (Лунинецкий и Столинский поветы)",
+        "category": "общество и социально-политические движения",
+        "location_name": "Лунинец",
+        "region_historical": "Полесское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Выступления полесских крестьян против «шарварков» (принудительных дорожных повинностей) и конфискации имущества за недоимки.",
+        "primary_image": "events/EV-1934-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1934-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8576,
+        "article_words": 1145,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9B%D1%83%D0%BD%D0%B8%D0%BD%D0%B5%D1%86"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1934-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1934-03",
+        "date": "1934-11-07",
+        "year": 1934,
+        "title": "Ввод в эксплуатацию Дома Правительства БССР в Минске",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Завершено строительство Дома Правительства (арх. И. Лангбард) — главного административного здания республики и крупнейшего памятника конструктивизма.",
+        "primary_image": "events/EV-1934-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1934-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9227,
+        "article_words": 1358,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BC_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%8C"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1934-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9222,
+          52.5367
+        ]
+      },
+      "properties": {
+        "id": "EV-1934-04",
+        "date": "1934-12-01",
+        "year": 1934,
+        "title": "Пуск Гомельского стекольного завода в Костюковке",
+        "category": "экономика и индустриализация",
+        "location_name": "Костюковка (Гомель)",
+        "region_historical": "Гомельский район БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Введён в эксплуатацию крупнейший в республике механизированный стекольный завод имени Сталина в посёлке Костюковка под Гомелем.",
+        "primary_image": "events/EV-1934-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1934-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7533,
+        "article_words": 995,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1935-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1935-01",
+        "date": "1935-02-12",
+        "year": 1935,
+        "title": "Восстановление и разукрупнение сельских районов БССР (до 92 районов)",
+        "category": "границы и административное деление",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Для приближения административного аппарата к колхозам и МТС число районов БССР увеличено, созданы пограничные округа (Лепельский, Мозырский, Полоцкий, Слуцкий).",
+        "primary_image": "events/EV-1935-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1935-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8180,
+        "article_words": 1159,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE-%D1%82%D0%B5%D1%80%D1%80%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1935-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.7667,
+          54.8569
+        ]
+      },
+      "properties": {
+        "id": "EV-1935-02",
+        "date": "1935-06-20",
+        "year": 1935,
+        "title": "Нарочанская забастовка рыбаков",
+        "category": "общество и социально-политические движения",
+        "location_name": "Озеро Нарочь",
+        "region_historical": "Виленское воеводство (Поставский повет)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Массовая забастовка более 5 тысяч крестьян-рыбаков озёр Нарочь, Мястро и Баторино (июнь–август 1935) против запрета свободного лова рыбы; упорная борьба завершилась уступкой властей и разрешением лова в 1939 г.",
+        "primary_image": "events/EV-1935-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1935-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8224,
+        "article_words": 1063,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B1%D0%B0%D1%81%D1%82%D0%BE%D0%B2%D0%BA%D0%B0_%D0%BD%D0%B0%D1%80%D0%BE%D1%87%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D1%85_%D1%80%D1%8B%D0%B1%D0%B0%D0%BA%D0%BE%D0%B2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1935-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.7683,
+          55.4856
+        ]
+      },
+      "properties": {
+        "id": "EV-1935-03",
+        "date": "1935-06-21",
+        "year": 1935,
+        "title": "Восстановление четырёх пограничных округов БССР (Мозырского, Полоцкого, Слуцкого и Лепельского)",
+        "category": "границы и административное деление",
+        "location_name": "Полоцк",
+        "region_historical": "Приграничная зона БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Для укрепления западного рубежа БССР образованы пограничные административные округа вдоль линии советско-польской границы.",
+        "primary_image": "events/EV-1935-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1935-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9343,
+        "article_words": 1364,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D0%BE%D1%86%D0%BA%D0%B8%D0%B9_%D0%BE%D0%BA%D1%80%D1%83%D0%B3"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1935-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2997,
+          53.8879
+        ]
+      },
+      "properties": {
+        "id": "EV-1935-05",
+        "date": "1935-09-01",
+        "year": 1935,
+        "title": "Ликвидация кооперативов и белорусских читален Товарищества белорусской школы (ТБШ) в ряде поветов (1935–1936)",
+        "category": "культура, наука и образование",
+        "location_name": "Лида",
+        "region_historical": "Новогрудское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Польские власти свернули деятельность большинства ячеек ТБШ (основанного в 1921 г.), а в декабре 1936 г. организация была окончательно запрещена.",
+        "primary_image": "events/EV-1935-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1935-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8745,
+        "article_words": 1207,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%D0%B8%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D0%B1%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D1%88%D0%BA%D0%BE%D0%BB%D1%8B"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1935-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.8253,
+          53.5975
+        ]
+      },
+      "properties": {
+        "id": "EV-1935-04",
+        "date": "1935-10-01",
+        "year": 1935,
+        "title": "Закрытие Виленской и Новогрудской белорусских гимназий в рамках полонизации образования",
+        "category": "культура, наука и образование",
+        "location_name": "Новогрудок",
+        "region_historical": "Новогрудское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В середине 1930-х польские власти закрыли последние частные белорусские гимназии (в Радошковичах, Клецке, Новогрудке; к 1938 г. почти не осталось белорусских школ).",
+        "primary_image": "events/EV-1935-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1935-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9470,
+        "article_words": 1217,
+        "source_article_url": "https://be.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B2%D0%B0%D0%B3%D1%80%D1%83%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D1%96%D0%BC%D0%BD%D0%B0%D0%B7%D1%96%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1936-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1936-01",
+        "date": "1936-01-27",
+        "year": 1936,
+        "title": "Массовый процесс в Вильно над участниками «Белорусского народного фронта» / деятелями С. Притыцкого",
+        "category": "политика и государственность",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Виленское воеводство (Польша)",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "27 января 1936 года в Виленском окружном суде во время процесса 17-ти комсомольцев Западной Беларуси С. О. Притыцкий совершил покушение на провокатора Я. Стрельчука.",
+        "primary_image": "events/EV-1936-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1936-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8649,
+        "article_words": 1162,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D1%82%D1%8B%D1%86%D0%BA%D0%B8%D0%B9,_%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9_%D0%9E%D1%81%D0%B8%D0%BF%D0%BE%D0%B2%D0%B8%D1%87"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1936-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0139,
+          53.1327
+        ]
+      },
+      "properties": {
+        "id": "EV-1936-05",
+        "date": "1936-04-29",
+        "year": 1936,
+        "title": "Забастовки строителей и рабочих лесопильной промышленности в Барановичах и Лиде",
+        "category": "общество и социально-политические движения",
+        "location_name": "Барановичи",
+        "region_historical": "Новогрудское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Весенняя волна профсоюзных стачек в Западной Беларуси (вслед за общепольскими стачками весны 1936 года).",
+        "primary_image": "events/EV-1936-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1936-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7779,
+        "article_words": 1117,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1936-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.2016,
+          55.1848
+        ]
+      },
+      "properties": {
+        "id": "EV-1936-02",
+        "date": "1936-07-01",
+        "year": 1936,
+        "title": "Развитие стахановского движения и пуск Бобруйского шинного/резино-технического производства и швейных фабрик",
+        "category": "экономика и индустриализация",
+        "location_name": "Витебск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Перевод ведущих промышленных предприятий Минска, Витебска и Гомеля на стахановские методы работы в годы второй пятилетки.",
+        "primary_image": "events/EV-1936-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1936-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8371,
+        "article_words": 1181,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D1%85%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5_%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1936-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1936-03",
+        "date": "1936-11-12",
+        "year": 1936,
+        "title": "Установление нового закона о ликвидации национальных районов и переходе школ БССР на двуязычную систему (1936–1938)",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Обсуждение и принятие курса на пересмотр системы национальных сельсоветов и подготовку новой Конституции республики.",
+        "primary_image": "events/EV-1936-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1936-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8126,
+        "article_words": 1182,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1936-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1936-04",
+        "date": "1936-12-05",
+        "year": 1936,
+        "title": "Принятие Конституции СССР и начало разработки новой Конституции БССР",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "После утверждения союзной Конституции 1936 года в БССР начата подготовка нового Основного закона республики, принятого в феврале 1937 года.",
+        "primary_image": "events/EV-1936-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1936-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7288,
+        "article_words": 1078,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%86%D0%B8%D1%8F_%D0%A1%D0%A1%D0%A1%D0%A0_1936_%D0%B3%D0%BE%D0%B4%D0%B0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1937-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1937-01",
+        "date": "1937-02-19",
+        "year": 1937,
+        "title": "Принятие новой Конституции БССР на XII Чрезвычайном Всебелорусском съезде Советов",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Утверждена Конституция БССР 1937 года: высшим органом власти стал Верховный Совет БССР, закреплена победа колхозного строя и новой социальной структуры.",
+        "primary_image": "events/EV-1937-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1937-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7117,
+        "article_words": 954,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%86%D0%B8%D1%8F_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1937-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1937-02",
+        "date": "1937-06-16",
+        "year": 1937,
+        "title": "Самоубийство председателя ЦИК БССР Александра Червякова в Минске",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "На XVI съезде КП(б)Б после резких политических обвинений покончил с собой бессменный председатель ЦИК БССР (1920–1937) А. Г. Червяков.",
+        "primary_image": "events/EV-1937-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1937-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7187,
+        "article_words": 1071,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B5%D1%80%D0%B2%D1%8F%D0%BA%D0%BE%D0%B2,_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1937-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1937-07",
+        "date": "1937-09-15",
+        "year": 1937,
+        "title": "Открытие нового учебного корпуса и завершение застройки университетского городка БГУ в Минске",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Завершено формирование архитектурного комплекса Университетского городка БГУ по проекту И. Запорожца и Г. Лаврова.",
+        "primary_image": "events/EV-1937-07/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1937-07/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6681,
+        "article_words": 903,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1937-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1937-06",
+        "date": "1937-12-12",
+        "year": 1937,
+        "title": "Первые выборы в Верховный Совет СССР по Конституции 1936 года на территории БССР",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Избраны депутаты Совета Союза и Совета Национальностей от избирательных округов Белорусской ССР.",
+        "primary_image": "events/EV-1937-06/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1937-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6405,
+        "article_words": 991,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%92%D1%8B%D0%B1%D0%BE%D1%80%D1%8B_%D0%B2_%D0%92%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BD%D1%8B%D0%B9_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82_%D0%A1%D0%A1%D0%A1%D0%A0_(1937)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1938-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1938-01",
+        "date": "1938-01-15",
+        "year": 1938,
+        "title": "Введение областного административного деления в БССР (образованы 5 областей)",
+        "category": "границы и административное деление",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Первая сессия Верховного Совета СССР приняла изменения в Конституцию: в БССР упразднены пограничные округа и созданы Витебская, Гомельская, Минская, Могилёвская и Полесская (центр — Мозырь) области.",
+        "primary_image": "events/EV-1938-01/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1938-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6189,
+        "article_words": 881,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE-%D1%82%D0%B5%D1%80%D1%80%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1938-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1938-02",
+        "date": "1938-06-26",
+        "year": 1938,
+        "title": "Первые выборы в Верховный Совет БССР I созыва",
+        "category": "политика и государственность",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В 273 избирательных округах избраны депутаты Верховного Совета БССР; председателем Президиума ВС стал Н. Наталевич, председателем СНК — К. Киселёв.",
+        "primary_image": "events/EV-1938-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1938-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6142,
+        "article_words": 869,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BD%D1%8B%D0%B9_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%A1%D0%A1%D0%A0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1938-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.1688,
+          53.1325
+        ]
+      },
+      "properties": {
+        "id": "EV-1938-03",
+        "date": "1938-08-16",
+        "year": 1938,
+        "title": "Роспуск Компартии Польши и Коммунистической партии Западной Беларуси (КПЗБ) решением Коминтерна",
+        "category": "политика и государственность",
+        "location_name": "Белосток",
+        "region_historical": "Западная Беларусь (Польша)",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Исполком Коминтерна принял решение о роспуске КПП и входившей в неё КПЗБ, что привело к реорганизации подполья в Западной Беларуси накануне 1939 года.",
+        "primary_image": "events/EV-1938-03/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1938-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6438,
+        "article_words": 893,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D1%8F_%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1938-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1938-05",
+        "date": "1938-11-01",
+        "year": 1938,
+        "title": "Открытие нового здания Главпочтамта / завершение строительства нового здания Театра оперы и балета (1938–1939)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Завершение основных строительных работ по новому зданию Театра оперы и балета БССР на Троицкой горе в Минске (открыто в марте 1939 г.).",
+        "primary_image": "events/EV-1938-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1938-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8917,
+        "article_words": 1183,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1938-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1938-06",
+        "date": "1938-11-05",
+        "year": 1938,
+        "title": "Открытие Белорусской государственной филармонии (создана в 1937 г., первые регулярные сезоны 1937–1938 гг.)",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Развитие симфонической и хоровой школы в Минске; формирование Государственного оркестра и ансамблей БССР.",
+        "primary_image": "events/EV-1938-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1938-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8178,
+        "article_words": 1055,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-01",
+        "date": "1939-01-17",
+        "year": 1939,
+        "title": "Всесоюзная перепись населения в БССР (5,57 млн жителей в до-сентябрьских границах)",
+        "category": "общество и социально-политические движения",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "По данным переписи января 1939 года в пяти восточных областях БССР проживало 5 568 994 человека.",
+        "primary_image": "events/EV-1939-01/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-01/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9308,
+        "article_words": 1289,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D0%B5%D0%BF%D0%B8%D1%81%D1%8C_%D0%BD%D0%B0%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%A1%D0%A1%D0%A1%D0%A0_(1939)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-02",
+        "date": "1939-03-10",
+        "year": 1939,
+        "title": "Открытие нового здания Государственного театра оперы и балета в Минске",
+        "category": "культура, наука и образование",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Первым спектаклем на новой сцене стала опера Е. Тикоцкого «Михась Подгорный».",
+        "primary_image": "events/EV-1939-02/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-02/article.md",
+        "article_format": "v2_full",
+        "article_chars": 8191,
+        "article_words": 1136,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D0%B8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7341,
+          52.0976
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-03",
+        "date": "1939-09-01",
+        "year": 1939,
+        "title": "Начало Второй мировой войны: мобилизация граждан Западной Беларуси в Войско Польское и первые бомбардировки Бреста и Гродно",
+        "category": "военные события",
+        "location_name": "Брест (Брест-Литовск / Брест-над-Бугом)",
+        "region_historical": "Полесское воеводство (Западная Беларусь)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "1 сентября 1939 года немецкая авиация подвергла бомбардировке Брест и железнодорожные узлы Западной Беларуси; 14–17 сентября развернулись бои за Брестскую крепость.",
+        "primary_image": "events/EV-1939-03/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-03/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6856,
+        "article_words": 981,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B8_%D0%B7%D0%B0_%D0%91%D1%80%D0%B5%D1%81%D1%82_(1939)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.0644,
+          53.5978
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-04",
+        "date": "1939-09-17",
+        "year": 1939,
+        "title": "Начало похода Красной Армии в Западную Беларусь (Белорусский фронт под командованием М. Ковалёва)",
+        "category": "военные события",
+        "location_name": "Негорелое",
+        "region_historical": "Линия прежней советско-польской границы",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "На рассвете 17 сентября войска Белорусского фронта перешли границу и вступили на территорию Западной Беларуси (заняв Молодечно, Столбцы, Барановичи, Новогрудок).",
+        "primary_image": "events/EV-1939-04/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-04/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6463,
+        "article_words": 926,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D1%8B_%D0%B8_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%B8%D0%B8_%D0%BA_%D0%A1%D0%A1%D0%A1%D0%A0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.2528,
+          53.5872
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-05",
+        "date": "1939-09-18",
+        "year": 1939,
+        "title": "Скидельское восстание и бои восставших крестьян и рабочих против польской администрации",
+        "category": "военные события",
+        "location_name": "Скидель",
+        "region_historical": "Белостокское воеводство (Гродненский повет)",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "17–20 сентября 1939 года в Скиделе и окрестных деревнях вспыхнуло вооружённое выступление местных подпольщиков в поддержку наступавшей Красной Армии.",
+        "primary_image": "events/EV-1939-05/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-05/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6644,
+        "article_words": 954,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%B8%D0%B4%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B5_%D0%B2%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D0%B5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.8131,
+          53.6694
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-06",
+        "date": "1939-09-20",
+        "year": 1939,
+        "title": "Бои за Гродно между отрядами польской обороны и передовыми частями РККА",
+        "category": "военные события",
+        "location_name": "Гродно",
+        "region_historical": "Гродненский повет",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "20–22 сентября 1939 года в Гродно шли уличные бои за мосты через Неман; 22 сентября город перешёл под контроль Красной Армии.",
+        "primary_image": "events/EV-1939-06/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-06/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6928,
+        "article_words": 990,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B9_%D0%B7%D0%B0_%D0%93%D1%80%D0%BE%D0%B4%D0%BD%D0%BE_(1939)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7341,
+          52.0976
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-08",
+        "date": "1939-09-28",
+        "year": 1939,
+        "title": "Подписание Договора о дружбе и границе между СССР и Германией (граница по Бугу и Нареву)",
+        "category": "границы и административное деление",
+        "location_name": "Брест (Брест-Литовск / Брест-над-Бугом)",
+        "region_historical": "Западная граница БССР по реке Западный Буг",
+        "on_modern_belarus_territory": true,
+        "event_scope": "border_treaty_applied",
+        "coord_precision": "city",
+        "description": "Зафиксирована новая западная граница СССР по рекам Западный Буг и Нарев (западнее Бреста и Белостока).",
+        "primary_image": "events/EV-1939-08/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-08/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9583,
+        "article_words": 1311,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80_%D0%BE_%D0%B4%D1%80%D1%83%D0%B6%D0%B1%D0%B5_%D0%B8_%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5_%D0%BC%D0%B5%D0%B6%D0%B4%D1%83_%D0%A1%D0%A1%D0%A1%D0%A0_%D0%B8_%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D0%B5%D0%B9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.2797,
+          54.6872
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-09",
+        "date": "1939-10-10",
+        "year": 1939,
+        "title": "Договор о передаче города Вильно и Виленской области Литовской Республике",
+        "category": "границы и административное деление",
+        "location_name": "Вильно (Вильнюс)",
+        "region_historical": "Виленский край",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "СССР передал Литве город Вильно и часть прилегающего края (фактический вывод советской администрации 27–28 октября 1939 г.).",
+        "primary_image": "events/EV-1939-09/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-09/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9225,
+        "article_words": 1266,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.1688,
+          53.1325
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-10",
+        "date": "1939-10-28",
+        "year": 1939,
+        "title": "Народное собрание Западной Беларуси в Белостоке и провозглашение советской власти",
+        "category": "политика и государственность",
+        "location_name": "Белосток",
+        "region_historical": "Западная Беларусь",
+        "on_modern_belarus_territory": false,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "28–30 октября 1939 года Народное собрание Западной Беларуси приняло декларации об установлении советской власти и вхождении края в состав БССР.",
+        "primary_image": "events/EV-1939-10/images/01.png",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-10/article.md",
+        "article_format": "v2_full",
+        "article_chars": 10852,
+        "article_words": 1573,
+        "source_article_url": "https://be.wikipedia.org/wiki/%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B_%D0%A1%D1%85%D0%BE%D0%B4_%D0%97%D0%B0%D1%85%D0%BE%D0%B4%D0%BD%D1%8F%D0%B9_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%96"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.559,
+          53.9006
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-11",
+        "date": "1939-11-14",
+        "year": 1939,
+        "title": "Закон Верховного Совета БССР о принятии Западной Беларуси в состав Белорусской ССР",
+        "category": "границы и административное деление",
+        "location_name": "Минск",
+        "region_historical": "БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Внеочередная сессия Верховного Совета БССР (вслед за законом ВС СССР от 2 ноября 1939 г.) юридически оформила воссоединение Западной Беларуси с БССР.",
+        "primary_image": "events/EV-1939-11/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-11/article.md",
+        "article_format": "v2_full",
+        "article_chars": 9754,
+        "article_words": 1496,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%B8%D0%B8_%D0%BA_%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%A1%D0%A1%D0%A0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0951,
+          52.1229
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-13",
+        "date": "1939-11-16",
+        "year": 1939,
+        "title": "Открытие первого кинотеатра и советских школ на белорусском языке в Пинске и Бресте",
+        "category": "культура, наука и образование",
+        "location_name": "Пинск",
+        "region_historical": "Западные области БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Осенью 1939 г. в городах Западной Беларуси началась массовая организация государственных белорусских школ, изб-читален и органов печати.",
+        "primary_image": "events/EV-1939-13/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-13/article.md",
+        "article_format": "v2_full",
+        "article_chars": 6706,
+        "article_words": 936,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D0%BD%D1%81%D0%BA"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0139,
+          53.1327
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-12",
+        "date": "1939-12-04",
+        "year": 1939,
+        "title": "Образование пяти западных областей БССР: Барановичской, Белостокской, Брестской, Вилейской и Пинской",
+        "category": "границы и административное деление",
+        "location_name": "Барановичи",
+        "region_historical": "Западные области БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "Указом Президиума ВС СССР на воссоединённой территории образованы 5 областей БССР; общая площадь республики достигла ~225,7 тыс. км², население — около 10,3 млн человек.",
+        "primary_image": "events/EV-1939-12/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-12/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7629,
+        "article_words": 1261,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EV-1939-14",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.85,
+          54.3167
+        ]
+      },
+      "properties": {
+        "id": "EV-1939-14",
+        "date": "1939-12-10",
+        "year": 1939,
+        "title": "Начало перешивки железнодорожной колеи в Западной Беларуси (Брест — Барановичи — Минск — Вилейка) на советский стандарт",
+        "category": "экономика и индустриализация",
+        "location_name": "Молодечно",
+        "region_historical": "Вилейская область БССР",
+        "on_modern_belarus_territory": true,
+        "event_scope": "in_territory",
+        "coord_precision": "city",
+        "description": "В ноябре–декабре 1939 г. проведена масштабная реконструкция железнодорожных магистралей западных областей для интеграции с сетью дорог БССР и СССР.",
+        "primary_image": "events/EV-1939-14/images/01.jpg",
+        "images_count": 3,
+        "article_md_path": "events/EV-1939-14/article.md",
+        "article_format": "v2_full",
+        "article_chars": 7487,
+        "article_words": 1188,
+        "source_article_url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0"
+      }
+    }
+  ]
+}

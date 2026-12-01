@@ -1,0 +1,29 @@
+#!/bin/sh
+# Blocks the commit if format, lint, typecheck or unit tests fail.
+# Activated by `npm install` in web/ (package.json "prepare" sets core.hooksPath=.githooks).
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+
+if [ ! -d "$ROOT/web/node_modules" ]; then
+  echo "pre-commit: web/node_modules missing. Run: cd web && npm install" >&2
+  exit 1
+fi
+
+# MinGit on Windows ships without /usr/bin/env, so the npm sh-shim fails there; fall back to npm.cmd.
+if npm --version >/dev/null 2>&1; then
+  NPM=npm
+elif npm.cmd --version >/dev/null 2>&1; then
+  NPM=npm.cmd
+else
+  echo "pre-commit: npm not found on PATH." >&2
+  exit 1
+fi
+
+echo "pre-commit: running web checks (format, lint, typecheck, test)..."
+cd "$ROOT/web"
+if ! "$NPM" run --silent check; then
+  echo "" >&2
+  echo "pre-commit: BLOCKED. Fix the errors above (try: npm run format && npm run lint:fix)." >&2
+  exit 1
+fi

@@ -1,0 +1,21 @@
+# Node / web build
+node_modules/
+web/dist/
+web/coverage/
+web/.vite/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Third-party 12 MB source document for the extremism audit: keep local, do not commit
+6b09958745b221.91627404_spisok-ekstremistskix-materialov.doc
