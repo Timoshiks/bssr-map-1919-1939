@@ -1,4 +1,4 @@
-import { dayIndexToIso, isoToDayIndex } from './dateIndex';
+import { dayIndexToIso, DEFAULT_DAY_INDEX, isoToDayIndex } from './dateIndex';
 import { createDefaultCategories, DEFAULT_CAMERA } from './store';
 import { ALL_CATEGORY_IDS } from './types';
 import type { CategoryId, MapCamera } from './types';
@@ -15,7 +15,7 @@ const VALID_EV_ID = /^EV-\d{4}-\d{2}$/;
 
 function defaultParsedState(): ParsedUrlState {
   return {
-    dayIndex: 0,
+    dayIndex: DEFAULT_DAY_INDEX,
     camera: { ...DEFAULT_CAMERA },
     activeCategories: createDefaultCategories(),
     eventId: null,
@@ -36,7 +36,7 @@ export function parseInitialUrl(search: string): ParsedUrlState {
   const params = new URLSearchParams(search);
   const rawDate = params.get('d');
 
-  let dayIndex = 0;
+  let dayIndex = DEFAULT_DAY_INDEX;
   if (rawDate !== null) {
     const parsedDay = isoToDayIndex(rawDate);
     if (parsedDay === null) {

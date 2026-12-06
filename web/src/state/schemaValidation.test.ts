@@ -14,7 +14,7 @@ describe('exported public data & budgets (AC-30, NFR-05)', () => {
   const eventsRaw = readFileSync(eventsPath);
   const bordersRaw = readFileSync(bordersPath);
 
-  it('keeps borders.topo.json under 30 KB gzip and decodes 7 valid polygons + 11 stages', () => {
+  it('keeps borders.topo.json under 30 KB gzip and decodes 8 valid polygons + 11 stages', () => {
     const gzBytes = gzipSync(bordersRaw, { level: 9 }).length;
     expect(gzBytes).toBeLessThanOrEqual(30_720);
 
@@ -27,16 +27,16 @@ describe('exported public data & budgets (AC-30, NFR-05)', () => {
 
     const fc = feature(topo, topo.objects.borders);
     expect(fc.type).toBe('FeatureCollection');
-    expect(fc.features.length).toBe(7);
+    expect(fc.features.length).toBe(8);
   });
 
-  it('keeps events.json under 50 KB gzip with 127 valid events and AC-30 sources', () => {
+  it('keeps events.json under 50 KB gzip with 129 valid events and AC-30 sources', () => {
     const gzBytes = gzipSync(eventsRaw, { level: 9 }).length;
     expect(gzBytes).toBeLessThanOrEqual(51_200);
 
     const payload = JSON.parse(eventsRaw.toString('utf8')) as EventsJsonPayload;
     const allowedCats = new Set<string>(ALL_CATEGORY_IDS);
-    expect(payload.events.length).toBe(127);
+    expect(payload.events.length).toBe(129);
 
     for (const ev of payload.events) {
       expect(allowedCats.has(ev.category)).toBe(true);

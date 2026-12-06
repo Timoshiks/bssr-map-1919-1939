@@ -10,9 +10,14 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   activeBorderStage,
   borderStages,
+  DEFAULT_CAMERA,
+  eventsById,
+  eventsInSelectedYear,
   mapCamera,
   mobilePreview,
+  selectedDayIndex,
   selectedPanel,
+  timelineMode,
   visibleEvents,
 } from '../state/store';
 import type { BordersTopology } from '../state/types';
@@ -95,11 +100,18 @@ export function MapCanvas({ topology }: MapCanvasProps) {
       setWorkerUrl(workerUrl);
 
       const cam = mapCamera.value;
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hasCustomUrlCamera =
+        typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('z');
+      const shouldIntroFly = !prefersReducedMotion && !hasCustomUrlCamera;
+
       const map: MapLibreMap = new MapLibreMapCtor({
         container,
         style: './map-style.json',
         center: [cam.lng, cam.lat],
-        zoom: cam.zoom,
+        zoom: shouldIntroFly ? Math.max(3.6, cam.zoom - 1.8) : cam.zoom,
         minZoom: 1.2,
         maxZoom: 16,
         renderWorldCopies: false,
@@ -131,6 +143,15 @@ export function MapCanvas({ topology }: MapCanvasProps) {
 
       map.on('load', () => {
         if (disposed) return;
+
+        if (shouldIntroFly) {
+          map.flyTo({
+            center: [cam.lng, cam.lat],
+            zoom: cam.zoom,
+            duration: 1350,
+            essential: true,
+          });
+        }
 
         const bordersCtrl = addBordersLayers(map, topology, borderStages.value);
         const eventsCtrl = addEventsLayers(map, visibleEvents.value);
@@ -291,6 +312,40 @@ export function MapCanvas({ topology }: MapCanvasProps) {
     };
   }, [topology]);
 
+  const panel = selectedPanel.value;
+  const mode = timelineMode.value;
+  const day = selectedDayIndex.value;
+  const yearEvents = eventsInSelectedYear.value;
+
+  const sliderEvent =
+    mode === 'year_events' && yearEvents.length > 0
+      ? (yearEvents.find((ev) => ev.startDayIndex === day) ??
+        yearEvents.reduce((best, ev) =>
+          Math.abs(ev.startDayIndex - day) < Math.abs(best.startDayIndex - day) ? ev : best,
+        ))
+      : null;
+
+  const focusedEvent =
+    sliderEvent ?? (panel?.type === 'event' ? (eventsById.value.get(panel.eventId) ?? null) : null);
+
+  const handleRecenterClick = (): void => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (focusedEvent) {
+      map.flyTo({
+        center: [focusedEvent.lon, focusedEvent.lat],
+        zoom: Math.max(map.getZoom(), 9.5),
+        duration: 850,
+      });
+      return;
+    }
+    map.flyTo({
+      center: [DEFAULT_CAMERA.lng, DEFAULT_CAMERA.lat],
+      zoom: DEFAULT_CAMERA.zoom,
+      duration: 750,
+    });
+  };
+
   return (
     <div class="map-stage">
       <div
@@ -299,7 +354,33 @@ export function MapCanvas({ topology }: MapCanvasProps) {
         aria-label="Историческая карта БССР 1919–1939"
       />
       {!webglError && (
-        <div class="map-zoom-stack" role="group" aria-label="Масштаб карты">
+        <div class="map-zoom-stack" role="group" aria-label="Управление картой">
+          <button
+            type="button"
+            class={`map-fab-btn ${focusedEvent ? 'is-target-event' : ''}`}
+            aria-label={
+              focusedEvent
+                ? `Приблизить к событию: ${focusedEvent.location_name}`
+                : 'Вернуть карту к Беларуси'
+            }
+            title={focusedEvent ? `К событию (${focusedEvent.location_name})` : 'К Беларуси'}
+            onClick={handleRecenterClick}
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+            </svg>
+          </button>
           <button
             type="button"
             class="map-fab-btn"

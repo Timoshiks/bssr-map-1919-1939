@@ -25,6 +25,7 @@ function toFeatureCollection(
         id: ev.id,
         category: ev.category,
         title: ev.title,
+        location_name: ev.location_name,
       },
     })),
   };
@@ -96,8 +97,8 @@ export function addEventsLayers(
     filter: ['has', 'point_count'],
     paint: {
       'circle-color': ['step', ['get', 'point_count'], '#202024', 10, '#141416'],
-      'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21],
-      'circle-stroke-width': 2.5,
+      'circle-radius': ['step', ['get', 'point_count'], 14, 10, 17],
+      'circle-stroke-width': 2.2,
       'circle-stroke-color': '#FFFFFF',
     },
   });
@@ -110,7 +111,7 @@ export function addEventsLayers(
     layout: {
       'text-field': ['get', 'point_count_abbreviated'],
       'text-font': ['Noto Sans Bold'],
-      'text-size': 13,
+      'text-size': 12,
       'text-allow-overlap': true,
     },
     paint: {
@@ -125,34 +126,45 @@ export function addEventsLayers(
     filter: ['!', ['has', 'point_count']],
     layout: {
       'icon-image': ['concat', 'cat-', ['get', 'category']],
-      'icon-size': 0.92,
+      'icon-size': 0.88,
       'icon-allow-overlap': true,
       'icon-ignore-placement': true,
+      'text-field': ['get', 'location_name'],
+      'text-font': ['Noto Sans Bold'],
+      'text-size': 11.5,
+      'text-anchor': 'top',
+      'text-offset': [0, 1.35],
+      'text-max-width': 9,
+      'text-optional': true,
+      'text-allow-overlap': false,
+    },
+    paint: {
+      'text-color': '#18181B',
+      'text-halo-color': 'rgba(250, 248, 242, 0.96)',
+      'text-halo-width': 2.2,
     },
   });
 
+  // Keep major & regional city labels readable above clusters/markers when multiple points share a city
+  for (const labelLayer of ['label_city', 'label_city_major']) {
+    if (map.getLayer(labelLayer)) {
+      map.moveLayer(labelLayer);
+    }
+  }
+
   let lastSignature = initialEvents.map((e) => e.id).join(',');
-  let inFlight = false;
+  let rafId: number | null = null;
   let pendingFC: FeatureCollection<Point, GeoJsonProperties> | null = null;
 
-  const flush = (fc: FeatureCollection<Point, GeoJsonProperties>): void => {
+  const flush = (): void => {
+    rafId = null;
+    if (pendingFC === null) return;
+    const fc = pendingFC;
+    pendingFC = null;
     const src = map.getSource<GeoJSONSource>(EVENTS_SOURCE_ID);
     if (!src) return;
-    inFlight = true;
     void src.setData(fc);
   };
-
-  const onSourceData = (e: { sourceId: string; isSourceLoaded?: boolean }): void => {
-    if (e.sourceId !== EVENTS_SOURCE_ID || !e.isSourceLoaded) return;
-    inFlight = false;
-    if (pendingFC !== null) {
-      const next = pendingFC;
-      pendingFC = null;
-      flush(next);
-    }
-  };
-
-  map.on('sourcedata', onSourceData);
 
   return {
     update(events: readonly RuntimeEvent[]): void {
@@ -160,15 +172,16 @@ export function addEventsLayers(
       if (nextSignature === lastSignature) return;
       lastSignature = nextSignature;
 
-      const nextFC = toFeatureCollection(events);
-      if (inFlight) {
-        pendingFC = nextFC;
-        return;
+      pendingFC = toFeatureCollection(events);
+      if (rafId === null) {
+        rafId = requestAnimationFrame(flush);
       }
-      flush(nextFC);
     },
     destroy(): void {
-      map.off('sourcedata', onSourceData);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       pendingFC = null;
     },
   };

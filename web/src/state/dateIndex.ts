@@ -1,19 +1,21 @@
 /**
- * Single owner of calendar math for the 1919-01-01..1939-12-31 range.
+ * Single owner of calendar math for the 1918-01-01..1939-12-31 range.
  *
- * The app state stores dates as an integer dayIndex (0 = 1919-01-01, 7669 = 1939-12-31).
+ * The app state stores dates as an integer dayIndex (0 = 1918-01-01, 365 = 1919-01-01, 8034 = 1939-12-31).
  * Everything here is UTC-only: local-time Date APIs shift the day for users outside UTC+3.
  */
 
 const MS_PER_DAY = 86_400_000;
-const EPOCH_MS = Date.UTC(1919, 0, 1);
+const EPOCH_MS = Date.UTC(1918, 0, 1);
 
-export const RANGE_START_ISO = '1919-01-01';
+export const RANGE_START_ISO = '1918-01-01';
 export const RANGE_END_ISO = '1939-12-31';
-export const MIN_YEAR = 1919;
+export const MIN_YEAR = 1918;
 export const MAX_YEAR = 1939;
-/** 21 years * 365 + 5 leap days (1920, 1924, 1928, 1932, 1936) - 1. */
-export const MAX_DAY_INDEX = 7669;
+/** Default startup date: 1919-01-01 (dayIndex 365). */
+export const DEFAULT_DAY_INDEX = 365;
+/** 22 years * 365 + 5 leap days (1920, 1924, 1928, 1932, 1936) - 1. */
+export const MAX_DAY_INDEX = 8034;
 
 /** Genitive month names. Intl 'ru' long format appends « г.», which AC-03 does not want. */
 const MONTHS_GENITIVE = [

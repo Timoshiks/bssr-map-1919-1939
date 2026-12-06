@@ -1,6 +1,13 @@
 import { computed, signal } from '@preact/signals';
 
-import { dayIndexToYear, isoToDayIndex, MAX_YEAR, MIN_YEAR, yearBounds } from './dateIndex';
+import {
+  dayIndexToYear,
+  DEFAULT_DAY_INDEX,
+  isoToDayIndex,
+  MAX_YEAR,
+  MIN_YEAR,
+  yearBounds,
+} from './dateIndex';
 import { ALL_CATEGORY_IDS } from './types';
 import type {
   ActivePanel,
@@ -185,6 +192,10 @@ export function pickRepresentativeDayForYear(
   events: readonly RuntimeEvent[],
   enabledCategories: ReadonlySet<CategoryId>,
 ): number {
+  // In 1920 show Litbel (active 1919-02-27..1920-07-11) on the general year map
+  if (year === 1920) {
+    return yearBounds(1920).start;
+  }
   const yearStages = getBorderStagesInYear(year, stages);
   if (yearStages[0]) return yearStages[0].validFromIndex;
   const yearEvents = getEventsInYear(year, events, enabledCategories);
@@ -221,7 +232,7 @@ function readInitialTheme(): AppTheme {
   }
 }
 
-export const selectedDayIndex = signal<number>(0);
+export const selectedDayIndex = signal<number>(DEFAULT_DAY_INDEX);
 export const timelineMode = signal<TimelineMode>('years');
 export const mobilePreview = signal<boolean>(false);
 export const appTheme = signal<AppTheme>(readInitialTheme());
@@ -250,11 +261,12 @@ export function isEventVisibleInMode(
   enabledCategories: ReadonlySet<CategoryId>,
 ): boolean {
   if (!enabledCategories.has(ev.category)) return false;
+  const evEnd = ev.endDayIndex ?? ev.startDayIndex;
   if (mode === 'years') {
     const { start, end } = yearBounds(dayIndexToYear(dayIndex));
-    return ev.startDayIndex >= start && ev.startDayIndex <= end;
+    return ev.startDayIndex <= end && evEnd >= start;
   }
-  return isEventVisible(dayIndex, ev, enabledCategories);
+  return dayIndex >= ev.startDayIndex && dayIndex <= evEnd;
 }
 
 export const visibleEvents = computed<RuntimeEvent[]>(() =>

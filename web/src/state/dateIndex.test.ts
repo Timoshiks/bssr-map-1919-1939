@@ -26,7 +26,7 @@ describe('dateIndex', () => {
 
   it('rejects out-of-range and malformed input (AC-29)', () => {
     for (const bad of [
-      '1918-12-31',
+      '1917-12-31',
       '1940-01-01',
       '0019-01-01',
       '1939-9-17',
@@ -48,7 +48,7 @@ describe('dateIndex', () => {
     const idx = isoToDayIndex('1939-09-17');
     expect(idx).not.toBeNull();
     expect(formatRuLong(idx ?? 0)).toBe('17 сентября 1939');
-    expect(formatRuLong(0)).toBe('1 января 1919');
+    expect(formatRuLong(0)).toBe('1 января 1918');
     expect(formatRuLong(MAX_DAY_INDEX)).toBe('31 декабря 1939');
   });
 

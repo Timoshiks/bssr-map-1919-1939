@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { isoToDayIndex } from './dateIndex';
+import { DEFAULT_DAY_INDEX, isoToDayIndex } from './dateIndex';
 import { createDefaultCategories, DEFAULT_CAMERA } from './store';
 import { buildShareUrl, parseInitialUrl } from './urlSync';
 
 describe('urlSync (AC-26..29)', () => {
   it('returns default 1919-01-01 state when URL has no params (AC-26)', () => {
     const parsed = parseInitialUrl('');
-    expect(parsed.dayIndex).toBe(0);
+    expect(parsed.dayIndex).toBe(DEFAULT_DAY_INDEX);
     expect(parsed.camera).toEqual(DEFAULT_CAMERA);
     expect(parsed.activeCategories.size).toBe(6);
     expect(parsed.eventId).toBeNull();
@@ -27,13 +27,13 @@ describe('urlSync (AC-26..29)', () => {
 
   it('resets entire state to defaults when date is invalid or out of range (AC-29)', () => {
     for (const qs of [
-      '?d=1918-12-31&lat=55&lng=30&z=8&ev=EV-1919-01',
+      '?d=1917-12-31&lat=55&lng=30&z=8&ev=EV-1919-01',
       '?d=1940-01-01&lat=55&lng=30&z=8',
       '?d=1921-02-29&cat=culture',
       '?d=not-a-date&lat=55',
     ]) {
       const parsed = parseInitialUrl(qs);
-      expect(parsed.dayIndex).toBe(0);
+      expect(parsed.dayIndex).toBe(DEFAULT_DAY_INDEX);
       expect(parsed.camera).toEqual(DEFAULT_CAMERA);
       expect(parsed.eventId).toBeNull();
       expect(parsed.activeCategories.size).toBe(6);

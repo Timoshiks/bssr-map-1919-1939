@@ -104,8 +104,9 @@ describe('store pure helpers', () => {
       isoToDayIndex('1930-11-08'),
     ]);
 
-    expect(findAdjacentKeyDate(0, keys, 'prev')).toBeNull();
-    expect(findAdjacentKeyDate(0, keys, 'next')).toBe(isoToDayIndex('1919-02-27'));
+    const jan1919 = isoToDayIndex('1919-01-01') ?? 0;
+    expect(findAdjacentKeyDate(jan1919, keys, 'prev')).toBeNull();
+    expect(findAdjacentKeyDate(jan1919, keys, 'next')).toBe(isoToDayIndex('1919-02-27'));
     expect(findAdjacentKeyDate(isoToDayIndex('1930-11-08') ?? 0, keys, 'next')).toBeNull();
   });
 
@@ -124,7 +125,7 @@ describe('store pure helpers', () => {
     expect(findActiveBorderStage(isoToDayIndex('1919-06-01') ?? 0, stages)?.geometry_id).toBeNull();
   });
 
-  it('builds 21 year summaries and picks representative day for a year', () => {
+  it('builds 22 year summaries (1918–1939) and picks representative day for a year', () => {
     const stages = [makeStage('BR-1924-01', '1924-03-03', '1926-12-05', 'BR-1924-01')];
     const events = [
       makeEvent('EV-1925-01', '1925-07-10', 'politics'),
@@ -132,7 +133,7 @@ describe('store pure helpers', () => {
     ];
     const cats = createDefaultCategories();
     const summaries = buildYearSummaries(stages, events, cats);
-    expect(summaries).toHaveLength(21);
+    expect(summaries).toHaveLength(22);
     expect(summaries.find((s) => s.year === 1925)?.eventCount).toBe(2);
     expect(getEventsInYear(1925, events, cats).map((e) => e.id)).toEqual([
       'EV-1925-01',
@@ -149,7 +150,10 @@ describe('store pure helpers', () => {
     );
 
     const mar1925 = isoToDayIndex('1925-03-01') ?? 0;
+    const sep1925 = isoToDayIndex('1925-09-01') ?? 0;
     expect(isEventVisibleInMode(mar1925, 'years', events[1]!, cats)).toBe(true);
     expect(isEventVisibleInMode(mar1925, 'year_events', events[1]!, cats)).toBe(false);
+    expect(isEventVisibleInMode(sep1925, 'year_events', events[1]!, cats)).toBe(true);
+    expect(isEventVisibleInMode(sep1925 - 5, 'year_events', events[1]!, cats)).toBe(false);
   });
 });
