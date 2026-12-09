@@ -4,6 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { ArticleReader } from './components/ArticleReader';
 import { BorderSheet } from './components/BorderSheet';
 import { ClusterList } from './components/ClusterList';
+import { EmptyState } from './components/EmptyState';
 import { EventSheet } from './components/EventSheet';
 import { NoBorderBanner } from './components/NoBorderBanner';
 import { TimelineBar } from './components/TimelineBar';
@@ -30,6 +31,7 @@ import { parseInitialUrl, scheduleUrlReplace } from './state/urlSync';
 
 export function App() {
   const [topology, setTopology] = useState<BordersTopology | null>(null);
+  const [reloadNonce, setReloadNonce] = useState(0);
 
   useEffect(() => {
     const initial = parseInitialUrl(window.location.search);
@@ -37,10 +39,33 @@ export function App() {
     mapCamera.value = initial.camera;
     activeCategories.value = initial.activeCategories;
 
+    const stopUrlSync = effect(() => {
+      const dayIndex = selectedDayIndex.value;
+      const camera = mapCamera.value;
+      const cats = activeCategories.value;
+      const panel = selectedPanel.value;
+      if (!dataLoaded.value) return;
+
+      scheduleUrlReplace(() => ({
+        dayIndex,
+        camera,
+        activeCategories: cats,
+        eventId: panel?.type === 'event' ? panel.eventId : undefined,
+      }));
+    });
+
+    return () => {
+      stopUrlSync();
+    };
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
+    const initial = parseInitialUrl(window.location.search);
 
     const loadAll = async (): Promise<void> => {
       try {
+        dataError.value = null;
         const [evRes, topoRes] = await Promise.all([
           fetch('./data/events.json'),
           fetch('./data/borders.topo.json'),
@@ -63,34 +88,17 @@ export function App() {
       } catch (err) {
         console.error('Failed to load historical datasets', err);
         if (!cancelled) {
-          dataError.value =
-            'Не удалось загрузить исторические данные. Попробуйте обновить страницу.';
+          dataError.value = 'Не удалось загрузить исторические данные';
         }
       }
     };
 
     void loadAll();
 
-    const stopUrlSync = effect(() => {
-      const dayIndex = selectedDayIndex.value;
-      const camera = mapCamera.value;
-      const cats = activeCategories.value;
-      const panel = selectedPanel.value;
-      if (!dataLoaded.value) return;
-
-      scheduleUrlReplace(() => ({
-        dayIndex,
-        camera,
-        activeCategories: cats,
-        eventId: panel?.type === 'event' ? panel.eventId : undefined,
-      }));
-    });
-
     return () => {
       cancelled = true;
-      stopUrlSync();
     };
-  }, []);
+  }, [reloadNonce]);
 
   const panel = selectedPanel.value;
   const lookup = eventsById.value;
@@ -115,8 +123,17 @@ export function App() {
           <MapCanvas topology={topology} />
           <NoBorderBanner />
           {dataError.value && (
-            <div class="data-error-banner" role="alert">
-              {dataError.value}
+            <div class="status-card" role="alert">
+              <EmptyState
+                icon="alert"
+                title={dataError.value}
+                description="Проверьте подключение и повторите попытку"
+                actionLabel="Повторить загрузку"
+                onAction={() => {
+                  dataError.value = null;
+                  setReloadNonce((n) => n + 1);
+                }}
+              />
             </div>
           )}
         </main>

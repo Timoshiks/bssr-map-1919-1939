@@ -1,4 +1,4 @@
-import { useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 import {
   activeCategories,
@@ -18,12 +18,74 @@ import type { CategoryId } from '../state/types';
 import { buildShareUrl } from '../state/urlSync';
 import { CategoryIcon } from './CategoryBadge';
 
+interface CategoryTileGridProps {
+  counts: ReadonlyMap<CategoryId, number>;
+}
+
+function CategoryTileGrid({ counts }: CategoryTileGridProps) {
+  return (
+    <div class="cat-tile-grid" role="group" aria-label="Категории событий">
+      {ALL_CATEGORY_IDS.map((catId) => {
+        const meta = CATEGORY_META[catId];
+        const checked = activeCategories.value.has(catId);
+        const totalInCat = counts.get(catId) ?? 0;
+        return (
+          <button
+            key={catId}
+            type="button"
+            role="checkbox"
+            aria-checked={checked}
+            aria-label={`${meta.label}: ${totalInCat}`}
+            title={meta.label}
+            class={`cat-tile ${checked ? 'is-on' : ''}`}
+            onClick={() => toggleCategory(catId)}
+          >
+            <span class="cat-tile-top">
+              <span class="cat-tile-icon" aria-hidden="true">
+                <CategoryIcon category={catId} size={16} />
+              </span>
+              <span class="cat-tile-count tabular">{totalInCat}</span>
+            </span>
+            <span class="cat-tile-label">{meta.shortLabel}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function TopBar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [shareFallbackUrl, setShareFallbackUrl] = useState<string | null>(null);
   const [copiedToast, setCopiedToast] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
   const shareInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!menuOpen && !filterOpen && shareFallbackUrl === null) return;
+    const onKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setFilterOpen(false);
+        setShareFallbackUrl(null);
+      }
+    };
+    const onPointerDown = (e: PointerEvent): void => {
+      const root = headerRef.current;
+      if (root && e.target instanceof Node && !root.contains(e.target)) {
+        setMenuOpen(false);
+        setFilterOpen(false);
+        setShareFallbackUrl(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [menuOpen, filterOpen, shareFallbackUrl]);
 
   const enabledCount = activeCategories.value.size;
   const totalCats = ALL_CATEGORY_IDS.length;
@@ -50,7 +112,7 @@ export function TopBar() {
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: 'Интерактивная карта БССР (1919–1939)',
+          title: 'Интерактивная карта БССР (1918–1939)',
           url: shareUrl,
         });
         return;
@@ -76,7 +138,7 @@ export function TopBar() {
   };
 
   return (
-    <header class="top-bar" aria-label="Панель управления картой">
+    <header ref={headerRef} class="top-bar" aria-label="Панель управления картой">
       {/* Desktop toolbar */}
       <div class="top-bar-actions desktop-toolbar">
         <button
@@ -95,7 +157,7 @@ export function TopBar() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -103,7 +165,7 @@ export function TopBar() {
             <path d="M3 6h18M7 12h10M10 18h4" />
           </svg>
           <span>Категории</span>
-          <span class="btn-meta">
+          <span class="btn-meta tabular">
             {enabledCount}/{totalCats}
           </span>
         </button>
@@ -122,7 +184,7 @@ export function TopBar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
+              stroke-width="1.75"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -137,7 +199,7 @@ export function TopBar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
+              stroke-width="1.75"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -162,7 +224,7 @@ export function TopBar() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -190,7 +252,7 @@ export function TopBar() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -230,12 +292,12 @@ export function TopBar() {
           }}
         >
           <svg
-            width="19"
-            height="19"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.9"
+            stroke-width="1.8"
             stroke-linecap="round"
             aria-hidden="true"
           >
@@ -250,7 +312,7 @@ export function TopBar() {
         </div>
       )}
 
-      {/* Mobile Menu Drawer (theme picker + categories + share) */}
+      {/* Mobile Menu Drawer — Variant A: sliding exclusion pill + 2x3 tactile category tiles */}
       {menuOpen && (
         <div
           id="mobile-menu-drawer"
@@ -268,12 +330,12 @@ export function TopBar() {
                 onClick={() => setMenuOpen(false)}
               >
                 <svg
-                  width="16"
-                  height="16"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2"
+                  stroke-width="1.75"
                   stroke-linecap="round"
                   aria-hidden="true"
                 >
@@ -281,7 +343,12 @@ export function TopBar() {
                 </svg>
               </button>
             </div>
-            <div class="theme-segmented" role="group" aria-label="Выбор темы">
+            <div
+              class={`theme-segmented ${currentTheme === 'dark' ? 'is-dark' : ''}`}
+              role="group"
+              aria-label="Выбор темы"
+            >
+              <span class="theme-thumb" aria-hidden="true" />
               <button
                 type="button"
                 class={`theme-opt ${currentTheme === 'light' ? 'is-active' : ''}`}
@@ -303,42 +370,37 @@ export function TopBar() {
 
           <div class="menu-section">
             <div class="menu-section-head">
-              <span class="menu-section-label">
-                Категории ({enabledCount}/{totalCats})
+              <span class="menu-section-label tabular">
+                Категории {enabledCount}/{totalCats}
               </span>
-              <div class="popover-head-actions">
-                <button type="button" class="text-btn" onClick={() => setAllCategories(true)}>
+              <div class="quick-pill-group">
+                <button
+                  type="button"
+                  class={`quick-pill-btn ${enabledCount === totalCats ? 'is-current' : ''}`}
+                  onClick={() => setAllCategories(true)}
+                >
                   Все
                 </button>
-                <button type="button" class="text-btn" onClick={() => setAllCategories(false)}>
+                <button
+                  type="button"
+                  class={`quick-pill-btn ${enabledCount === 0 ? 'is-current' : ''}`}
+                  onClick={() => setAllCategories(false)}
+                >
                   Снять
                 </button>
               </div>
             </div>
 
-            <ul class="filter-list">
-              {ALL_CATEGORY_IDS.map((catId) => {
-                const meta = CATEGORY_META[catId];
-                const checked = activeCategories.value.has(catId);
-                const totalInCat = categoryCounts.get(catId) ?? 0;
-                return (
-                  <li key={catId}>
-                    <label class="filter-item">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleCategory(catId)}
-                      />
-                      <span class="filter-swatch">
-                        <CategoryIcon category={catId} size={14} />
-                      </span>
-                      <span class="filter-label">{meta.label}</span>
-                      <span class="filter-num">{totalInCat}</span>
-                    </label>
-                  </li>
-                );
-              })}
-            </ul>
+            <CategoryTileGrid counts={categoryCounts} />
+
+            {enabledCount === 0 && (
+              <div class="filter-empty-note">
+                <span>События скрыты</span>
+                <button type="button" class="text-btn" onClick={() => setAllCategories(true)}>
+                  Включить все
+                </button>
+              </div>
+            )}
           </div>
 
           <div class="menu-section">
@@ -350,13 +412,26 @@ export function TopBar() {
                 void handleShare();
               }}
             >
-              Поделиться ссылкой
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13" />
+              </svg>
+              <span>Поделиться ссылкой</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Desktop Category Filter Popover */}
+      {/* Desktop Category Filter Popover — Variant A: 2x3 tactile toggle tiles */}
       {filterOpen && (
         <div
           id="category-filter-popover"
@@ -365,14 +440,26 @@ export function TopBar() {
           aria-label="Фильтр категорий событий"
         >
           <div class="popover-head">
-            <span>Категории событий</span>
+            <span class="tabular">
+              Категории {enabledCount}/{totalCats}
+            </span>
             <div class="popover-head-actions">
-              <button type="button" class="text-btn" onClick={() => setAllCategories(true)}>
-                Все
-              </button>
-              <button type="button" class="text-btn" onClick={() => setAllCategories(false)}>
-                Снять
-              </button>
+              <div class="quick-pill-group">
+                <button
+                  type="button"
+                  class={`quick-pill-btn ${enabledCount === totalCats ? 'is-current' : ''}`}
+                  onClick={() => setAllCategories(true)}
+                >
+                  Все
+                </button>
+                <button
+                  type="button"
+                  class={`quick-pill-btn ${enabledCount === 0 ? 'is-current' : ''}`}
+                  onClick={() => setAllCategories(false)}
+                >
+                  Снять
+                </button>
+              </div>
               <button
                 type="button"
                 class="icon-btn-sm"
@@ -380,12 +467,12 @@ export function TopBar() {
                 onClick={() => setFilterOpen(false)}
               >
                 <svg
-                  width="16"
-                  height="16"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2"
+                  stroke-width="1.75"
                   stroke-linecap="round"
                   aria-hidden="true"
                 >
@@ -395,29 +482,16 @@ export function TopBar() {
             </div>
           </div>
 
-          <ul class="filter-list">
-            {ALL_CATEGORY_IDS.map((catId) => {
-              const meta = CATEGORY_META[catId];
-              const checked = activeCategories.value.has(catId);
-              const totalInCat = categoryCounts.get(catId) ?? 0;
-              return (
-                <li key={catId}>
-                  <label class="filter-item">
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleCategory(catId)}
-                    />
-                    <span class="filter-swatch">
-                      <CategoryIcon category={catId} size={14} />
-                    </span>
-                    <span class="filter-label">{meta.label}</span>
-                    <span class="filter-num">{totalInCat}</span>
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
+          <CategoryTileGrid counts={categoryCounts} />
+
+          {enabledCount === 0 && (
+            <div class="filter-empty-note">
+              <span>События на карте скрыты</span>
+              <button type="button" class="text-btn" onClick={() => setAllCategories(true)}>
+                Включить все
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -432,12 +506,12 @@ export function TopBar() {
               onClick={() => setShareFallbackUrl(null)}
             >
               <svg
-                width="16"
-                height="16"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="1.75"
                 stroke-linecap="round"
                 aria-hidden="true"
               >

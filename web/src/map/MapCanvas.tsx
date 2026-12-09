@@ -7,6 +7,7 @@ import type {
 } from 'maplibre-gl';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
+import { EmptyState } from '../components/EmptyState';
 import {
   activeBorderStage,
   borderStages,
@@ -123,7 +124,7 @@ export function MapCanvas({ topology }: MapCanvasProps) {
       });
 
       mapRef.current = map;
-      map.addControl(new AttributionControl({ compact: true }), 'bottom-right');
+      map.addControl(new AttributionControl({ compact: true }), 'bottom-left');
 
       const canvas = map.getCanvas();
       const onContextLost = (): void => {
@@ -424,6 +425,15 @@ export function MapCanvas({ topology }: MapCanvasProps) {
       {webglError && (
         <div class="webgl-fallback" role="alert">
           {webglError}
+        </div>
+      )}
+      {webglError && (
+        <div class="status-card" role="alert">
+          <EmptyState
+            icon="alert"
+            title="Интерактивная карта недоступна"
+            description={webglError}
+          />
         </div>
       )}
     </div>

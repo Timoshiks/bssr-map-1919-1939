@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 
 import {
   dayIndexToIso,
@@ -11,24 +11,51 @@ import {
   RANGE_START_ISO,
 } from '../state/dateIndex';
 import {
+  activeCategories,
   borderStagesInSelectedYear,
   eventsInSelectedYear,
   mobilePreview,
+  nextKeyDate,
+  prevKeyDate,
   selectedDayIndex,
   selectedPanel,
   selectedYear,
   selectYear,
+  setAllCategories,
   timelineMode,
   yearSummaries,
 } from '../state/store';
 import { isStoryPlaying, stopStory, STORY_MILESTONES, storyStepIndex } from '../state/story';
+import { ALL_CATEGORY_IDS } from '../state/types';
+import {
+  buildMinorTicks,
+  clamp,
+  EVENT_STEP_PX,
+  indexToTapeOffset,
+  maxEventsTapeOffset,
+  maxYearsTapeOffset,
+  tapeOffsetToIndex,
+  tapeOffsetToYear,
+  YEAR_STEP_PX,
+  yearToTapeOffset,
+} from '../state/vernier';
+import { EmptyState } from './EmptyState';
 
-const YEAR_SPAN = MAX_YEAR - MIN_YEAR;
 const STORY_STEP_MS = 2600;
+const WHEEL_STEP_THRESHOLD = 36;
+const DRAG_CLICK_THRESHOLD_PX = 5;
 
 type YearPoint =
   | { kind: 'border'; dayIndex: number; id: string; title: string }
   | { kind: 'event'; dayIndex: number; id: string; title: string };
+
+interface DragState {
+  pointerId: number;
+  startX: number;
+  startOffsetPx: number;
+  movedPx: number;
+  mode: 'years' | 'year_events';
+}
 
 function findClosestPointIndex(points: readonly YearPoint[], dayIndex: number): number {
   if (points.length === 0) return 0;
@@ -49,6 +76,12 @@ function findClosestPointIndex(points: readonly YearPoint[], dayIndex: number): 
 export function TimelineBar() {
   const barRef = useRef<HTMLElement | null>(null);
   const dateInputRef = useRef<HTMLInputElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<DragState | null>(null);
+  const wheelAccumRef = useRef<number>(0);
+
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffsetPx, setDragOffsetPx] = useState(0);
 
   const day = selectedDayIndex.value;
   const year = selectedYear.value;
@@ -58,8 +91,11 @@ export function TimelineBar() {
   const summaries = yearSummaries.value;
   const yearEvents = eventsInSelectedYear.value;
   const yearBorders = borderStagesInSelectedYear.value;
+  const prevKey = prevKeyDate.value;
+  const nextKey = nextKeyDate.value;
+  const enabledCatsCount = activeCategories.value.size;
 
-  // Deduplicate by calendar dayIndex so same-day border + event never creates a sticking duplicate node
+  // Deduplicate by calendar dayIndex so same-day border + event never creates a duplicate node
   const byDay = new Map<number, YearPoint>();
   for (const st of yearBorders) {
     byDay.set(st.validFromIndex, {
@@ -86,11 +122,20 @@ export function TimelineBar() {
   const activePointIdx = findClosestPointIndex(yearPoints, day);
   const activePoint = yearPoints[activePointIdx] ?? null;
 
-  const yearProgressPct = ((year - MIN_YEAR) / YEAR_SPAN) * 100;
-  const pointProgressPct =
-    yearPoints.length > 1 ? (activePointIdx / (yearPoints.length - 1)) * 100 : 50;
-  const isBorderYear = yearBorders.length > 0;
-  const isPointBorder = activePoint?.kind === 'border';
+  const yearsMinorTicks = useMemo(
+    () => buildMinorTicks(summaries.length, YEAR_STEP_PX, 4),
+    [summaries.length],
+  );
+  const eventsMinorTicks = useMemo(
+    () => buildMinorTicks(yearPoints.length, EVENT_STEP_PX, 5),
+    [yearPoints.length],
+  );
+
+  const canonicalOffsetPx =
+    mode === 'years'
+      ? yearToTapeOffset(year)
+      : indexToTapeOffset(activePointIdx, yearPoints.length);
+  const activeOffsetPx = isDragging ? dragOffsetPx : canonicalOffsetPx;
 
   const isMobilePreview = mobilePreview.value;
   const playing = isStoryPlaying.value;
@@ -138,16 +183,6 @@ export function TimelineBar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const toggleStoryPlay = (): void => {
-    if (isStoryPlaying.value) {
-      stopStory();
-      return;
-    }
-    selectedPanel.value = null;
-    storyStepIndex.value = 0;
-    isStoryPlaying.value = true;
-  };
-
   useEffect(() => {
     const el = barRef.current;
     if (!el) return;
@@ -159,14 +194,23 @@ export function TimelineBar() {
     const obs = new ResizeObserver(syncHeight);
     obs.observe(el);
     return () => obs.disconnect();
-  }, [mode, yearPoints.length, isMobilePreview]);
+  }, [mode, yearPoints.length, isMobilePreview, activePoint?.id]);
 
-  const handleYearSliderInput = (e: Event): void => {
-    stopStory();
-    const val = Number((e.currentTarget as HTMLInputElement).value);
-    if (Number.isInteger(val) && val >= MIN_YEAR && val <= MAX_YEAR) {
-      selectYear(val);
+  // Cancel active drag cleanly on mode switch so offset never points past tape bounds
+  useEffect(() => {
+    dragRef.current = null;
+    wheelAccumRef.current = 0;
+    setIsDragging(false);
+  }, [mode]);
+
+  const toggleStoryPlay = (): void => {
+    if (isStoryPlaying.value) {
+      stopStory();
+      return;
     }
+    selectedPanel.value = null;
+    storyStepIndex.value = 0;
+    isStoryPlaying.value = true;
   };
 
   const selectYearPoint = (pt: YearPoint): void => {
@@ -174,17 +218,16 @@ export function TimelineBar() {
     selectedDayIndex.value = pt.dayIndex;
   };
 
-  const handleEventSliderInput = (e: Event): void => {
-    const idx = Number((e.currentTarget as HTMLInputElement).value);
-    const pt = yearPoints[idx];
-    if (pt) {
-      selectYearPoint(pt);
-    }
+  const handleStepKeyDate = (targetDay: number | null): void => {
+    if (targetDay === null) return;
+    stopStory();
+    selectedDayIndex.value = targetDay;
   };
 
   const handleNativeDateChange = (e: Event): void => {
     const parsed = isoToDayIndex((e.currentTarget as HTMLInputElement).value);
     if (parsed !== null) {
+      stopStory();
       selectedDayIndex.value = parsed;
     }
   };
@@ -204,6 +247,139 @@ export function TimelineBar() {
     inp.click();
   };
 
+  const stepVernierBy = (delta: number): void => {
+    stopStory();
+    if (mode === 'years') {
+      const next = clamp(year + delta, MIN_YEAR, MAX_YEAR);
+      if (next !== year) {
+        selectYear(next);
+      }
+      return;
+    }
+    if (yearPoints.length <= 1) return;
+    const nextIdx = clamp(activePointIdx + delta, 0, yearPoints.length - 1);
+    const pt = yearPoints[nextIdx];
+    if (pt && nextIdx !== activePointIdx) {
+      selectYearPoint(pt);
+    }
+  };
+
+  const handleVernierKeyDown = (e: KeyboardEvent): void => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      stepVernierBy(-1);
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      stepVernierBy(1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      stopStory();
+      if (mode === 'years') {
+        selectYear(MIN_YEAR);
+      } else if (yearPoints[0]) {
+        selectYearPoint(yearPoints[0]);
+      }
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      stopStory();
+      if (mode === 'years') {
+        selectYear(MAX_YEAR);
+      } else {
+        const last = yearPoints[yearPoints.length - 1];
+        if (last) selectYearPoint(last);
+      }
+    }
+  };
+
+  const handlePointerDown = (e: PointerEvent): void => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (mode === 'year_events' && yearPoints.length <= 1) return;
+
+    stopStory();
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startOffsetPx: canonicalOffsetPx,
+      movedPx: 0,
+      mode,
+    };
+    setDragOffsetPx(canonicalOffsetPx);
+    setIsDragging(true);
+    viewportRef.current?.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: PointerEvent): void => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - drag.startX;
+    drag.movedPx = Math.max(drag.movedPx, Math.abs(dx));
+
+    const maxPx =
+      drag.mode === 'years' ? maxYearsTapeOffset() : maxEventsTapeOffset(yearPoints.length);
+    const nextOffset = clamp(drag.startOffsetPx - dx, 0, maxPx);
+    setDragOffsetPx(nextOffset);
+
+    if (drag.mode === 'years') {
+      const snappedYear = tapeOffsetToYear(nextOffset);
+      if (snappedYear !== selectedYear.value) {
+        selectYear(snappedYear);
+      }
+    } else {
+      const snappedIdx = tapeOffsetToIndex(nextOffset, yearPoints.length);
+      const pt = yearPoints[snappedIdx];
+      if (pt && pt.dayIndex !== selectedDayIndex.value) {
+        selectedDayIndex.value = pt.dayIndex;
+      }
+    }
+  };
+
+  const finishDrag = (e: PointerEvent): void => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    dragRef.current = null;
+    if (viewportRef.current?.hasPointerCapture(e.pointerId)) {
+      viewportRef.current.releasePointerCapture(e.pointerId);
+    }
+
+    if (drag.movedPx < DRAG_CLICK_THRESHOLD_PX) {
+      const elAtPoint = document.elementFromPoint(e.clientX, e.clientY);
+      const yearTarget = elAtPoint?.closest<HTMLElement>('[data-year]');
+      if (yearTarget && drag.mode === 'years') {
+        const clickedYear = Number(yearTarget.dataset.year);
+        if (Number.isInteger(clickedYear)) {
+          selectYear(clickedYear);
+        }
+      }
+      const pointTarget = elAtPoint?.closest<HTMLElement>('[data-point-idx]');
+      if (pointTarget && drag.mode === 'year_events') {
+        const idx = Number(pointTarget.dataset.pointIdx);
+        const pt = yearPoints[idx];
+        if (pt) {
+          selectYearPoint(pt);
+        }
+      }
+    }
+
+    setIsDragging(false);
+  };
+
+  const handleWheel = (e: WheelEvent): void => {
+    const dominant = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (dominant === 0) return;
+    e.preventDefault();
+    wheelAccumRef.current += dominant;
+    if (Math.abs(wheelAccumRef.current) >= WHEEL_STEP_THRESHOLD) {
+      const dir = wheelAccumRef.current > 0 ? 1 : -1;
+      wheelAccumRef.current = 0;
+      stepVernierBy(dir);
+    }
+  };
+
+  const nearestFallbackDay = nextKey ?? prevKey;
+  const showFilterEmpty =
+    mode === 'year_events' && (yearPoints.length === 0 || yearEvents.length === 0);
+
   return (
     <>
       {activeMilestone && (
@@ -215,7 +391,7 @@ export function TimelineBar() {
           aria-label="Воспроизведение истории границ"
         >
           <div class="story-caption-head">
-            <span class="story-caption-step">
+            <span class="story-caption-step tabular">
               {currentStoryStep + 1} / {STORY_MILESTONES.length}
             </span>
             <strong class="story-caption-title">{activeMilestone.title}</strong>
@@ -231,7 +407,7 @@ export function TimelineBar() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="1.75"
                 stroke-linecap="round"
                 aria-hidden="true"
               >
@@ -281,14 +457,37 @@ export function TimelineBar() {
               )}
             </button>
 
+            <button
+              type="button"
+              class="key-step-btn"
+              disabled={prevKey === null}
+              onClick={() => handleStepKeyDate(prevKey)}
+              aria-label="Предыдущая ключевая дата"
+              title="Предыдущая ключевая дата"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+
             <div class="date-wrap">
               <button
                 type="button"
                 class="date-picker-trigger"
                 onClick={handleDateButtonClick}
-                aria-label={`Выбранная дата: ${ruDate}. Нажмите для выбора дня`}
+                aria-label={`Выбранная дата: ${ruDate}. Нажмите для точного выбора дня`}
               >
-                <span class="date-main">{ruDate}</span>
+                <span class="date-main tabular">{ruDate}</span>
               </button>
               <input
                 ref={dateInputRef}
@@ -301,6 +500,29 @@ export function TimelineBar() {
                 aria-label="Точный выбор даты (ГГГГ-ММ-ДД)"
               />
             </div>
+
+            <button
+              type="button"
+              class="key-step-btn"
+              disabled={nextKey === null}
+              onClick={() => handleStepKeyDate(nextKey)}
+              aria-label="Следующая ключевая дата"
+              title="Следующая ключевая дата"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
           </div>
 
           <div class="mode-switch" role="tablist" aria-label="Режим шкалы">
@@ -325,138 +547,171 @@ export function TimelineBar() {
               }}
             >
               <span>События {year}</span>
-              <span class="mode-count">{yearEvents.length}</span>
+              <span class="mode-count tabular">{yearEvents.length}</span>
             </button>
           </div>
         </div>
 
         {mode === 'years' ? (
-          <div class="ruler-section">
-            <div class="ruler-stage">
-              <div class="ruler-rail" aria-hidden="true">
-                <div class="ruler-fill" style={{ width: `${yearProgressPct}%` }} />
+          <div class="vernier-wrap">
+            <div
+              ref={viewportRef}
+              class={`vernier-viewport ${isDragging ? 'is-dragging' : ''}`}
+              role="slider"
+              tabIndex={0}
+              aria-label="Механическая линейка годов 1918–1939"
+              aria-valuemin={MIN_YEAR}
+              aria-valuemax={MAX_YEAR}
+              aria-valuenow={year}
+              aria-valuetext={`${year} год`}
+              onKeyDown={handleVernierKeyDown}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={finishDrag}
+              onPointerCancel={finishDrag}
+              onWheel={handleWheel}
+            >
+              <div class="vernier-needle" aria-hidden="true">
+                <span class="vernier-needle-stem" />
+                <span class="vernier-needle-dot" />
               </div>
 
-              <div class="ruler-nodes" aria-hidden="true">
-                {summaries.map((item) => {
-                  const pct = ((item.year - MIN_YEAR) / YEAR_SPAN) * 100;
+              <div
+                class={`vernier-tape ${isDragging ? 'is-dragging' : ''}`}
+                style={{ transform: `translate3d(${-activeOffsetPx}px, 0, 0)` }}
+              >
+                {yearsMinorTicks.map((tick) => (
+                  <span
+                    key={tick.key}
+                    class="vernier-tick-minor"
+                    style={{ left: `${tick.offsetPx}px` }}
+                    aria-hidden="true"
+                  />
+                ))}
+
+                {summaries.map((item, idx) => {
                   const hasBorders = item.borderStages.length > 0;
                   const isSelected = item.year === year;
+                  const leftPx = idx * YEAR_STEP_PX;
                   return (
-                    <span
+                    <button
                       key={item.year}
-                      class={`ruler-node ${hasBorders ? 'is-border' : 'is-regular'} ${isSelected ? 'is-selected' : ''}`}
-                      style={{ left: `${pct}%` }}
-                    />
+                      type="button"
+                      data-year={item.year}
+                      class={`vernier-tick-btn ${hasBorders ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''}`}
+                      style={{ left: `${leftPx}px` }}
+                      aria-label={`${item.year} год: событий ${item.eventCount}${hasBorders ? ', смена границ' : ''}`}
+                      onClick={() => {
+                        stopStory();
+                        selectYear(item.year);
+                      }}
+                    >
+                      <span class="vernier-tick-label tabular">{item.year}</span>
+                      <span class="vernier-tick-mark" aria-hidden="true" />
+                    </button>
                   );
                 })}
               </div>
-
-              <input
-                type="range"
-                class={`ruler-slider ${isBorderYear ? 'is-on-border' : ''}`}
-                min={MIN_YEAR}
-                max={MAX_YEAR}
-                step={1}
-                value={year}
-                onInput={handleYearSliderInput}
-                aria-label="Выбор года с 1919 по 1939"
-                aria-valuetext={`${year} год`}
-              />
-            </div>
-
-            <div class="ruler-labels" aria-label="Годы 1919–1939">
-              {summaries.map((item) => {
-                const pct = ((item.year - MIN_YEAR) / YEAR_SPAN) * 100;
-                const hasBorders = item.borderStages.length > 0;
-                const isSelected = item.year === year;
-                const showOnNarrow = isSelected || hasBorders || item.year % 2 === 1;
-                return (
-                  <button
-                    key={item.year}
-                    type="button"
-                    class={`ruler-year-btn ${hasBorders ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''} ${showOnNarrow ? 'show-narrow' : ''}`}
-                    style={{ left: `${pct}%` }}
-                    aria-label={`${item.year} год: событий ${item.eventCount}${hasBorders ? ', смена границ' : ''}`}
-                    onClick={() => {
-                      stopStory();
-                      selectYear(item.year);
-                    }}
-                  >
-                    {String(item.year).slice(2)}
-                  </button>
-                );
-              })}
             </div>
           </div>
-        ) : yearPoints.length === 0 ? (
-          <div class="ruler-section">
-            <p class="year-empty-note">В {year} г. нет событий по активным категориям</p>
+        ) : showFilterEmpty ? (
+          <div class="vernier-empty-wrap">
+            <EmptyState
+              compact
+              icon="filter"
+              title={
+                enabledCatsCount === 0
+                  ? 'Все категории скрыты в фильтре'
+                  : enabledCatsCount < ALL_CATEGORY_IDS.length
+                    ? `В ${year} году нет событий в выбранных категориях`
+                    : `В ${year} году нет отмеченных событий`
+              }
+              actionLabel={
+                enabledCatsCount < ALL_CATEGORY_IDS.length
+                  ? 'Показать все категории'
+                  : nearestFallbackDay !== null
+                    ? 'К ближайшей дате'
+                    : undefined
+              }
+              onAction={
+                enabledCatsCount < ALL_CATEGORY_IDS.length
+                  ? () => setAllCategories(true)
+                  : nearestFallbackDay !== null
+                    ? () => handleStepKeyDate(nearestFallbackDay)
+                    : undefined
+              }
+            />
           </div>
         ) : (
-          <div class="ruler-section">
-            <div class="ruler-stage">
-              <div class="ruler-rail" aria-hidden="true">
-                <div class="ruler-fill" style={{ width: `${pointProgressPct}%` }} />
+          <div class="vernier-wrap">
+            <div
+              ref={viewportRef}
+              class={`vernier-viewport ${isDragging ? 'is-dragging' : ''} ${yearPoints.length <= 1 ? 'is-static' : ''}`}
+              role="slider"
+              tabIndex={0}
+              aria-label={`Механическая линейка событий ${year} года`}
+              aria-valuemin={0}
+              aria-valuemax={Math.max(0, yearPoints.length - 1)}
+              aria-valuenow={activePointIdx}
+              aria-valuetext={
+                activePoint
+                  ? `${formatRuShort(activePoint.dayIndex)} — ${activePoint.title}`
+                  : ruDate
+              }
+              onKeyDown={handleVernierKeyDown}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={finishDrag}
+              onPointerCancel={finishDrag}
+              onWheel={handleWheel}
+            >
+              <div class="vernier-needle" aria-hidden="true">
+                <span class="vernier-needle-stem" />
+                <span class="vernier-needle-dot" />
               </div>
 
-              <div class="ruler-nodes" aria-hidden="true">
+              <div
+                class={`vernier-tape ${isDragging ? 'is-dragging' : ''}`}
+                style={{ transform: `translate3d(${-activeOffsetPx}px, 0, 0)` }}
+              >
+                {eventsMinorTicks.map((tick) => (
+                  <span
+                    key={tick.key}
+                    class="vernier-tick-minor"
+                    style={{ left: `${tick.offsetPx}px` }}
+                    aria-hidden="true"
+                  />
+                ))}
+
                 {yearPoints.map((pt, idx) => {
-                  const pct = yearPoints.length > 1 ? (idx / (yearPoints.length - 1)) * 100 : 50;
                   const isSelected = idx === activePointIdx;
+                  const leftPx = idx * EVENT_STEP_PX;
                   return (
-                    <span
+                    <button
                       key={`${pt.kind}-${pt.id}`}
-                      class={`ruler-node ${pt.kind === 'border' ? 'is-border' : 'is-event-lg'} ${isSelected ? 'is-selected' : ''}`}
-                      style={{ left: `${pct}%` }}
-                    />
+                      type="button"
+                      data-point-idx={idx}
+                      class={`vernier-tick-btn ${pt.kind === 'border' ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''}`}
+                      style={{ left: `${leftPx}px` }}
+                      aria-label={`${formatRuShort(pt.dayIndex)} — ${pt.title}`}
+                      onClick={() => selectYearPoint(pt)}
+                    >
+                      <span class="vernier-tick-label tabular">{formatRuShort(pt.dayIndex)}</span>
+                      <span class="vernier-tick-mark" aria-hidden="true" />
+                    </button>
                   );
                 })}
               </div>
-
-              <input
-                type="range"
-                class={`ruler-slider ${isPointBorder ? 'is-on-border' : ''}`}
-                min={0}
-                max={Math.max(0, yearPoints.length - 1)}
-                step={1}
-                value={activePointIdx}
-                disabled={yearPoints.length <= 1}
-                onInput={handleEventSliderInput}
-                aria-label={`Выбор события ${year} года`}
-                aria-valuetext={
-                  activePoint
-                    ? `${formatRuShort(activePoint.dayIndex)} — ${activePoint.title}`
-                    : ruDate
-                }
-              />
             </div>
 
-            <div class="ruler-labels" aria-label={`Даты событий ${year} года`}>
-              {yearPoints.map((pt, idx) => {
-                const pct = yearPoints.length > 1 ? (idx / (yearPoints.length - 1)) * 100 : 50;
-                const isSelected = idx === activePointIdx;
-                const dense = yearPoints.length > 6;
-                const showOnNarrow =
-                  !dense ||
-                  isSelected ||
-                  pt.kind === 'border' ||
-                  idx === 0 ||
-                  idx === yearPoints.length - 1;
-                return (
-                  <button
-                    key={`${pt.kind}-${pt.id}`}
-                    type="button"
-                    class={`ruler-year-btn ${pt.kind === 'border' ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''} ${showOnNarrow ? 'show-narrow' : ''}`}
-                    style={{ left: `${pct}%` }}
-                    aria-label={`${formatRuShort(pt.dayIndex)} — ${pt.title}`}
-                    onClick={() => selectYearPoint(pt)}
-                  >
-                    {formatRuShort(pt.dayIndex)}
-                  </button>
-                );
-              })}
-            </div>
+            {activePoint && (
+              <div class="vernier-active-caption" title={activePoint.title}>
+                <span class="vernier-caption-kind">
+                  {activePoint.kind === 'border' ? 'Граница' : 'Событие'}
+                </span>
+                <span class="vernier-caption-title">{activePoint.title}</span>
+              </div>
+            )}
           </div>
         )}
       </footer>

@@ -4,6 +4,7 @@ import { formatRuLong } from '../state/dateIndex';
 import { readerEventId } from '../state/store';
 import type { RuntimeEvent } from '../state/types';
 import { CategoryBadge } from './CategoryBadge';
+import { EmptyState } from './EmptyState';
 
 interface ArticleReaderProps {
   event: RuntimeEvent;
@@ -15,6 +16,7 @@ export function ArticleReader({ event }: ArticleReaderProps) {
   const cached = articleCache.get(event.id) ?? null;
   const [html, setHtml] = useState<string | null>(cached);
   const [error, setError] = useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
@@ -53,14 +55,14 @@ export function ArticleReader({ event }: ArticleReaderProps) {
       })
       .catch(() => {
         if (!cancelled) {
-          setError('Не удалось загрузить текст статьи. Попробуйте снова.');
+          setError('Не удалось загрузить текст статьи');
         }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [event.id, event.article_path]);
+  }, [event.id, event.article_path, retryNonce]);
 
   return (
     <div
@@ -73,7 +75,7 @@ export function ArticleReader({ event }: ArticleReaderProps) {
         <button
           type="button"
           class="reader-back-btn"
-          aria-label="Назад к карте"
+          aria-label="Вернуться к карте"
           onClick={() => {
             readerEventId.value = null;
           }}
@@ -84,7 +86,7 @@ export function ArticleReader({ event }: ArticleReaderProps) {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.75"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -99,8 +101,25 @@ export function ArticleReader({ event }: ArticleReaderProps) {
       </div>
 
       <article class="reader-body">
-        {html === null && error === null && <p class="reader-status">Загрузка статьи…</p>}
-        {error !== null && <p class="reader-status is-error">{error}</p>}
+        {html === null && error === null && (
+          <div class="reader-skeleton" role="status" aria-label="Загрузка статьи">
+            <div class="reader-skel-title" />
+            <div class="reader-skel-line" />
+            <div class="reader-skel-line" />
+            <div class="reader-skel-line is-short" />
+          </div>
+        )}
+        {error !== null && (
+          <div class="reader-empty-wrap">
+            <EmptyState
+              icon="alert"
+              title={error}
+              description="Проверьте подключение и запросите материал повторно"
+              actionLabel="Повторить загрузку"
+              onAction={() => setRetryNonce((n) => n + 1)}
+            />
+          </div>
+        )}
         {/* html comes exclusively from build-time escaped & sanitized scripts/export_web_data.py */}
         {html !== null && <div class="article-prose" dangerouslySetInnerHTML={{ __html: html }} />}
       </article>

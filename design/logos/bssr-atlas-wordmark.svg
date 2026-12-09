@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="32" viewBox="0 0 228 32" fill="none">
+  <rect x="2" y="2" width="28" height="28" rx="6" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M8.5 19.5L10.5 13L14.5 10.5L20.5 11.5L22 16.5L18.5 21.5L12 22L8.5 19.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M16 2V5.5M16 26.5V30M2 16H5.5M26.5 16H30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="40" y="21.5" fill="currentColor" font-family="'Unbounded', 'Onest', sans-serif" font-size="15" font-weight="600" letter-spacing="-0.02em">БССР</text>
+  <text x="98" y="21.5" fill="currentColor" fill-opacity="0.62" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="500">1918–1939</text>
+</svg>
