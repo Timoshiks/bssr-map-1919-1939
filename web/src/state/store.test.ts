@@ -11,6 +11,7 @@ import {
   groupBorderStagesByYear,
   isEventVisible,
   isEventVisibleInMode,
+  pickMainEventForYear,
   pickRepresentativeDayForYear,
 } from './store';
 import type { CategoryId, RuntimeBorderStage, RuntimeEvent } from './types';
@@ -155,5 +156,18 @@ describe('store pure helpers', () => {
     expect(isEventVisibleInMode(mar1925, 'year_events', events[1]!, cats)).toBe(false);
     expect(isEventVisibleInMode(sep1925, 'year_events', events[1]!, cats)).toBe(true);
     expect(isEventVisibleInMode(sep1925 - 5, 'year_events', events[1]!, cats)).toBe(false);
+  });
+
+  it('picks the main event for a year by exact day and category priority', () => {
+    const evCulture = makeEvent('EV-1926-01', '1926-02-01', 'culture');
+    const evBorders = makeEvent('EV-1926-02', '1926-12-06', 'borders');
+    const evPolitics = makeEvent('EV-1926-03', '1926-05-01', 'politics');
+    const all = [evCulture, evPolitics, evBorders];
+
+    expect(pickMainEventForYear([], isoToDayIndex('1926-01-01') ?? 0)).toBeNull();
+    // Exact day match wins when present
+    expect(pickMainEventForYear(all, isoToDayIndex('1926-05-01') ?? 0)?.id).toBe('EV-1926-03');
+    // Otherwise highest-priority category (borders > politics > culture) wins
+    expect(pickMainEventForYear(all, isoToDayIndex('1926-01-01') ?? 0)?.id).toBe('EV-1926-02');
   });
 });

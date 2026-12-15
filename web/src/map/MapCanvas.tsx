@@ -16,6 +16,7 @@ import {
   eventsInSelectedYear,
   mapCamera,
   mobilePreview,
+  pickMainEventForYear,
   selectedDayIndex,
   selectedPanel,
   timelineMode,
@@ -326,8 +327,11 @@ export function MapCanvas({ topology }: MapCanvasProps) {
         ))
       : null;
 
+  const panelEvent = panel?.type === 'event' ? (eventsById.value.get(panel.eventId) ?? null) : null;
   const focusedEvent =
-    sliderEvent ?? (panel?.type === 'event' ? (eventsById.value.get(panel.eventId) ?? null) : null);
+    mode === 'year_events'
+      ? (sliderEvent ?? panelEvent)
+      : (panelEvent ?? pickMainEventForYear(yearEvents, day));
 
   const handleRecenterClick = (): void => {
     const map = mapRef.current;
@@ -361,10 +365,18 @@ export function MapCanvas({ topology }: MapCanvasProps) {
             class={`map-fab-btn ${focusedEvent ? 'is-target-event' : ''}`}
             aria-label={
               focusedEvent
-                ? `Приблизить к событию: ${focusedEvent.location_name}`
+                ? mode === 'years' && !panel
+                  ? `К главному событию года: ${focusedEvent.title}`
+                  : `Приблизить к событию: ${focusedEvent.location_name}`
                 : 'Вернуть карту к Беларуси'
             }
-            title={focusedEvent ? `К событию (${focusedEvent.location_name})` : 'К Беларуси'}
+            title={
+              focusedEvent
+                ? mode === 'years' && !panel
+                  ? `Главное событие года: ${focusedEvent.location_name}`
+                  : `К событию (${focusedEvent.location_name})`
+                : 'К Беларуси'
+            }
             onClick={handleRecenterClick}
           >
             <svg

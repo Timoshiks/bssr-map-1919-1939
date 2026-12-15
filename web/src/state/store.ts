@@ -182,6 +182,46 @@ export function getBorderStagesInYear(
   return stages.filter((st) => st.validFromIndex >= start && st.validFromIndex <= end);
 }
 
+const MAIN_EVENT_CATEGORY_RANK: Record<CategoryId, number> = {
+  borders: 0,
+  politics: 1,
+  military: 2,
+  economy: 3,
+  culture: 4,
+  society: 5,
+};
+
+/**
+ * Picks the main representative event in a year when the user is in `years` mode:
+ * prefers an event on the exact representative day (highest category priority),
+ * otherwise the highest-priority category event in that year (tie-broken by proximity to `day`).
+ */
+export function pickMainEventForYear(
+  yearEvents: readonly RuntimeEvent[],
+  day: number,
+): RuntimeEvent | null {
+  if (yearEvents.length === 0) return null;
+
+  const sameDay = yearEvents.filter((ev) => ev.startDayIndex === day);
+  const pool = sameDay.length > 0 ? sameDay : yearEvents;
+
+  let best = pool[0]!;
+  for (let i = 1; i < pool.length; i += 1) {
+    const candidate = pool[i]!;
+    const rankDiff =
+      MAIN_EVENT_CATEGORY_RANK[candidate.category] - MAIN_EVENT_CATEGORY_RANK[best.category];
+    if (rankDiff < 0) {
+      best = candidate;
+    } else if (
+      rankDiff === 0 &&
+      Math.abs(candidate.startDayIndex - day) < Math.abs(best.startDayIndex - day)
+    ) {
+      best = candidate;
+    }
+  }
+  return best;
+}
+
 /**
  * When the user drags the year slider to `year`, jump to the first border change in that year
  * (if any), else the first enabled event in that year, else Jan 1 of that year.
