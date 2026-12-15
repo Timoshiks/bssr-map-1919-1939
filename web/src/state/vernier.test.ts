@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildMinorTicks,
   clamp,
+  computeVerticalTapeLayout,
   EVENT_STEP_PX,
   indexToTapeOffset,
   maxEventsTapeOffset,
@@ -50,5 +51,23 @@ describe('vernier ruler math', () => {
     expect(minor).toHaveLength(6);
     expect(minor.map((t) => t.offsetPx)).toEqual([14, 28, 42, 70, 84, 98]);
     expect(clamp(50, 20, 10)).toBe(20);
+  });
+
+  it('clamps vertical desktop ruler so edges never leave dead empty space', () => {
+    // 22 years (1176px span) inside an 856px viewport with 28px padding (800px usable)
+    const start = computeVerticalTapeLayout(856, 1176, 0, 28);
+    expect(start).toEqual({ tapeTopPx: 28, needleTopPx: 28 });
+
+    // Middle year stays centered in the viewport
+    const mid = computeVerticalTapeLayout(856, 1176, 560, 28);
+    expect(mid).toEqual({ tapeTopPx: -132, needleTopPx: 428 });
+
+    // Final year (1939) sits cleanly at bottom padding (828px), zero dead space below
+    const end = computeVerticalTapeLayout(856, 1176, 1176, 28);
+    expect(end).toEqual({ tapeTopPx: -348, needleTopPx: 828 });
+
+    // Short list that fits inside the viewport anchors at top padding with zero scroll
+    const short = computeVerticalTapeLayout(856, 304, 152, 28);
+    expect(short).toEqual({ tapeTopPx: 28, needleTopPx: 180 });
   });
 });

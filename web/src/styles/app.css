@@ -2091,6 +2091,7 @@ input:focus-visible,
   .story-progress-fill,
   .vernier-tape,
   .v-vernier-tape,
+  .v-vernier-needle,
   .theme-thumb {
     animation: none !important;
     transition: none !important;
@@ -2319,11 +2320,11 @@ input:focus-visible,
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    #000 5%,
-    #000 95%,
+    #000 2%,
+    #000 98%,
     transparent 100%
   );
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 2%, #000 98%, transparent 100%);
 }
 
 .v-vernier-viewport.is-dragging {
@@ -2336,14 +2337,19 @@ input:focus-visible,
 
 .v-vernier-needle {
   position: absolute;
-  top: 50%;
+  top: 0;
   left: 6px;
-  transform: translateY(-50%);
   z-index: 3;
   pointer-events: none;
   display: flex;
   align-items: center;
   gap: 3px;
+  will-change: transform;
+  transition: transform 220ms var(--ease-out);
+}
+
+.v-vernier-needle.is-dragging {
+  transition: none;
 }
 
 .v-vernier-needle-dot {
@@ -2364,7 +2370,7 @@ input:focus-visible,
 
 .v-vernier-tape {
   position: absolute;
-  top: 50%;
+  top: 0;
   left: 0;
   right: 0;
   will-change: transform;

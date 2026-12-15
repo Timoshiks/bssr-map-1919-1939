@@ -69,3 +69,44 @@ export function buildMinorTicks(
   }
   return ticks;
 }
+
+export interface VerticalTapeLayout {
+  tapeTopPx: number;
+  needleTopPx: number;
+}
+
+/**
+ * Computes clamped vertical tape and needle positions so the desktop ruler
+ * fills its viewport from top to bottom without leaving half-screen blank space
+ * above the first tick (1918) or below the last tick (1939).
+ */
+export function computeVerticalTapeLayout(
+  viewportHeight: number,
+  totalSpanPx: number,
+  activeOffsetPx: number,
+  edgePadPx: number = 28,
+): VerticalTapeLayout {
+  const safeHeight = Math.max(0, viewportHeight);
+  const usable = Math.max(0, safeHeight - edgePadPx * 2);
+  const clampedActive = clamp(activeOffsetPx, 0, Math.max(0, totalSpanPx));
+
+  if (totalSpanPx <= 0) {
+    const y = Math.min(edgePadPx, safeHeight / 2);
+    return { tapeTopPx: y, needleTopPx: y };
+  }
+
+  if (totalSpanPx <= usable) {
+    return {
+      tapeTopPx: edgePadPx,
+      needleTopPx: edgePadPx + clampedActive,
+    };
+  }
+
+  const maxScroll = totalSpanPx - usable;
+  const scroll = clamp(clampedActive - usable / 2, 0, maxScroll);
+  const tapeTopPx = edgePadPx - scroll;
+  return {
+    tapeTopPx,
+    needleTopPx: tapeTopPx + clampedActive,
+  };
+}

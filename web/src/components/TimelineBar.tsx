@@ -30,6 +30,7 @@ import { ALL_CATEGORY_IDS } from '../state/types';
 import {
   buildMinorTicks,
   clamp,
+  computeVerticalTapeLayout,
   EVENT_STEP_PX,
   indexToTapeOffset,
   maxEventsTapeOffset,
@@ -89,6 +90,7 @@ export function TimelineBar() {
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
   const [isWideViewport, setIsWideViewport] = useState<boolean>(readIsDesktopViewport);
+  const [verticalViewportHeight, setVerticalViewportHeight] = useState<number>(800);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -155,6 +157,14 @@ export function TimelineBar() {
 
   const isMobilePreview = mobilePreview.value;
   const isDesktopSidebar = isWideViewport && !isMobilePreview;
+  const verticalTotalSpanPx =
+    mode === 'years' ? maxYearsTapeOffset() : maxEventsTapeOffset(yearPoints.length);
+  const verticalLayout = computeVerticalTapeLayout(
+    verticalViewportHeight,
+    verticalTotalSpanPx,
+    activeOffsetPx,
+    28,
+  );
   const playing = isStoryPlaying.value;
   const currentStoryStep = storyStepIndex.value;
   const activeMilestone = playing ? (STORY_MILESTONES[currentStoryStep] ?? null) : null;
@@ -216,6 +226,23 @@ export function TimelineBar() {
     obs.observe(el);
     return () => obs.disconnect();
   }, [isDesktopSidebar, mode, yearPoints.length, isMobilePreview, activePoint?.id]);
+
+  // Track vertical ruler viewport height on desktop so tape clamps cleanly to top/bottom edges
+  useEffect(() => {
+    if (!isDesktopSidebar) return;
+    const el = viewportRef.current;
+    if (!el) return;
+    const syncViewportHeight = (): void => {
+      if (el.clientHeight > 0) {
+        setVerticalViewportHeight(el.clientHeight);
+      }
+    };
+    syncViewportHeight();
+    if (typeof ResizeObserver === 'undefined') return;
+    const obs = new ResizeObserver(syncViewportHeight);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [isDesktopSidebar, mode, yearPoints.length]);
 
   // Cancel active drag cleanly on mode or orientation switch
   useEffect(() => {
@@ -645,14 +672,20 @@ export function TimelineBar() {
                   onPointerCancel={finishDrag}
                   onWheel={handleWheel}
                 >
-                  <div class="v-vernier-needle" aria-hidden="true">
+                  <div
+                    class={`v-vernier-needle ${isDragging ? 'is-dragging' : ''}`}
+                    style={{
+                      transform: `translate3d(0, ${verticalLayout.needleTopPx}px, 0) translateY(-50%)`,
+                    }}
+                    aria-hidden="true"
+                  >
                     <span class="v-vernier-needle-dot" />
                     <span class="v-vernier-needle-stem" />
                   </div>
 
                   <div
                     class={`v-vernier-tape ${isDragging ? 'is-dragging' : ''}`}
-                    style={{ transform: `translate3d(0, ${-activeOffsetPx}px, 0)` }}
+                    style={{ transform: `translate3d(0, ${verticalLayout.tapeTopPx}px, 0)` }}
                   >
                     {(mode === 'years' ? yearsMinorTicks : eventsMinorTicks).map((tick) => (
                       <span
