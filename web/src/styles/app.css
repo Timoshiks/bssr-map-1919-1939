@@ -38,6 +38,25 @@
 }
 
 @font-face {
+  font-family: 'Cuprum';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/cuprum-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cuprum';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/cuprum-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
   font-family: 'Unbounded';
   font-style: normal;
   font-weight: 500 600;
@@ -78,6 +97,7 @@
 :root {
   --font-display: 'Unbounded', sans-serif;
   --font-text: 'Golos Text', sans-serif;
+  --font-ribbon: 'Cuprum', 'Golos Text', sans-serif;
   --radius-sheet: 20px 20px 0 0;
   --radius-card: 14px;
   --radius-control: 10px;
@@ -2125,46 +2145,70 @@ input:focus-visible,
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
-  height: 46px;
-  padding: 0 14px 0 22px;
+  height: 48px;
+  padding: 0 14px 0 24px;
   border: none;
-  background: #006b2e;
+  background: #007c30;
   color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: var(--font-ribbon);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%);
   white-space: nowrap;
-  transition: background-color 140ms var(--ease-out);
+  transition: filter 140ms var(--ease-out);
 }
 
 .ribbon-tab:hover {
-  background: #007d36;
+  filter: brightness(1.08);
 }
 
-.ribbon-tab:not(.is-active) {
-  padding: 0 12px 0 20px;
-  opacity: 0.92;
+.ribbon-img-tab {
+  padding: 0;
+  background: transparent;
+  clip-path: none;
+  gap: 0;
 }
 
-.ribbon-tab:not(.is-active) .ribbon-tab-label {
+.ribbon-tab-img {
+  display: block;
+  height: 48px;
+  width: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ribbon-img-tab .ribbon-tab-img-open {
   display: none;
 }
 
-.ribbon-tab:not(.is-active):hover .ribbon-tab-label {
+.ribbon-img-tab.is-active .ribbon-tab-img-icon,
+.ribbon-img-tab:hover .ribbon-tab-img-icon {
+  display: none;
+}
+
+.ribbon-img-tab.is-active .ribbon-tab-img-open,
+.ribbon-img-tab:hover .ribbon-tab-img-open {
+  display: block;
+}
+
+.ribbon-play-tab:not(.is-active) {
+  padding: 0 12px 0 22px;
+}
+
+.ribbon-play-tab:not(.is-active) .ribbon-tab-label {
+  display: none;
+}
+
+.ribbon-play-tab:not(.is-active):hover .ribbon-tab-label {
   display: inline;
 }
 
-.ribbon-tab-count {
-  opacity: 0.85;
-  font-size: 11px;
-}
-
 .ribbon-play-tab.is-playing {
-  background: #005524;
+  background: #005e24;
 }
 
 /* Exact petals anchored to the top and bottom-left of the vertical date box */
@@ -2199,7 +2243,7 @@ input:focus-visible,
   gap: 8px;
   padding: 12px 10px 12px 10px;
   background: var(--surface-1);
-  border: 10px solid #006b2e;
+  border: 10px solid #007c30;
   overflow: hidden;
   box-shadow: -6px 0 24px rgba(0, 0, 0, 0.14);
 }
@@ -2239,10 +2283,10 @@ input:focus-visible,
   align-items: center;
   justify-content: center;
   gap: 14px;
-  font-family: var(--font-text);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.15;
+  font-family: var(--font-ribbon);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.04;
   color: var(--ink-primary);
 }
 
@@ -2255,15 +2299,15 @@ input:focus-visible,
 }
 
 .vdate-slot-day {
-  height: 36px;
+  height: 46px;
 }
 
 .vdate-slot-month {
-  height: 148px;
+  height: 184px;
 }
 
 .vdate-slot-year {
-  height: 74px;
+  height: 92px;
 }
 
 .vdate-char {
@@ -2407,10 +2451,11 @@ input:focus-visible,
 }
 
 .v-vernier-label {
-  font-family: var(--font-text);
-  font-size: 14px;
+  font-family: var(--font-ribbon);
+  font-size: 21px;
   font-weight: 400;
   line-height: 1;
+  letter-spacing: 0.01em;
   color: inherit;
   white-space: nowrap;
 }
@@ -2426,7 +2471,7 @@ input:focus-visible,
 }
 
 .v-vernier-row.is-border .v-vernier-label {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .v-vernier-row.is-selected {
@@ -2434,7 +2479,7 @@ input:focus-visible,
 }
 
 .v-vernier-row.is-selected .v-vernier-label {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .v-vernier-row.is-selected .v-vernier-mark {

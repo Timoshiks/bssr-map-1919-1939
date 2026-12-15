@@ -546,62 +546,56 @@ export function TimelineBar() {
 
       {isDesktopSidebar ? (
         <aside class="timeline-sidebar" aria-label="Временная лента 1918–1939">
-          {/* Protruding green chevron ribbon mode tabs (site.zip Group 64–68) */}
+          {/* Protruding green notched ribbon mode tabs (exact assets from site.zip Group 64–68) */}
           <div class="ribbon-mode-tabs" role="tablist" aria-label="Режим временной ленты">
             <button
               type="button"
               role="tab"
               aria-selected={mode === 'years'}
-              class={`ribbon-tab ${mode === 'years' ? 'is-active' : ''}`}
+              class={`ribbon-tab ribbon-img-tab ${mode === 'years' ? 'is-active' : ''}`}
               onClick={() => {
                 timelineMode.value = 'years';
               }}
+              aria-label="Годы 1918–1939"
               title="Годы 1918–1939"
             >
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.9"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+              <img
+                src="./flags/tab-years-icon.webp"
+                alt=""
+                class="ribbon-tab-img ribbon-tab-img-icon"
                 aria-hidden="true"
-              >
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
-              </svg>
-              <span class="ribbon-tab-label">Годы</span>
+              />
+              <img
+                src="./flags/tab-years-open.webp"
+                alt=""
+                class="ribbon-tab-img ribbon-tab-img-open"
+                aria-hidden="true"
+              />
             </button>
 
             <button
               type="button"
               role="tab"
               aria-selected={mode === 'year_events'}
-              class={`ribbon-tab ${mode === 'year_events' ? 'is-active' : ''}`}
+              class={`ribbon-tab ribbon-img-tab ${mode === 'year_events' ? 'is-active' : ''}`}
               onClick={() => {
                 timelineMode.value = 'year_events';
               }}
-              title={`События ${year} года (${yearEvents.length})`}
+              aria-label={`События ${year} года`}
+              title={`События ${year} года`}
             >
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.9"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+              <img
+                src="./flags/tab-events-icon.webp"
+                alt=""
+                class="ribbon-tab-img ribbon-tab-img-icon"
                 aria-hidden="true"
-              >
-                <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4" />
-                <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-              </svg>
-              <span class="ribbon-tab-label">
-                События <span class="ribbon-tab-count tabular">{yearEvents.length}</span>
-              </span>
+              />
+              <img
+                src="./flags/tab-events-open.webp"
+                alt=""
+                class="ribbon-tab-img ribbon-tab-img-open"
+                aria-hidden="true"
+              />
             </button>
 
             <button
@@ -614,19 +608,19 @@ export function TimelineBar() {
             >
               {playing ? (
                 <svg
-                  width="15"
-                  height="15"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
                 >
-                  <rect x="6" y="5" width="4" height="14" rx="1" />
-                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
                 </svg>
               ) : (
                 <svg
-                  width="15"
-                  height="15"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -634,7 +628,7 @@ export function TimelineBar() {
                   <path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z" />
                 </svg>
               )}
-              <span class="ribbon-tab-label">{playing ? 'Пауза' : 'История'}</span>
+              <span class="ribbon-tab-label">{playing ? 'ПАУЗА' : 'ИСТОРИЯ'}</span>
             </button>
           </div>
 
