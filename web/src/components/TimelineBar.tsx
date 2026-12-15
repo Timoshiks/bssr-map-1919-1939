@@ -531,108 +531,56 @@ export function TimelineBar() {
                 События <span class="ribbon-tab-count tabular">{yearEvents.length}</span>
               </span>
             </button>
+
+            <button
+              type="button"
+              class={`ribbon-play-fab ${playing ? 'is-playing' : ''}`}
+              onClick={toggleStoryPlay}
+              aria-pressed={playing}
+              aria-label={playing ? 'Пауза показа истории' : 'Проиграть историю границ 1918–1939'}
+              title={playing ? 'Пауза (Пробел)' : 'Проиграть историю (Пробел)'}
+            >
+              {playing ? (
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+              ) : (
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z" />
+                </svg>
+              )}
+            </button>
           </div>
 
+          <img
+            src="./flags/flower-top.webp"
+            alt=""
+            class="sidebar-flower sidebar-flower-top"
+            aria-hidden="true"
+          />
+          <img
+            src="./flags/flower-bottom.webp"
+            alt=""
+            class="sidebar-flower sidebar-flower-bottom"
+            aria-hidden="true"
+          />
+
           <div class="sidebar-frame">
-            <img
-              src="./flags/flower-top.webp"
-              alt=""
-              class="sidebar-flower sidebar-flower-top"
-              aria-hidden="true"
-            />
-            <img
-              src="./flags/flower-bottom.webp"
-              alt=""
-              class="sidebar-flower sidebar-flower-bottom"
-              aria-hidden="true"
-            />
-
-            <div class="sidebar-head">
-              <div class="sidebar-controls-row">
-                <button
-                  type="button"
-                  class={`story-play-btn ${playing ? 'is-playing' : ''}`}
-                  onClick={toggleStoryPlay}
-                  aria-pressed={playing}
-                  aria-label={
-                    playing ? 'Пауза показа истории' : 'Проиграть историю границ 1918–1939'
-                  }
-                  title={playing ? 'Пауза (Пробел)' : 'Проиграть историю (Пробел)'}
-                >
-                  {playing ? (
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <rect x="6" y="5" width="4" height="14" rx="1" />
-                      <rect x="14" y="5" width="4" height="14" rx="1" />
-                    </svg>
-                  ) : (
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z" />
-                    </svg>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  class="key-step-btn"
-                  disabled={prevKey === null}
-                  onClick={() => handleStepKeyDate(prevKey)}
-                  aria-label="Предыдущая ключевая дата"
-                  title="Предыдущая ключевая дата"
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 15l-6-6-6 6" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  class="key-step-btn"
-                  disabled={nextKey === null}
-                  onClick={() => handleStepKeyDate(nextKey)}
-                  aria-label="Следующая ключевая дата"
-                  title="Следующая ключевая дата"
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            {/* Vertical date text along the right gray column (no horizontal pill) */}
-            <div class="sidebar-vertical-date-wrap">
+            {/* Left column: white bordered upright-stacked vertical date box (left of the ruler line) */}
+            <div class="sidebar-date-col">
               <button
                 type="button"
                 class="sidebar-vertical-date-btn"
@@ -640,7 +588,17 @@ export function TimelineBar() {
                 aria-label={`Выбранная дата: ${ruDate}. Нажмите для точного выбора дня`}
                 title="Нажмите для точного выбора дня"
               >
-                <span class="sidebar-vertical-date-text tabular">{ruDate}</span>
+                <span class="sidebar-vertical-date-text tabular">
+                  {ruDate.split(' ').map((word, wIdx) => (
+                    <span key={`${word}-${wIdx}`} class="vdate-word">
+                      {Array.from(word).map((ch, cIdx) => (
+                        <span key={`${wIdx}-${cIdx}`} class="vdate-char">
+                          {ch}
+                        </span>
+                      ))}
+                    </span>
+                  ))}
+                </span>
               </button>
               <input
                 ref={dateInputRef}
@@ -654,116 +612,104 @@ export function TimelineBar() {
               />
             </div>
 
-            {showFilterEmpty ? (
-              <div class="sidebar-empty-wrap">{emptyStateNode}</div>
-            ) : (
-              <div
-                ref={viewportRef}
-                class={`v-vernier-viewport ${isDragging ? 'is-dragging' : ''} ${mode === 'year_events' && yearPoints.length <= 1 ? 'is-static' : ''}`}
-                role="slider"
-                tabIndex={0}
-                aria-orientation="vertical"
-                aria-label={
-                  mode === 'years'
-                    ? 'Вертикальная временная лента годов 1918–1939'
-                    : `Вертикальная временная лента событий ${year} года`
-                }
-                aria-valuemin={mode === 'years' ? MIN_YEAR : 0}
-                aria-valuemax={mode === 'years' ? MAX_YEAR : Math.max(0, yearPoints.length - 1)}
-                aria-valuenow={mode === 'years' ? year : activePointIdx}
-                aria-valuetext={
-                  mode === 'years'
-                    ? `${year} год`
-                    : activePoint
-                      ? `${formatRuShort(activePoint.dayIndex)} — ${activePoint.title}`
-                      : ruDate
-                }
-                onKeyDown={handleVernierKeyDown}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={finishDrag}
-                onPointerCancel={finishDrag}
-                onWheel={handleWheel}
-              >
-                <div class="v-vernier-rail-bg" aria-hidden="true" />
-                <div class="v-vernier-panel-bg" aria-hidden="true" />
-
-                <div class="v-vernier-needle" aria-hidden="true">
-                  <span class="v-vernier-needle-dot" />
-                  <span class="v-vernier-needle-stem" />
-                </div>
-
+            {/* Right column: gray ruler strip with ticks + dates */}
+            <div class="sidebar-ruler-col">
+              {showFilterEmpty ? (
+                <div class="sidebar-empty-wrap">{emptyStateNode}</div>
+              ) : (
                 <div
-                  class={`v-vernier-tape ${isDragging ? 'is-dragging' : ''}`}
-                  style={{ transform: `translate3d(0, ${-activeOffsetPx}px, 0)` }}
+                  ref={viewportRef}
+                  class={`v-vernier-viewport ${isDragging ? 'is-dragging' : ''} ${mode === 'year_events' && yearPoints.length <= 1 ? 'is-static' : ''}`}
+                  role="slider"
+                  tabIndex={0}
+                  aria-orientation="vertical"
+                  aria-label={
+                    mode === 'years'
+                      ? 'Вертикальная временная лента годов 1918–1939'
+                      : `Вертикальная временная лента событий ${year} года`
+                  }
+                  aria-valuemin={mode === 'years' ? MIN_YEAR : 0}
+                  aria-valuemax={mode === 'years' ? MAX_YEAR : Math.max(0, yearPoints.length - 1)}
+                  aria-valuenow={mode === 'years' ? year : activePointIdx}
+                  aria-valuetext={
+                    mode === 'years'
+                      ? `${year} год`
+                      : activePoint
+                        ? `${formatRuShort(activePoint.dayIndex)} — ${activePoint.title}`
+                        : ruDate
+                  }
+                  onKeyDown={handleVernierKeyDown}
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={finishDrag}
+                  onPointerCancel={finishDrag}
+                  onWheel={handleWheel}
                 >
-                  {(mode === 'years' ? yearsMinorTicks : eventsMinorTicks).map((tick) => (
-                    <span
-                      key={tick.key}
-                      class="v-vernier-tick-minor"
-                      style={{ top: `${tick.offsetPx}px` }}
-                      aria-hidden="true"
-                    />
-                  ))}
+                  <div class="v-vernier-needle" aria-hidden="true">
+                    <span class="v-vernier-needle-dot" />
+                    <span class="v-vernier-needle-stem" />
+                  </div>
 
-                  {mode === 'years'
-                    ? summaries.map((item, idx) => {
-                        const hasBorders = item.borderStages.length > 0;
-                        const isSelected = item.year === year;
-                        const topPx = idx * YEAR_STEP_PX;
-                        return (
-                          <button
-                            key={item.year}
-                            type="button"
-                            data-year={item.year}
-                            class={`v-vernier-row ${hasBorders ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''}`}
-                            style={{ top: `${topPx}px` }}
-                            aria-label={`${item.year} год: событий ${item.eventCount}${hasBorders ? ', смена границ' : ''}`}
-                            onClick={() => {
-                              stopStory();
-                              selectYear(item.year);
-                            }}
-                          >
-                            <span class="v-vernier-mark" aria-hidden="true" />
-                            <span class="v-vernier-label tabular">{item.year}</span>
-                            {hasBorders && (
-                              <span class="v-vernier-dot" aria-hidden="true" title="Смена границ" />
-                            )}
-                          </button>
-                        );
-                      })
-                    : yearPoints.map((pt, idx) => {
-                        const isSelected = idx === activePointIdx;
-                        const topPx = idx * EVENT_STEP_PX;
-                        return (
-                          <button
-                            key={`${pt.kind}-${pt.id}`}
-                            type="button"
-                            data-point-idx={idx}
-                            class={`v-vernier-row ${pt.kind === 'border' ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''}`}
-                            style={{ top: `${topPx}px` }}
-                            aria-label={`${formatRuShort(pt.dayIndex)} — ${pt.title}`}
-                            onClick={() => selectYearPoint(pt)}
-                          >
-                            <span class="v-vernier-mark" aria-hidden="true" />
-                            <span class="v-vernier-label tabular">
-                              {formatRuShort(pt.dayIndex)}
-                            </span>
-                          </button>
-                        );
-                      })}
+                  <div
+                    class={`v-vernier-tape ${isDragging ? 'is-dragging' : ''}`}
+                    style={{ transform: `translate3d(0, ${-activeOffsetPx}px, 0)` }}
+                  >
+                    {(mode === 'years' ? yearsMinorTicks : eventsMinorTicks).map((tick) => (
+                      <span
+                        key={tick.key}
+                        class="v-vernier-tick-minor"
+                        style={{ top: `${tick.offsetPx}px` }}
+                        aria-hidden="true"
+                      />
+                    ))}
+
+                    {mode === 'years'
+                      ? summaries.map((item, idx) => {
+                          const hasBorders = item.borderStages.length > 0;
+                          const isSelected = item.year === year;
+                          const topPx = idx * YEAR_STEP_PX;
+                          return (
+                            <button
+                              key={item.year}
+                              type="button"
+                              data-year={item.year}
+                              class={`v-vernier-row ${hasBorders ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''}`}
+                              style={{ top: `${topPx}px` }}
+                              aria-label={`${item.year} год: событий ${item.eventCount}${hasBorders ? ', смена границ' : ''}`}
+                              onClick={() => {
+                                stopStory();
+                                selectYear(item.year);
+                              }}
+                            >
+                              <span class="v-vernier-mark" aria-hidden="true" />
+                              <span class="v-vernier-label tabular">{item.year}</span>
+                            </button>
+                          );
+                        })
+                      : yearPoints.map((pt, idx) => {
+                          const isSelected = idx === activePointIdx;
+                          const topPx = idx * EVENT_STEP_PX;
+                          return (
+                            <button
+                              key={`${pt.kind}-${pt.id}`}
+                              type="button"
+                              data-point-idx={idx}
+                              class={`v-vernier-row ${pt.kind === 'border' ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''}`}
+                              style={{ top: `${topPx}px` }}
+                              aria-label={`${formatRuShort(pt.dayIndex)} — ${pt.title}`}
+                              onClick={() => selectYearPoint(pt)}
+                            >
+                              <span class="v-vernier-mark" aria-hidden="true" />
+                              <span class="v-vernier-label tabular">
+                                {formatRuShort(pt.dayIndex)}
+                              </span>
+                            </button>
+                          );
+                        })}
+                  </div>
                 </div>
-              </div>
-            )}
-
-            {mode === 'year_events' && activePoint && !showFilterEmpty && (
-              <div class="sidebar-active-caption" title={activePoint.title}>
-                <span class="vernier-caption-kind">
-                  {activePoint.kind === 'border' ? 'Граница' : 'Событие'}
-                </span>
-                <p class="sidebar-caption-text">{activePoint.title}</p>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </aside>
       ) : (
