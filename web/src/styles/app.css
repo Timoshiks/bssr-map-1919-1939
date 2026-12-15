@@ -2440,20 +2440,8 @@ input:focus-visible,
   background: var(--ink-primary);
 }
 
-.v-vernier-row.is-border .v-vernier-label {
-  font-weight: 400;
-  -webkit-text-stroke: 0.65px currentColor;
-  paint-order: stroke fill;
-}
-
 .v-vernier-row.is-selected {
   color: var(--ink-primary);
-}
-
-.v-vernier-row.is-selected .v-vernier-label {
-  font-weight: 400;
-  -webkit-text-stroke: 0.85px currentColor;
-  paint-order: stroke fill;
 }
 
 .v-vernier-row.is-selected .v-vernier-mark {
