@@ -2118,13 +2118,13 @@ input:focus-visible,
   }
 }
 
-/* Desktop-only Vertical Right-Side Timeline Ribbon (exact match to user Figma screenshot) */
+/* Desktop-only Vertical Right-Side Timeline Ribbon (scales proportionally with viewport) */
 .timeline-sidebar {
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
-  width: 212px;
+  width: clamp(182px, 14.5vw, 228px);
   z-index: 24;
   display: flex;
   pointer-events: auto;
@@ -2133,11 +2133,11 @@ input:focus-visible,
 .ribbon-mode-tabs {
   position: absolute;
   right: 100%;
-  top: 72px;
+  top: clamp(46px, 7.6vh, 82px);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
+  gap: clamp(6px, 1vh, 12px);
   pointer-events: none;
 }
 
@@ -2146,18 +2146,11 @@ input:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  height: 48px;
-  padding: 0 14px 0 24px;
+  height: clamp(36px, 5.2vh, 54px);
+  padding: 0;
   border: none;
-  background: #007c30;
-  color: #ffffff;
-  font-family: var(--font-ribbon);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  background: transparent;
   cursor: pointer;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%);
   white-space: nowrap;
   transition: filter 140ms var(--ease-out);
 }
@@ -2166,16 +2159,9 @@ input:focus-visible,
   filter: brightness(1.08);
 }
 
-.ribbon-img-tab {
-  padding: 0;
-  background: transparent;
-  clip-path: none;
-  gap: 0;
-}
-
 .ribbon-tab-img {
   display: block;
-  height: 48px;
+  height: clamp(36px, 5.2vh, 54px);
   width: auto;
   user-select: none;
   pointer-events: none;
@@ -2195,22 +2181,6 @@ input:focus-visible,
   display: block;
 }
 
-.ribbon-play-tab:not(.is-active) {
-  padding: 0 12px 0 22px;
-}
-
-.ribbon-play-tab:not(.is-active) .ribbon-tab-label {
-  display: none;
-}
-
-.ribbon-play-tab:not(.is-active):hover .ribbon-tab-label {
-  display: inline;
-}
-
-.ribbon-play-tab.is-playing {
-  background: #005e24;
-}
-
 /* Exact petals anchored to the top and bottom-left of the vertical date box */
 .sidebar-flower {
   position: absolute;
@@ -2220,16 +2190,16 @@ input:focus-visible,
 }
 
 .sidebar-flower-top {
-  top: 46px;
-  left: 16px;
-  width: 68px;
+  top: clamp(26px, 4.6vh, 52px);
+  left: clamp(10px, 1.1vw, 18px);
+  width: clamp(50px, 7vh, 74px);
   height: auto;
 }
 
 .sidebar-flower-bottom {
-  bottom: 40px;
-  left: -20px;
-  width: 88px;
+  bottom: clamp(22px, 4vh, 46px);
+  left: clamp(-22px, -1.6vw, -14px);
+  width: clamp(64px, 9.2vh, 96px);
   height: auto;
 }
 
@@ -2240,10 +2210,10 @@ input:focus-visible,
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  gap: 8px;
-  padding: 12px 10px 12px 10px;
+  gap: clamp(6px, 0.7vw, 10px);
+  padding: clamp(8px, 1.2vh, 14px) clamp(7px, 0.8vw, 11px);
   background: var(--surface-1);
-  border: 10px solid #007c30;
+  border: clamp(7px, 0.95vh, 11px) solid #007c30;
   overflow: hidden;
   box-shadow: -6px 0 24px rgba(0, 0, 0, 0.14);
 }
@@ -2251,11 +2221,11 @@ input:focus-visible,
 /* Left column inside sidebar: white bordered upright-stacked vertical date box */
 .sidebar-date-col {
   position: relative;
-  flex: 0 0 36px;
+  flex: 0 0 clamp(32px, 3vw, 44px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 78px 0 72px;
+  padding: clamp(46px, 7.6vh, 84px) 0 clamp(44px, 7.2vh, 78px);
 }
 
 .sidebar-vertical-date-btn {
@@ -2264,7 +2234,7 @@ input:focus-visible,
   border: 1px solid var(--border-strong);
   border-radius: 2px;
   background: var(--surface-1);
-  padding: 16px 0;
+  padding: clamp(8px, 1.4vh, 18px) 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2282,9 +2252,9 @@ input:focus-visible,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: clamp(12px, 2.4vh, 26px);
   font-family: var(--font-ribbon);
-  font-size: 21px;
+  font-size: clamp(20px, 3.1vh, 30px);
   font-weight: 400;
   line-height: 1.04;
   color: var(--ink-primary);
@@ -2295,19 +2265,19 @@ input:focus-visible,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
+  gap: clamp(2px, 0.45vh, 5px);
 }
 
 .vdate-slot-day {
-  height: 46px;
+  height: clamp(46px, 7.5vh, 72px);
 }
 
 .vdate-slot-month {
-  height: 184px;
+  height: clamp(180px, 31vh, 290px);
 }
 
 .vdate-slot-year {
-  height: 92px;
+  height: clamp(92px, 15vh, 144px);
 }
 
 .vdate-char {
@@ -2452,7 +2422,7 @@ input:focus-visible,
 
 .v-vernier-label {
   font-family: var(--font-ribbon);
-  font-size: 21px;
+  font-size: clamp(16px, 2.45vh, 24px);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.01em;

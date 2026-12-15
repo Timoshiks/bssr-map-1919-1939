@@ -15,6 +15,7 @@ import {
 } from '../state/store';
 import { ALL_CATEGORY_IDS, CATEGORY_META } from '../state/types';
 import type { CategoryId } from '../state/types';
+import { isStoryPlaying, stopStory, storyStepIndex } from '../state/story';
 import { buildShareUrl } from '../state/urlSync';
 import { CategoryIcon } from './CategoryBadge';
 
@@ -91,6 +92,17 @@ export function TopBar() {
   const totalCats = ALL_CATEGORY_IDS.length;
   const currentTheme = appTheme.value;
   const isMobilePreview = mobilePreview.value;
+  const playing = isStoryPlaying.value;
+
+  const toggleStoryPlay = (): void => {
+    if (isStoryPlaying.value) {
+      stopStory();
+      return;
+    }
+    selectedPanel.value = null;
+    storyStepIndex.value = 0;
+    isStoryPlaying.value = true;
+  };
 
   const categoryCounts = new Map<CategoryId, number>();
   for (const id of ALL_CATEGORY_IDS) {
@@ -141,6 +153,27 @@ export function TopBar() {
     <header ref={headerRef} class="top-bar" aria-label="Панель управления картой">
       {/* Desktop toolbar */}
       <div class="top-bar-actions desktop-toolbar">
+        <button
+          type="button"
+          class={`ui-btn ${playing ? 'is-active' : ''}`}
+          aria-pressed={playing}
+          aria-label={playing ? 'Пауза показа истории' : 'Проиграть историю границ 1918–1939'}
+          title={playing ? 'Пауза (Пробел)' : 'Проиграть историю (Пробел)'}
+          onClick={toggleStoryPlay}
+        >
+          {playing ? (
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+          ) : (
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z" />
+            </svg>
+          )}
+          <span>{playing ? 'Пауза' : 'История'}</span>
+        </button>
+
         <button
           type="button"
           class={`ui-btn ${filterOpen ? 'is-active' : ''}`}
