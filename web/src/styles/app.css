@@ -2302,16 +2302,20 @@ input:focus-visible,
   text-align: center;
 }
 
-/* Right column inside sidebar: full-height gray ruler strip with ticks + dates */
+/* Right column inside sidebar: full-height light sage-green ruler strip (#dfe5e1 from Figma) */
 .sidebar-ruler-col {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  background: var(--surface-2);
+  background: #dfe5e1;
   border-radius: 2px;
   overflow: hidden;
+}
+
+[data-theme='dark'] .sidebar-ruler-col {
+  background: #1c2620;
 }
 
 .sidebar-empty-wrap {
