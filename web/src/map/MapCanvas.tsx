@@ -158,7 +158,7 @@ export function MapCanvas({ topology }: MapCanvasProps) {
         const eventsCtrl = addEventsLayers(map, visibleEvents.value);
 
         const stopBordersEffect = effect(() => {
-          bordersCtrl.setActiveStage(activeBorderStage.value);
+          bordersCtrl.setActiveStage(activeBorderStage.value, selectedDayIndex.value);
         });
         const stopEventsEffect = effect(() => {
           eventsCtrl.update(visibleEvents.value);

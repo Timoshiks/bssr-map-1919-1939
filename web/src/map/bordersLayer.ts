@@ -1,20 +1,25 @@
 import type { FeatureCollection, Geometry } from 'geojson';
-import type { Map as MapLibreMap } from 'maplibre-gl';
+import type { ImageSource, Map as MapLibreMap } from 'maplibre-gl';
 import { feature } from 'topojson-client';
 
+import { resolveFlagOverlay } from '../state/flagOverlay';
+import type { FlagId } from '../state/flagOverlay';
 import type { BordersTopology, RuntimeBorderStage } from '../state/types';
 
 export const BORDERS_SOURCE_ID = 'bssr-borders';
 export const BORDERS_FILL_LAYER_ID = 'bssr-fill';
+export const BORDERS_FLAG_SOURCE_ID = 'bssr-flag-source';
+export const BORDERS_FLAG_LAYER_ID = 'bssr-flag-raster';
 const BORDERS_INNER_BAND_ID = 'bssr-inner-band';
 const BORDERS_CASING_ID = 'bssr-casing';
 const BORDERS_LINE_SOLID_ID = 'bssr-outline-solid';
 const BORDERS_LINE_DASHED_ID = 'bssr-outline-dashed';
 
+const FLAG_RASTER_OPACITY = 0.72;
 const NO_MATCH_FILTER: ['==', ['get', string], string] = ['==', ['get', 'geometry_id'], '__none__'];
 
 export interface BordersLayerController {
-  setActiveStage: (stage: RuntimeBorderStage | null) => void;
+  setActiveStage: (stage: RuntimeBorderStage | null, dayIndex: number) => void;
 }
 
 export function addBordersLayers(
@@ -50,21 +55,43 @@ export function addBordersLayers(
     data: fc,
   });
 
-  // Subtle warm atlas tint over BSSR territory so relief & rivers remain crisp beneath
+  // Historical flag-filled Belarus silhouette raster (sits strictly BELOW event markers & city labels)
+  const defaultFlag = resolveFlagOverlay(365, { geometry_id: 'BR-1919-01' });
+  if (defaultFlag) {
+    map.addSource(BORDERS_FLAG_SOURCE_ID, {
+      type: 'image',
+      url: defaultFlag.url,
+      coordinates: defaultFlag.coordinates,
+    });
+
+    map.addLayer({
+      id: BORDERS_FLAG_LAYER_ID,
+      type: 'raster',
+      source: BORDERS_FLAG_SOURCE_ID,
+      layout: {
+        visibility: 'none',
+      },
+      paint: {
+        'raster-opacity': FLAG_RASTER_OPACITY,
+        'raster-fade-duration': 180,
+      },
+    });
+  }
+
+  // Click-hit & vector-fallback polygon fill (stays invisible 0.001 when flag raster is shown so AC-13 taps work)
   map.addLayer({
     id: BORDERS_FILL_LAYER_ID,
     type: 'fill',
     source: BORDERS_SOURCE_ID,
     filter: NO_MATCH_FILTER,
     paint: {
-      'fill-color': '#F3DFC1',
-      'fill-opacity': 0.22,
-      'fill-opacity-transition': { duration: 420, delay: 0 },
-      'fill-color-transition': { duration: 420, delay: 0 },
+      'fill-color': '#C92F32',
+      'fill-opacity': 0.001,
+      'fill-opacity-transition': { duration: 280, delay: 0 },
     },
   });
 
-  // Soft cartographic inner band (classic printed historical atlas treatment)
+  // Vector border fallback layers (shown only for stages without a separate flag PNG, e.g. BR-1919-02)
   map.addLayer({
     id: BORDERS_INNER_BAND_ID,
     type: 'line',
@@ -79,13 +106,9 @@ export function addBordersLayers(
       'line-width': 8,
       'line-opacity': 0.22,
       'line-blur': 2,
-      'line-width-transition': { duration: 420, delay: 0 },
-      'line-opacity-transition': { duration: 420, delay: 0 },
-      'line-color-transition': { duration: 420, delay: 0 },
     },
   });
 
-  // Fine paper halo separating the border ink from terrain relief
   map.addLayer({
     id: BORDERS_CASING_ID,
     type: 'line',
@@ -99,7 +122,6 @@ export function addBordersLayers(
       'line-color': '#FAF8F2',
       'line-width': 3.6,
       'line-opacity': 0.85,
-      'line-opacity-transition': { duration: 360, delay: 0 },
     },
   });
 
@@ -116,8 +138,6 @@ export function addBordersLayers(
       'line-color': '#7C1D22',
       'line-width': 1.9,
       'line-opacity': 0.95,
-      'line-width-transition': { duration: 360, delay: 0 },
-      'line-color-transition': { duration: 360, delay: 0 },
     },
   });
 
@@ -135,29 +155,25 @@ export function addBordersLayers(
       'line-width': 1.9,
       'line-opacity': 0.95,
       'line-dasharray': [4, 3],
-      'line-width-transition': { duration: 360, delay: 0 },
-      'line-color-transition': { duration: 360, delay: 0 },
     },
   });
 
   let lastKey = '__uninitialized__';
-  let pulseTimer: ReturnType<typeof setTimeout> | null = null;
+  let loadedFlagId: FlagId | null = defaultFlag?.id ?? null;
 
   return {
-    setActiveStage(stage: RuntimeBorderStage | null): void {
+    setActiveStage(stage: RuntimeBorderStage | null, dayIndex: number): void {
       const geoId = stage?.geometry_id ?? null;
       const lineStyle = stage?.line_style ?? 'solid';
-      const nextKey = geoId === null ? '__none__' : `${geoId}:${lineStyle}`;
+      const flagSpec = resolveFlagOverlay(dayIndex, stage);
+      const nextKey = `${geoId ?? '__none__'}:${lineStyle}:${flagSpec?.id ?? '__vec__'}`;
       if (nextKey === lastKey) return;
-      const wasInitialized = lastKey !== '__uninitialized__';
       lastKey = nextKey;
 
-      if (pulseTimer !== null) {
-        clearTimeout(pulseTimer);
-        pulseTimer = null;
-      }
-
       if (geoId === null) {
+        if (map.getLayer(BORDERS_FLAG_LAYER_ID)) {
+          map.setLayoutProperty(BORDERS_FLAG_LAYER_ID, 'visibility', 'none');
+        }
         map.setFilter(BORDERS_FILL_LAYER_ID, NO_MATCH_FILTER);
         map.setFilter(BORDERS_INNER_BAND_ID, NO_MATCH_FILTER);
         map.setFilter(BORDERS_CASING_ID, NO_MATCH_FILTER);
@@ -167,14 +183,32 @@ export function addBordersLayers(
       }
 
       const matchFilter: ['==', ['get', string], string] = ['==', ['get', 'geometry_id'], geoId];
-      const isLitbel = geoId === 'BR-1919-03';
-      const baseFillOpacity = isLitbel ? 0.28 : 0.22;
-      map.setPaintProperty(BORDERS_FILL_LAYER_ID, 'fill-color', isLitbel ? '#2B6CB0' : '#F3DFC1');
-      map.setPaintProperty(BORDERS_INNER_BAND_ID, 'line-color', isLitbel ? '#1E4E8C' : '#9A2E2E');
-      map.setPaintProperty(BORDERS_LINE_SOLID_ID, 'line-color', isLitbel ? '#1A365D' : '#7C1D22');
-      map.setPaintProperty(BORDERS_LINE_DASHED_ID, 'line-color', isLitbel ? '#1A365D' : '#7C1D22');
-
       map.setFilter(BORDERS_FILL_LAYER_ID, matchFilter);
+
+      if (flagSpec && map.getLayer(BORDERS_FLAG_LAYER_ID)) {
+        const imgSrc = map.getSource<ImageSource>(BORDERS_FLAG_SOURCE_ID);
+        if (imgSrc && loadedFlagId !== flagSpec.id) {
+          imgSrc.updateImage({
+            url: flagSpec.url,
+            coordinates: flagSpec.coordinates,
+          });
+          loadedFlagId = flagSpec.id;
+        }
+        map.setLayoutProperty(BORDERS_FLAG_LAYER_ID, 'visibility', 'visible');
+        map.setPaintProperty(BORDERS_FILL_LAYER_ID, 'fill-opacity', 0.001);
+        map.setFilter(BORDERS_INNER_BAND_ID, NO_MATCH_FILTER);
+        map.setFilter(BORDERS_CASING_ID, NO_MATCH_FILTER);
+        map.setFilter(BORDERS_LINE_SOLID_ID, NO_MATCH_FILTER);
+        map.setFilter(BORDERS_LINE_DASHED_ID, NO_MATCH_FILTER);
+        return;
+      }
+
+      // Fallback semi-transparent red vector border for stages without a separate flag PNG (BR-1919-02)
+      if (map.getLayer(BORDERS_FLAG_LAYER_ID)) {
+        map.setLayoutProperty(BORDERS_FLAG_LAYER_ID, 'visibility', 'none');
+      }
+      map.setPaintProperty(BORDERS_FILL_LAYER_ID, 'fill-color', '#C92F32');
+      map.setPaintProperty(BORDERS_FILL_LAYER_ID, 'fill-opacity', 0.48);
       map.setFilter(BORDERS_INNER_BAND_ID, matchFilter);
       map.setFilter(BORDERS_CASING_ID, matchFilter);
       if (lineStyle === 'dashed') {
@@ -183,23 +217,6 @@ export function addBordersLayers(
       } else {
         map.setFilter(BORDERS_LINE_SOLID_ID, matchFilter);
         map.setFilter(BORDERS_LINE_DASHED_ID, NO_MATCH_FILTER);
-      }
-
-      // Soft cartographic highlight pulse on stage transitions so newly added lands catch the eye
-      if (wasInitialized) {
-        map.setPaintProperty(BORDERS_FILL_LAYER_ID, 'fill-opacity', isLitbel ? 0.44 : 0.38);
-        map.setPaintProperty(BORDERS_INNER_BAND_ID, 'line-width', 14);
-        map.setPaintProperty(BORDERS_INNER_BAND_ID, 'line-opacity', 0.38);
-        pulseTimer = setTimeout(() => {
-          pulseTimer = null;
-          if (map.getLayer(BORDERS_FILL_LAYER_ID)) {
-            map.setPaintProperty(BORDERS_FILL_LAYER_ID, 'fill-opacity', baseFillOpacity);
-            map.setPaintProperty(BORDERS_INNER_BAND_ID, 'line-width', 8);
-            map.setPaintProperty(BORDERS_INNER_BAND_ID, 'line-opacity', 0.22);
-          }
-        }, 180);
-      } else {
-        map.setPaintProperty(BORDERS_FILL_LAYER_ID, 'fill-opacity', baseFillOpacity);
       }
     },
   };
