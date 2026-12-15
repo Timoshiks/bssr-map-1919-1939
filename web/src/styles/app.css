@@ -2211,7 +2211,7 @@ input:focus-visible,
   gap: clamp(6px, 0.7vw, 10px);
   padding: clamp(8px, 1.2vh, 14px) clamp(7px, 0.8vw, 11px);
   background: var(--surface-1);
-  border: clamp(7px, 0.95vh, 11px) solid #007c30;
+  border: clamp(12px, 1.5vh, 18px) solid #007c30;
   overflow: hidden;
   box-shadow: -6px 0 24px rgba(0, 0, 0, 0.14);
 }
