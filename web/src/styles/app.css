@@ -2113,7 +2113,7 @@ input:focus-visible,
   top: 0;
   right: 0;
   bottom: 0;
-  width: clamp(182px, 14.5vw, 228px);
+  width: clamp(198px, 15.5vw, 248px);
   z-index: 24;
   display: flex;
   pointer-events: auto;
@@ -2160,13 +2160,22 @@ input:focus-visible,
   display: none;
 }
 
-.ribbon-img-tab.is-active .ribbon-tab-img-icon,
-.ribbon-img-tab:hover .ribbon-tab-img-icon {
+.ribbon-img-tab:not(.is-active) {
+  opacity: 0.88;
+}
+
+.ribbon-img-tab:hover,
+.ribbon-img-tab:focus-visible {
+  opacity: 1;
+}
+
+.ribbon-img-tab:hover .ribbon-tab-img-icon,
+.ribbon-img-tab:focus-visible .ribbon-tab-img-icon {
   display: none;
 }
 
-.ribbon-img-tab.is-active .ribbon-tab-img-open,
-.ribbon-img-tab:hover .ribbon-tab-img-open {
+.ribbon-img-tab:hover .ribbon-tab-img-open,
+.ribbon-img-tab:focus-visible .ribbon-tab-img-open {
   display: block;
 }
 
@@ -2210,7 +2219,7 @@ input:focus-visible,
 /* Left column inside sidebar: white bordered upright-stacked vertical date box */
 .sidebar-date-col {
   position: relative;
-  flex: 0 0 clamp(32px, 3vw, 44px);
+  flex: 0 0 clamp(36px, 3.3vw, 48px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2241,11 +2250,12 @@ input:focus-visible,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2.4vh, 26px);
+  gap: clamp(12px, 2.5vh, 28px);
   font-family: var(--font-ribbon);
-  font-size: clamp(20px, 3.1vh, 30px);
+  font-size: clamp(24px, 3.85vh, 42px);
   font-weight: 400;
-  line-height: 1.04;
+  font-synthesis: none;
+  line-height: 0.92;
   color: var(--ink-primary);
 }
 
@@ -2254,19 +2264,19 @@ input:focus-visible,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(2px, 0.45vh, 5px);
+  gap: clamp(1px, 0.25vh, 3px);
 }
 
 .vdate-slot-day {
-  height: clamp(46px, 7.5vh, 72px);
+  height: clamp(50px, 8vh, 88px);
 }
 
 .vdate-slot-month {
-  height: clamp(180px, 31vh, 290px);
+  height: clamp(190px, 30vh, 330px);
 }
 
 .vdate-slot-year {
-  height: clamp(92px, 15vh, 144px);
+  height: clamp(96px, 15.2vh, 168px);
 }
 
 .vdate-char {
@@ -2411,7 +2421,7 @@ input:focus-visible,
 
 .v-vernier-label {
   font-family: var(--font-ribbon);
-  font-size: clamp(16px, 2.45vh, 24px);
+  font-size: clamp(21px, 3.3vh, 36px);
   font-weight: 400;
   font-synthesis: none;
   line-height: 1;
