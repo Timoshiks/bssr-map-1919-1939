@@ -2281,7 +2281,20 @@ input:focus-visible,
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 1px;
+}
+
+.vdate-slot-day {
+  height: 36px;
+}
+
+.vdate-slot-month {
+  height: 148px;
+}
+
+.vdate-slot-year {
+  height: 74px;
 }
 
 .vdate-char {

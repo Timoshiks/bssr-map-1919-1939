@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest';
 import {
   buildMinorTicks,
   clamp,
+  computeDesktopStepPx,
+  computeMinimalVerticalScroll,
   computeVerticalTapeLayout,
+  DESKTOP_MAX_EVENT_STEP_PX,
+  DESKTOP_MAX_YEAR_STEP_PX,
+  DESKTOP_MIN_EVENT_STEP_PX,
+  DESKTOP_MIN_YEAR_STEP_PX,
   EVENT_STEP_PX,
   indexToTapeOffset,
   maxEventsTapeOffset,
@@ -53,21 +59,43 @@ describe('vernier ruler math', () => {
     expect(clamp(50, 20, 10)).toBe(20);
   });
 
-  it('clamps vertical desktop ruler so edges never leave dead empty space', () => {
-    // 22 years (1176px span) inside an 856px viewport with 28px padding (800px usable)
-    const start = computeVerticalTapeLayout(856, 1176, 0, 28);
-    expect(start).toEqual({ tapeTopPx: 28, needleTopPx: 28 });
+  it('keeps desktop vertical ruler static when items fit and scrolls minimally on overflow', () => {
+    // 22 years fit inside 856px viewport at 38px/year -> zero scrolling
+    const yearStep = computeDesktopStepPx(
+      22,
+      856,
+      DESKTOP_MIN_YEAR_STEP_PX,
+      DESKTOP_MAX_YEAR_STEP_PX,
+      28,
+    );
+    expect(yearStep).toBe(38);
+    expect(computeVerticalTapeLayout(856, 21 * yearStep, 0, 0, 28)).toEqual({
+      tapeTopPx: 28,
+      needleTopPx: 28,
+    });
+    expect(computeVerticalTapeLayout(856, 21 * yearStep, 10 * yearStep, 0, 28)).toEqual({
+      tapeTopPx: 28,
+      needleTopPx: 28 + 10 * yearStep,
+    });
+    expect(computeVerticalTapeLayout(856, 21 * yearStep, 21 * yearStep, 0, 28)).toEqual({
+      tapeTopPx: 28,
+      needleTopPx: 28 + 21 * yearStep,
+    });
 
-    // Middle year stays centered in the viewport
-    const mid = computeVerticalTapeLayout(856, 1176, 560, 28);
-    expect(mid).toEqual({ tapeTopPx: -132, needleTopPx: 428 });
+    // 13 events in 1939 fit inside 856px viewport at 66px/event -> zero scrolling
+    const eventStep = computeDesktopStepPx(
+      13,
+      856,
+      DESKTOP_MIN_EVENT_STEP_PX,
+      DESKTOP_MAX_EVENT_STEP_PX,
+      28,
+    );
+    expect(eventStep).toBe(66);
+    expect(computeMinimalVerticalScroll(0, 856, 12 * eventStep, 10 * eventStep, 28)).toBe(0);
 
-    // Final year (1939) sits cleanly at bottom padding (828px), zero dead space below
-    const end = computeVerticalTapeLayout(856, 1176, 1176, 28);
-    expect(end).toEqual({ tapeTopPx: -348, needleTopPx: 828 });
-
-    // Short list that fits inside the viewport anchors at top padding with zero scroll
-    const short = computeVerticalTapeLayout(856, 304, 152, 28);
-    expect(short).toEqual({ tapeTopPx: 28, needleTopPx: 180 });
+    // Overflow on a shorter 600px viewport: stays at scroll=0 while active is comfortably visible
+    expect(computeMinimalVerticalScroll(0, 600, 1176, 300, 28, 48)).toBe(0);
+    // Only scrolls minimally once active approaches the bottom edge
+    expect(computeMinimalVerticalScroll(0, 600, 1176, 1176, 28, 48)).toBe(632);
   });
 });

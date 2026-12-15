@@ -30,7 +30,13 @@ import { ALL_CATEGORY_IDS } from '../state/types';
 import {
   buildMinorTicks,
   clamp,
+  computeDesktopStepPx,
+  computeMinimalVerticalScroll,
   computeVerticalTapeLayout,
+  DESKTOP_MAX_EVENT_STEP_PX,
+  DESKTOP_MAX_YEAR_STEP_PX,
+  DESKTOP_MIN_EVENT_STEP_PX,
+  DESKTOP_MIN_YEAR_STEP_PX,
   EVENT_STEP_PX,
   indexToTapeOffset,
   maxEventsTapeOffset,
@@ -57,6 +63,7 @@ interface DragState {
   movedPx: number;
   mode: 'years' | 'year_events';
   vertical: boolean;
+  stepPx: number;
 }
 
 function findClosestPointIndex(points: readonly YearPoint[], dayIndex: number): number {
@@ -86,6 +93,7 @@ export function TimelineBar() {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<DragState | null>(null);
   const wheelAccumRef = useRef<number>(0);
+  const verticalScrollRef = useRef<number>(0);
 
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
@@ -140,29 +148,59 @@ export function TimelineBar() {
   const activePointIdx = findClosestPointIndex(yearPoints, day);
   const activePoint = yearPoints[activePointIdx] ?? null;
 
+  const isMobilePreview = mobilePreview.value;
+  const isDesktopSidebar = isWideViewport && !isMobilePreview;
+
+  const desktopYearStepPx = computeDesktopStepPx(
+    summaries.length,
+    verticalViewportHeight,
+    DESKTOP_MIN_YEAR_STEP_PX,
+    DESKTOP_MAX_YEAR_STEP_PX,
+    28,
+  );
+  const desktopEventStepPx = computeDesktopStepPx(
+    yearPoints.length,
+    verticalViewportHeight,
+    DESKTOP_MIN_EVENT_STEP_PX,
+    DESKTOP_MAX_EVENT_STEP_PX,
+    28,
+  );
+  const activeYearStepPx = isDesktopSidebar ? desktopYearStepPx : YEAR_STEP_PX;
+  const activeEventStepPx = isDesktopSidebar ? desktopEventStepPx : EVENT_STEP_PX;
+  const activeStepPx = mode === 'years' ? activeYearStepPx : activeEventStepPx;
+
   const yearsMinorTicks = useMemo(
-    () => buildMinorTicks(summaries.length, YEAR_STEP_PX, 4),
-    [summaries.length],
+    () => buildMinorTicks(summaries.length, activeYearStepPx, isDesktopSidebar ? 3 : 4),
+    [summaries.length, activeYearStepPx, isDesktopSidebar],
   );
   const eventsMinorTicks = useMemo(
-    () => buildMinorTicks(yearPoints.length, EVENT_STEP_PX, 5),
-    [yearPoints.length],
+    () => buildMinorTicks(yearPoints.length, activeEventStepPx, 5),
+    [yearPoints.length, activeEventStepPx],
   );
 
   const canonicalOffsetPx =
     mode === 'years'
-      ? yearToTapeOffset(year)
-      : indexToTapeOffset(activePointIdx, yearPoints.length);
+      ? yearToTapeOffset(year, activeYearStepPx)
+      : indexToTapeOffset(activePointIdx, yearPoints.length, activeEventStepPx);
   const activeOffsetPx = isDragging ? dragOffsetPx : canonicalOffsetPx;
 
-  const isMobilePreview = mobilePreview.value;
-  const isDesktopSidebar = isWideViewport && !isMobilePreview;
   const verticalTotalSpanPx =
-    mode === 'years' ? maxYearsTapeOffset() : maxEventsTapeOffset(yearPoints.length);
+    mode === 'years'
+      ? maxYearsTapeOffset(activeYearStepPx)
+      : maxEventsTapeOffset(yearPoints.length, activeEventStepPx);
+  const nextVerticalScrollPx = computeMinimalVerticalScroll(
+    verticalScrollRef.current,
+    verticalViewportHeight,
+    verticalTotalSpanPx,
+    activeOffsetPx,
+    28,
+  );
+  verticalScrollRef.current = nextVerticalScrollPx;
   const verticalLayout = computeVerticalTapeLayout(
     verticalViewportHeight,
     verticalTotalSpanPx,
     activeOffsetPx,
+    nextVerticalScrollPx,
     28,
   );
   const playing = isStoryPlaying.value;
@@ -351,6 +389,7 @@ export function TimelineBar() {
       movedPx: 0,
       mode,
       vertical: isDesktopSidebar,
+      stepPx: activeStepPx,
     };
     setDragOffsetPx(canonicalOffsetPx);
     setIsDragging(true);
@@ -365,17 +404,23 @@ export function TimelineBar() {
     drag.movedPx = Math.max(drag.movedPx, Math.abs(delta));
 
     const maxPx =
-      drag.mode === 'years' ? maxYearsTapeOffset() : maxEventsTapeOffset(yearPoints.length);
-    const nextOffset = clamp(drag.startOffsetPx - delta, 0, maxPx);
+      drag.mode === 'years'
+        ? maxYearsTapeOffset(drag.stepPx)
+        : maxEventsTapeOffset(yearPoints.length, drag.stepPx);
+    const nextOffset = clamp(
+      drag.vertical ? drag.startOffsetPx + delta : drag.startOffsetPx - delta,
+      0,
+      maxPx,
+    );
     setDragOffsetPx(nextOffset);
 
     if (drag.mode === 'years') {
-      const snappedYear = tapeOffsetToYear(nextOffset);
+      const snappedYear = tapeOffsetToYear(nextOffset, drag.stepPx);
       if (snappedYear !== selectedYear.value) {
         selectYear(snappedYear);
       }
     } else {
-      const snappedIdx = tapeOffsetToIndex(nextOffset, yearPoints.length);
+      const snappedIdx = tapeOffsetToIndex(nextOffset, yearPoints.length, drag.stepPx);
       const pt = yearPoints[snappedIdx];
       if (pt && pt.dayIndex !== selectedDayIndex.value) {
         selectedDayIndex.value = pt.dayIndex;
@@ -616,15 +661,23 @@ export function TimelineBar() {
                 title="Нажмите для точного выбора дня"
               >
                 <span class="sidebar-vertical-date-text tabular">
-                  {ruDate.split(' ').map((word, wIdx) => (
-                    <span key={`${word}-${wIdx}`} class="vdate-word">
-                      {Array.from(word).map((ch, cIdx) => (
-                        <span key={`${wIdx}-${cIdx}`} class="vdate-char">
-                          {ch}
-                        </span>
-                      ))}
-                    </span>
-                  ))}
+                  {ruDate.split(' ').map((word, wIdx) => {
+                    const slotClass =
+                      wIdx === 0
+                        ? 'vdate-slot-day'
+                        : wIdx === 1
+                          ? 'vdate-slot-month'
+                          : 'vdate-slot-year';
+                    return (
+                      <span key={slotClass} class={`vdate-word ${slotClass}`}>
+                        {Array.from(word).map((ch, cIdx) => (
+                          <span key={`${wIdx}-${cIdx}`} class="vdate-char">
+                            {ch}
+                          </span>
+                        ))}
+                      </span>
+                    );
+                  })}
                 </span>
               </button>
               <input
@@ -700,7 +753,7 @@ export function TimelineBar() {
                       ? summaries.map((item, idx) => {
                           const hasBorders = item.borderStages.length > 0;
                           const isSelected = item.year === year;
-                          const topPx = idx * YEAR_STEP_PX;
+                          const topPx = idx * activeYearStepPx;
                           return (
                             <button
                               key={item.year}
@@ -721,7 +774,7 @@ export function TimelineBar() {
                         })
                       : yearPoints.map((pt, idx) => {
                           const isSelected = idx === activePointIdx;
-                          const topPx = idx * EVENT_STEP_PX;
+                          const topPx = idx * activeEventStepPx;
                           return (
                             <button
                               key={`${pt.kind}-${pt.id}`}
