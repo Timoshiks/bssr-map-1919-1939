@@ -2430,22 +2430,10 @@ input:focus-visible,
   white-space: nowrap;
 }
 
-.v-vernier-row.is-border {
-  color: var(--ink-primary);
-}
-
-.v-vernier-row.is-border .v-vernier-mark {
-  width: 20px;
-  height: 2px;
-  background: var(--ink-primary);
-}
-
 .v-vernier-row.is-selected {
   color: var(--ink-primary);
 }
 
 .v-vernier-row.is-selected .v-vernier-mark {
-  width: 22px;
-  height: 2.5px;
   background: var(--accent);
 }
