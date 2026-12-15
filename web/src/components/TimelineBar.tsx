@@ -606,7 +606,7 @@ export function TimelineBar() {
 
             <button
               type="button"
-              class={`ribbon-play-fab ${playing ? 'is-playing' : ''}`}
+              class={`ribbon-tab ribbon-play-tab ${playing ? 'is-active is-playing' : ''}`}
               onClick={toggleStoryPlay}
               aria-pressed={playing}
               aria-label={playing ? 'Пауза показа истории' : 'Проиграть историю границ 1918–1939'}
@@ -614,8 +614,8 @@ export function TimelineBar() {
             >
               {playing ? (
                 <svg
-                  width="14"
-                  height="14"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -625,8 +625,8 @@ export function TimelineBar() {
                 </svg>
               ) : (
                 <svg
-                  width="14"
-                  height="14"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -634,6 +634,7 @@ export function TimelineBar() {
                   <path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z" />
                 </svg>
               )}
+              <span class="ribbon-tab-label">{playing ? 'Пауза' : 'История'}</span>
             </button>
           </div>
 

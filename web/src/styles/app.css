@@ -2163,39 +2163,8 @@ input:focus-visible,
   font-size: 11px;
 }
 
-.ribbon-play-fab {
-  pointer-events: auto;
-  margin-right: 12px;
-  margin-top: 4px;
-  width: 38px;
-  height: 38px;
-  border-radius: 9999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-1);
-  color: var(--ink-primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: var(--shadow-fab);
-  transition:
-    background-color 140ms var(--ease-out),
-    color 140ms var(--ease-out),
-    transform 100ms var(--ease-out);
-}
-
-.ribbon-play-fab:hover {
-  background: var(--surface-2);
-}
-
-.ribbon-play-fab:active {
-  transform: scale(0.94);
-}
-
-.ribbon-play-fab.is-playing {
-  background: #006b2e;
-  color: #ffffff;
-  border-color: transparent;
+.ribbon-play-tab.is-playing {
+  background: #005524;
 }
 
 /* Exact petals anchored to the top and bottom-left of the vertical date box */
