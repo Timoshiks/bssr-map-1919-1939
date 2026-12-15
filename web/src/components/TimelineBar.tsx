@@ -629,27 +629,29 @@ export function TimelineBar() {
                   </svg>
                 </button>
               </div>
+            </div>
 
-              <div class="date-wrap sidebar-date-wrap">
-                <button
-                  type="button"
-                  class="date-picker-trigger sidebar-date-btn"
-                  onClick={handleDateButtonClick}
-                  aria-label={`Выбранная дата: ${ruDate}. Нажмите для точного выбора дня`}
-                >
-                  <span class="date-main sidebar-date-main tabular">{ruDate}</span>
-                </button>
-                <input
-                  ref={dateInputRef}
-                  type="date"
-                  class="sr-date-input"
-                  min={RANGE_START_ISO}
-                  max={RANGE_END_ISO}
-                  value={iso}
-                  onChange={handleNativeDateChange}
-                  aria-label="Точный выбор даты (ГГГГ-ММ-ДД)"
-                />
-              </div>
+            {/* Vertical date text along the right gray column (no horizontal pill) */}
+            <div class="sidebar-vertical-date-wrap">
+              <button
+                type="button"
+                class="sidebar-vertical-date-btn"
+                onClick={handleDateButtonClick}
+                aria-label={`Выбранная дата: ${ruDate}. Нажмите для точного выбора дня`}
+                title="Нажмите для точного выбора дня"
+              >
+                <span class="sidebar-vertical-date-text tabular">{ruDate}</span>
+              </button>
+              <input
+                ref={dateInputRef}
+                type="date"
+                class="sr-date-input"
+                min={RANGE_START_ISO}
+                max={RANGE_END_ISO}
+                value={iso}
+                onChange={handleNativeDateChange}
+                aria-label="Точный выбор даты (ГГГГ-ММ-ДД)"
+              />
             </div>
 
             {showFilterEmpty ? (

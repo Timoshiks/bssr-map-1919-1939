@@ -470,7 +470,7 @@ input:focus-visible,
   border-color: var(--border-strong);
 }
 
-/* Top Bar — anchored top-left so the desktop right edge stays free for the vertical ribbon */
+/* Top Bar — mobile stays right-aligned minimalist as before; desktop moves top-left */
 .top-bar {
   position: fixed;
   top: 12px;
@@ -479,7 +479,7 @@ input:focus-visible,
   z-index: 25;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: flex-end;
   gap: 8px;
   pointer-events: none;
 }
@@ -489,12 +489,14 @@ input:focus-visible,
     top: 16px;
     left: 16px;
     right: 236px;
+    justify-content: flex-start;
   }
 
   .app-shell.is-mobile-preview .top-bar {
     top: 12px;
     left: 12px;
     right: 12px;
+    justify-content: flex-end;
   }
 }
 
@@ -580,7 +582,7 @@ input:focus-visible,
 .share-toast {
   position: fixed;
   top: 68px;
-  left: 12px;
+  right: 12px;
   background: var(--accent);
   color: var(--accent-ink);
   padding: 8px 12px;
@@ -595,8 +597,8 @@ input:focus-visible,
   pointer-events: auto;
   position: fixed;
   top: 68px;
-  left: 12px;
-  right: auto;
+  right: 12px;
+  left: auto;
   width: min(336px, calc(100vw - 24px));
   max-height: calc(100vh - var(--timeline-height) - 88px);
   overflow-y: auto;
@@ -606,7 +608,7 @@ input:focus-visible,
   padding: 16px;
   box-shadow: var(--shadow-float);
   z-index: 28;
-  transform-origin: top left;
+  transform-origin: top right;
   animation: popoverIn 200ms var(--ease-out) both;
 }
 
@@ -614,11 +616,15 @@ input:focus-visible,
   .share-toast,
   .top-popover {
     left: 16px;
+    right: auto;
+    transform-origin: top left;
   }
 
   .app-shell.is-mobile-preview .share-toast,
   .app-shell.is-mobile-preview .top-popover {
-    left: 12px;
+    left: auto;
+    right: 12px;
+    transform-origin: top right;
   }
 }
 
@@ -2173,39 +2179,37 @@ input:focus-visible,
   box-shadow: -6px 0 24px rgba(0, 0, 0, 0.14);
 }
 
+/* Exact petal placement from site.zip Group 76.png (top-right + bottom-left) */
 .sidebar-flower {
   position: absolute;
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
   user-select: none;
 }
 
 .sidebar-flower-top {
-  top: 98px;
-  right: -12px;
-  width: 58px;
+  top: 8px;
+  right: 8px;
+  width: 66px;
   height: auto;
-  opacity: 0.88;
 }
 
 .sidebar-flower-bottom {
-  bottom: 84px;
-  right: -10px;
-  width: 68px;
+  bottom: 10px;
+  left: 10px;
+  width: 82px;
   height: auto;
-  opacity: 0.88;
 }
 
 .sidebar-head {
   position: relative;
   z-index: 5;
   flex: 0 0 auto;
-  padding: 12px 12px 10px;
+  padding: 14px 12px 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-bottom: 1px solid var(--border-subtle);
-  background: var(--surface-1);
+  background: transparent;
 }
 
 .sidebar-controls-row {
@@ -2214,27 +2218,44 @@ input:focus-visible,
   gap: 6px;
 }
 
-.sidebar-date-wrap {
-  width: 100%;
+.sidebar-vertical-date-wrap {
+  position: absolute;
+  top: 90px;
+  bottom: 106px;
+  right: 8px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
-.sidebar-date-btn {
-  width: 100%;
-  min-height: 34px;
-  padding: 4px 8px;
-  text-align: left;
-  background: var(--surface-2);
-  border: 1px solid var(--border-subtle);
+.sidebar-vertical-date-btn {
+  pointer-events: auto;
+  border: none;
+  background: transparent;
+  padding: 8px 4px;
   border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition: background-color 140ms var(--ease-out);
 }
 
-.sidebar-date-btn:hover {
+.sidebar-vertical-date-btn:hover {
   background: var(--surface-3);
 }
 
-.sidebar-date-main {
-  font-size: 13px;
-  line-height: 1.25;
+.sidebar-vertical-date-text {
+  display: block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .sidebar-empty-wrap {
@@ -2349,16 +2370,16 @@ input:focus-visible,
 .v-vernier-row {
   position: absolute;
   left: 0;
-  right: 0;
+  right: 44px;
   height: 36px;
   transform: translateY(-50%);
   border: none;
   background: transparent;
-  padding: 0 16px 0 20px;
+  padding: 0 8px 0 20px;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   cursor: pointer;
   color: var(--ink-muted);
   text-align: left;
@@ -2425,12 +2446,14 @@ input:focus-visible,
   position: relative;
   z-index: 5;
   flex: 0 0 auto;
-  padding: 10px 12px 12px;
+  padding: 10px 12px 12px 98px;
+  min-height: 82px;
   border-top: 1px solid var(--border-subtle);
   background: var(--surface-1);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 4px;
 }
 
