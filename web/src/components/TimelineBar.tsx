@@ -988,9 +988,6 @@ export function TimelineBar() {
                     const hasBorders = item.borderStages.length > 0;
                     const isSelected = item.year === year;
                     const leftPx = idx * YEAR_STEP_PX;
-                    const borderHint = hasBorders
-                      ? item.borderStages.map((s) => s.title).join(' / ')
-                      : undefined;
                     return (
                       <button
                         key={item.year}
@@ -998,64 +995,19 @@ export function TimelineBar() {
                         data-year={item.year}
                         class={`vernier-tick-btn ${hasBorders ? 'is-border' : ''} ${isSelected ? 'is-selected' : ''}`}
                         style={{ left: `${leftPx}px` }}
-                        title={borderHint}
-                        aria-label={`${item.year} год: событий ${item.eventCount}${hasBorders ? `, смена границ: ${borderHint}` : ''}`}
-                        onMouseEnter={() => setHoveredYear({ year: item.year, topPx: 0 })}
-                        onFocus={() => setHoveredYear({ year: item.year, topPx: 0 })}
-                        onMouseLeave={() =>
-                          setHoveredYear((cur) => (cur?.year === item.year ? null : cur))
-                        }
-                        onBlur={() =>
-                          setHoveredYear((cur) => (cur?.year === item.year ? null : cur))
-                        }
+                        aria-label={`${item.year} год: событий ${item.eventCount}${hasBorders ? ', смена границ' : ''}`}
                         onClick={() => {
                           stopStory();
                           selectYear(item.year);
                         }}
                       >
-                        <span class="vernier-tick-label tabular">
-                          {hasBorders && <span class="vernier-border-dot" aria-hidden="true" />}
-                          {item.year}
-                        </span>
+                        <span class="vernier-tick-label tabular">{item.year}</span>
                         <span class="vernier-tick-mark" aria-hidden="true" />
                       </button>
                     );
                   })}
                 </div>
               </div>
-
-              {(() => {
-                const previewYear = hoveredYear?.year ?? year;
-                const previewSummary = summaries.find((s) => s.year === previewYear);
-                const stages = previewSummary?.borderStages ?? [];
-                if (stages.length === 0) return null;
-                return (
-                  <div class="vernier-border-readout" aria-live="polite">
-                    <span class="vernier-caption-kind is-border tabular">
-                      Границы {previewYear}
-                    </span>
-                    <div class="vernier-border-list">
-                      {stages.map((st) => (
-                        <button
-                          key={st.stage_id}
-                          type="button"
-                          class="vernier-border-link"
-                          onClick={() => {
-                            stopStory();
-                            selectedDayIndex.value = st.validFromIndex;
-                            selectedPanel.value = { type: 'border', stageId: st.stage_id };
-                          }}
-                        >
-                          <span class="vernier-border-date tabular">
-                            {formatRuShort(st.validFromIndex)}
-                          </span>
-                          <span class="vernier-border-title">{st.title}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })()}
             </div>
           ) : showFilterEmpty ? (
             <div class="vernier-empty-wrap">{emptyStateNode}</div>

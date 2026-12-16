@@ -1691,27 +1691,12 @@ input:focus-visible,
 }
 
 .vernier-tick-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
   font-size: 11px;
   line-height: 1;
   font-weight: 500;
   white-space: nowrap;
   color: inherit;
-  padding: 2px 5px;
-  border-radius: 999px;
-  transition:
-    color 120ms var(--ease-out),
-    background-color 120ms var(--ease-out);
-}
-
-.vernier-border-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--border-milestone);
-  flex: 0 0 auto;
+  transition: color 120ms var(--ease-out);
 }
 
 .vernier-tick-mark {
@@ -1726,43 +1711,32 @@ input:focus-visible,
 }
 
 .vernier-tick-btn.is-border {
-  color: var(--border-milestone);
+  color: var(--ink-primary);
 }
 
 .vernier-tick-btn.is-border .vernier-tick-label {
   font-weight: 600;
-  background: var(--border-milestone-bg);
-}
-
-.vernier-tick-btn.is-border.is-selected .vernier-tick-label {
-  background: var(--border-milestone);
-  color: #fafaf8;
-}
-
-.vernier-tick-btn.is-border.is-selected .vernier-border-dot {
-  background: #fafaf8;
 }
 
 .vernier-tick-btn.is-border .vernier-tick-mark {
-  width: 2.5px;
-  height: 20px;
-  background: var(--border-milestone);
-}
-
-.vernier-tick-btn.is-selected:not(.is-border) {
-  color: var(--ink-primary);
-}
-
-.vernier-tick-btn.is-selected:not(.is-border) .vernier-tick-label {
-  font-weight: 600;
-}
-
-.vernier-tick-btn.is-selected:not(.is-border) .vernier-tick-mark {
+  width: 2px;
+  height: 19px;
   background: var(--accent);
 }
 
-.vernier-active-caption,
-.vernier-border-readout {
+.vernier-tick-btn.is-selected {
+  color: var(--ink-primary);
+}
+
+.vernier-tick-btn.is-selected .vernier-tick-label {
+  font-weight: 600;
+}
+
+.vernier-tick-btn.is-selected .vernier-tick-mark {
+  background: var(--accent);
+}
+
+.vernier-active-caption {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1782,58 +1756,6 @@ input:focus-visible,
   color: var(--ink-muted);
   font-size: 11px;
   font-weight: 500;
-}
-
-.vernier-caption-kind.is-border {
-  background: var(--border-milestone-bg);
-  color: var(--border-milestone);
-  font-weight: 600;
-}
-
-.vernier-border-list {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.vernier-border-list::-webkit-scrollbar {
-  display: none;
-}
-
-.vernier-border-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  padding: 2px 8px;
-  border: none;
-  border-radius: var(--radius-chip);
-  background: var(--surface-2);
-  color: var(--ink-primary);
-  font-size: 12px;
-  line-height: 1.3;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 120ms var(--ease-out);
-}
-
-.vernier-border-link:hover {
-  background: var(--surface-3);
-}
-
-.vernier-border-date {
-  color: var(--border-milestone);
-  font-weight: 600;
-  flex: 0 0 auto;
-}
-
-.vernier-border-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .vernier-caption-title {
