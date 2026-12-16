@@ -930,7 +930,7 @@ export function TimelineBar() {
                   timelineMode.value = 'years';
                 }}
               >
-                Годы 1918–1939
+                Годы
               </button>
               <button
                 type="button"
@@ -941,8 +941,7 @@ export function TimelineBar() {
                   timelineMode.value = 'year_events';
                 }}
               >
-                <span>События {year}</span>
-                <span class="mode-count tabular">{yearEvents.length}</span>
+                События
               </button>
             </div>
           </div>
@@ -1072,15 +1071,6 @@ export function TimelineBar() {
                   })}
                 </div>
               </div>
-
-              {activePoint && (
-                <div class="vernier-active-caption" title={activePoint.title}>
-                  <span class="vernier-caption-kind">
-                    {activePoint.kind === 'border' ? 'Граница' : 'Событие'}
-                  </span>
-                  <span class="vernier-caption-title">{activePoint.title}</span>
-                </div>
-              )}
             </div>
           )}
         </footer>
