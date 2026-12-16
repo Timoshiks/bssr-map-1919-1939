@@ -1,10 +1,5 @@
 import { effect } from '@preact/signals';
-import type {
-  GeoJSONSource,
-  Map as MapLibreMap,
-  MapGeoJSONFeature,
-  MapMouseEvent,
-} from 'maplibre-gl';
+import type { Map as MapLibreMap, MapGeoJSONFeature, MapMouseEvent } from 'maplibre-gl';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 import { EmptyState } from '../components/EmptyState';
@@ -14,6 +9,7 @@ import {
   DEFAULT_CAMERA,
   eventsById,
   eventsInSelectedYear,
+  mainEventIds,
   mapCamera,
   mobilePreview,
   pickMainEventForYear,
@@ -24,12 +20,7 @@ import {
 } from '../state/store';
 import type { BordersTopology } from '../state/types';
 import { addBordersLayers, BORDERS_FILL_LAYER_ID } from './bordersLayer';
-import {
-  addEventsLayers,
-  CLUSTERS_LAYER_ID,
-  EVENTS_SOURCE_ID,
-  UNCLUSTERED_LAYER_ID,
-} from './eventsLayer';
+import { addEventsLayers, UNCLUSTERED_LAYER_ID } from './eventsLayer';
 
 interface MapCanvasProps {
   topology: BordersTopology | null;
@@ -156,13 +147,13 @@ export function MapCanvas({ topology }: MapCanvasProps) {
         }
 
         const bordersCtrl = addBordersLayers(map, topology, borderStages.value);
-        const eventsCtrl = addEventsLayers(map, visibleEvents.value);
+        const eventsCtrl = addEventsLayers(map, visibleEvents.value, mainEventIds.value);
 
         const stopBordersEffect = effect(() => {
           bordersCtrl.setActiveStage(activeBorderStage.value, selectedDayIndex.value);
         });
         const stopEventsEffect = effect(() => {
-          eventsCtrl.update(visibleEvents.value);
+          eventsCtrl.update(visibleEvents.value, mainEventIds.value);
         });
         const stopResizeEffect = effect(() => {
           void mobilePreview.value;
@@ -172,70 +163,13 @@ export function MapCanvas({ topology }: MapCanvasProps) {
           });
         });
 
-        const handleClusterTap = async (clusterFeature: MapGeoJSONFeature): Promise<void> => {
-          const props = clusterFeature.properties as { cluster_id?: number; point_count?: number };
-          const clusterId = props.cluster_id;
-          const count = props.point_count ?? 10;
-          if (clusterId === undefined) return;
-
-          const src = map.getSource<GeoJSONSource>(EVENTS_SOURCE_ID);
-          if (!src) return;
-
-          const leaves = await src.getClusterLeaves(clusterId, count, 0);
-          const ids: string[] = [];
-          let minLng = Infinity;
-          let maxLng = -Infinity;
-          let minLat = Infinity;
-          let maxLat = -Infinity;
-
-          for (const leaf of leaves) {
-            const evId = (leaf.properties as { id?: string } | null)?.id;
-            if (evId) ids.push(evId);
-            if (leaf.geometry.type === 'Point') {
-              const lng = leaf.geometry.coordinates[0];
-              const lat = leaf.geometry.coordinates[1];
-              if (lng !== undefined && lat !== undefined) {
-                if (lng < minLng) minLng = lng;
-                if (lng > maxLng) maxLng = lng;
-                if (lat < minLat) minLat = lat;
-                if (lat > maxLat) maxLat = lat;
-              }
-            }
-          }
-
-          const sameCoords = maxLng - minLng < 1e-5 && maxLat - minLat < 1e-5;
-          let expansionZoom: number;
-          try {
-            expansionZoom = await src.getClusterExpansionZoom(clusterId);
-          } catch {
-            expansionZoom = 17;
-          }
-
-          if (sameCoords || expansionZoom > 16) {
-            selectedPanel.value = { type: 'cluster', eventIds: ids };
-            return;
-          }
-
-          map.fitBounds(
-            [
-              [minLng, minLat],
-              [maxLng, maxLat],
-            ],
-            {
-              padding: { top: 76, right: 40, bottom: 170, left: 40 },
-              maxZoom: 14,
-              duration: 450,
-            },
-          );
-        };
-
         const onMapClick = (e: MapMouseEvent): void => {
           const bbox: [[number, number], [number, number]] = [
             [e.point.x - CLICK_TOLERANCE_PX, e.point.y - CLICK_TOLERANCE_PX],
             [e.point.x + CLICK_TOLERANCE_PX, e.point.y + CLICK_TOLERANCE_PX],
           ];
           const hits = map.queryRenderedFeatures(bbox, {
-            layers: [UNCLUSTERED_LAYER_ID, CLUSTERS_LAYER_ID],
+            layers: [UNCLUSTERED_LAYER_ID],
           });
 
           if (hits.length > 0) {
@@ -245,10 +179,6 @@ export function MapCanvas({ topology }: MapCanvasProps) {
               if (evId) {
                 selectedPanel.value = { type: 'event', eventId: evId };
               }
-              return;
-            }
-            if (target?.layer?.id === CLUSTERS_LAYER_ID) {
-              void handleClusterTap(target);
               return;
             }
           }
@@ -272,7 +202,7 @@ export function MapCanvas({ topology }: MapCanvasProps) {
 
         const onMouseMove = (e: MapMouseEvent): void => {
           const hits = map.queryRenderedFeatures(e.point, {
-            layers: [UNCLUSTERED_LAYER_ID, CLUSTERS_LAYER_ID, BORDERS_FILL_LAYER_ID],
+            layers: [UNCLUSTERED_LAYER_ID, BORDERS_FILL_LAYER_ID],
           });
           canvas.style.cursor = hits.length > 0 ? 'pointer' : '';
         };

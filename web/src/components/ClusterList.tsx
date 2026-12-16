@@ -2,6 +2,7 @@ import { formatRuLong } from '../state/dateIndex';
 import { eventsById, selectedPanel } from '../state/store';
 import type { RuntimeEvent } from '../state/types';
 import { CategoryBadge } from './CategoryBadge';
+import { DraggableSheet } from './DraggableSheet';
 
 interface ClusterListProps {
   eventIds: readonly string[];
@@ -16,23 +17,23 @@ export function ClusterList({ eventIds }: ClusterListProps) {
   }
   items.sort((a, b) => a.startDayIndex - b.startDayIndex);
 
+  const close = () => {
+    selectedPanel.value = null;
+  };
+
   return (
-    <section
-      class="bottom-sheet"
-      role="region"
-      aria-label={`События в одной точке (${items.length})`}
-    >
-      <div class="sheet-header">
-        <div class="sheet-handle" aria-hidden="true" />
+    <DraggableSheet
+      ariaLabel={`События в одной точке (${items.length})`}
+      resetKey={`cluster:${eventIds.join(',')}`}
+      onClose={close}
+      header={
         <div class="sheet-top-row">
           <span class="border-badge tabular">События в этом месте ({items.length})</span>
           <button
             type="button"
             class="sheet-close-btn"
             aria-label="Закрыть список событий"
-            onClick={() => {
-              selectedPanel.value = null;
-            }}
+            onClick={close}
           >
             <svg
               width="16"
@@ -48,29 +49,27 @@ export function ClusterList({ eventIds }: ClusterListProps) {
             </svg>
           </button>
         </div>
-      </div>
-
-      <div class="sheet-scroll">
-        <ul class="cluster-list">
-          {items.map((ev) => (
-            <li key={ev.id}>
-              <button
-                type="button"
-                class="cluster-item-btn"
-                onClick={() => {
-                  selectedPanel.value = { type: 'event', eventId: ev.id };
-                }}
-              >
-                <div class="cluster-item-meta">
-                  <CategoryBadge category={ev.category} compact />
-                  <span class="cluster-item-date">{formatRuLong(ev.startDayIndex)}</span>
-                </div>
-                <span class="cluster-item-title">{ev.title}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+      }
+    >
+      <ul class="cluster-list">
+        {items.map((ev) => (
+          <li key={ev.id}>
+            <button
+              type="button"
+              class="cluster-item-btn"
+              onClick={() => {
+                selectedPanel.value = { type: 'event', eventId: ev.id };
+              }}
+            >
+              <div class="cluster-item-meta">
+                <CategoryBadge category={ev.category} compact />
+                <span class="cluster-item-date">{formatRuLong(ev.startDayIndex)}</span>
+              </div>
+              <span class="cluster-item-title">{ev.title}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </DraggableSheet>
   );
 }

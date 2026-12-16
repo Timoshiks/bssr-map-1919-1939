@@ -223,6 +223,19 @@ export function pickMainEventForYear(
 }
 
 /**
+ * Returns the single highlighted ("main") event ID for the current year/view
+ * so exactly 1 pin is emphasized in red on the map per year.
+ */
+export function computeMainEventIds(events: readonly RuntimeEvent[], day: number): Set<string> {
+  const ids = new Set<string>();
+  const mainEv = pickMainEventForYear(events, day);
+  if (mainEv) {
+    ids.add(mainEv.id);
+  }
+  return ids;
+}
+
+/**
  * When the user drags the year slider to `year`, jump to the first border change in that year
  * (if any), else the first enabled event in that year, else Jan 1 of that year.
  */
@@ -313,6 +326,10 @@ export const visibleEvents = computed<RuntimeEvent[]>(() =>
   runtimeEvents.value.filter((ev) =>
     isEventVisibleInMode(selectedDayIndex.value, timelineMode.value, ev, activeCategories.value),
   ),
+);
+
+export const mainEventIds = computed<Set<string>>(() =>
+  computeMainEventIds(visibleEvents.value, selectedDayIndex.value),
 );
 
 export const activeBorderStage = computed<RuntimeBorderStage | null>(() =>

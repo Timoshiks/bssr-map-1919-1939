@@ -4,6 +4,7 @@ import { isoToDayIndex } from './dateIndex';
 import {
   buildYearSummaries,
   computeKeyDates,
+  computeMainEventIds,
   createDefaultCategories,
   findActiveBorderStage,
   findAdjacentKeyDate,
@@ -169,5 +170,23 @@ describe('store pure helpers', () => {
     expect(pickMainEventForYear(all, isoToDayIndex('1926-05-01') ?? 0)?.id).toBe('EV-1926-03');
     // Otherwise highest-priority category (borders > politics > culture) wins
     expect(pickMainEventForYear(all, isoToDayIndex('1926-01-01') ?? 0)?.id).toBe('EV-1926-02');
+  });
+
+  it('highlights strictly 1 main event per year on the map', () => {
+    const evCulture = makeEvent('EV-1926-01', '1926-02-01', 'culture');
+    const evBorders = makeEvent('EV-1926-02', '1926-12-06', 'borders');
+    const evPolitics = makeEvent('EV-1926-03', '1926-05-01', 'politics');
+
+    const ids1926 = computeMainEventIds(
+      [evCulture, evBorders, evPolitics],
+      isoToDayIndex('1926-01-01') ?? 0,
+    );
+    expect([...ids1926]).toEqual(['EV-1926-02']);
+
+    const idsNoBorderYear = computeMainEventIds(
+      [evCulture, evPolitics],
+      isoToDayIndex('1926-01-01') ?? 0,
+    );
+    expect([...idsNoBorderYear]).toEqual(['EV-1926-03']);
   });
 });
