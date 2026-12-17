@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 
 import { formatRuLong } from '../state/dateIndex';
 import { readerEventId } from '../state/store';
+import { isHorizontalSwipeBack } from '../state/swipeBack';
 import type { RuntimeEvent } from '../state/types';
+import { pushArticleHistoryEntry } from '../state/urlSync';
 import { CategoryBadge } from './CategoryBadge';
 import { EmptyState } from './EmptyState';
 
@@ -18,15 +20,44 @@ export function ArticleReader({ event }: ArticleReaderProps) {
   const [error, setError] = useState<string | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
 
+  const pushedHistoryRef = useRef(false);
+  const closedByPopStateRef = useRef(false);
+  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
+
+  const closeReader = useCallback(() => {
+    if (pushedHistoryRef.current && !closedByPopStateRef.current) {
+      pushedHistoryRef.current = false;
+      window.history.back();
+      return;
+    }
+    readerEventId.value = null;
+  }, []);
+
+  useEffect(() => {
+    closedByPopStateRef.current = false;
+    pushedHistoryRef.current = pushArticleHistoryEntry(event.id);
+
+    const onPopState = (): void => {
+      closedByPopStateRef.current = true;
+      pushedHistoryRef.current = false;
+      readerEventId.value = null;
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, [event.id]);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') {
-        readerEventId.value = null;
+        closeReader();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [closeReader]);
 
   useEffect(() => {
     const existing = articleCache.get(event.id);
@@ -64,21 +95,48 @@ export function ArticleReader({ event }: ArticleReaderProps) {
     };
   }, [event.id, event.article_path, retryNonce]);
 
+  const handleTouchStart = (e: TouchEvent): void => {
+    if (e.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+  };
+
+  const handleTouchEnd = (e: TouchEvent): void => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || e.changedTouches.length !== 1) return;
+    const end = e.changedTouches[0];
+    if (!end) return;
+    if (
+      isHorizontalSwipeBack({
+        dx: end.clientX - start.x,
+        dy: end.clientY - start.y,
+        elapsedMs: Date.now() - start.time,
+      })
+    ) {
+      closeReader();
+    }
+  };
+
   return (
     <div
       class="reader-overlay"
       role="dialog"
       aria-modal="true"
       aria-label={`Полная статья: ${event.title}`}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       <div class="reader-topbar">
         <button
           type="button"
           class="reader-back-btn"
           aria-label="Вернуться к карте"
-          onClick={() => {
-            readerEventId.value = null;
-          }}
+          onClick={closeReader}
         >
           <svg
             width="18"

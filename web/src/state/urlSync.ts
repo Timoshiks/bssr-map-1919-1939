@@ -101,6 +101,20 @@ export function buildShareUrl(
 
 let replaceTimer: ReturnType<typeof setTimeout> | null = null;
 
+/**
+ * Pushes a same-URL history entry when opening the full article reader so browser Back
+ * (desktop button / mobile edge-swipe) closes the article instead of leaving the site.
+ */
+export function pushArticleHistoryEntry(eventId: string): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    window.history.pushState({ bssrArticle: eventId }, '', window.location.href);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Debounced URL update (>= 400 ms) with Safari SecurityError protection (§0.1). */
 export function scheduleUrlReplace(
   getUrlState: () => {
@@ -123,7 +137,7 @@ export function scheduleUrlReplace(
         window.location.pathname,
         getUrlState(),
       );
-      window.history.replaceState(null, '', nextUrl);
+      window.history.replaceState(window.history.state, '', nextUrl);
     } catch {
       // Safari / embedded WebViews may throw SecurityError on frequent replaceState calls.
     }
