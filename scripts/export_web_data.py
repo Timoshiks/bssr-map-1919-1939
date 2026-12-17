@@ -78,8 +78,9 @@ def render_inline(text: str, event_id: str) -> str:
     def repl_link(m: re.Match[str]) -> str:
         label = html.escape(m.group(1), quote=False)
         href = html.escape(safe_url(m.group(2), event_id), quote=True)
+        # Не выводим внешние ссылки на источники в пользовательских статьях
         if href.startswith(("https://", "http://")):
-            return stash(f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label}</a>')
+            return stash(label)
         return stash(f'<a href="{href}">{label}</a>')
 
     work = re.sub(r"`([^`]+)`", repl_code, text)
@@ -136,7 +137,11 @@ def render_markdown_article(md_text: str, event_id: str) -> str:
             src = html.escape(safe_url(img_m.group(2), event_id), quote=True)
             cap_html = ""
             if i + 1 < n and lines[i + 1].strip().startswith("*"):
-                cap_html = f"<figcaption>{render_inline(lines[i + 1].strip(), event_id)}</figcaption>"
+                raw_cap = re.sub(r"\s*—\s*Файл:.*$", "", lines[i + 1].strip(), flags=re.IGNORECASE).strip()
+                if raw_cap and not raw_cap.endswith("*"):
+                    raw_cap += "*"
+                if raw_cap:
+                    cap_html = f"<figcaption>{render_inline(raw_cap, event_id)}</figcaption>"
                 i += 1
             out.append(
                 f'<figure class="article-figure"><img src="{src}" alt="{alt}" loading="lazy" decoding="async" />{cap_html}</figure>'
@@ -158,6 +163,12 @@ def render_markdown_article(md_text: str, event_id: str) -> str:
                     i += 2
                     while i < n and lines[i].strip().startswith("|"):
                         i += 1
+                continue
+            # Пропускаем раздел «Источники...» целиком до следующего заголовка H2
+            if lvl == 2 and heading_text.lower().startswith("источник"):
+                i += 1
+                while i < n and not re.match(r"^##\s+", lines[i].strip()):
+                    i += 1
                 continue
             out.append(f"<h{lvl}>{render_inline(heading_text, event_id)}</h{lvl}>")
             i += 1

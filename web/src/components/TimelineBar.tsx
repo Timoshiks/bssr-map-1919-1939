@@ -18,14 +18,14 @@ import {
   nextKeyDate,
   prevKeyDate,
   selectedDayIndex,
-  selectedPanel,
   selectedYear,
   selectYear,
   setAllCategories,
+  showModernBelarus,
   timelineMode,
+  toggleModernBelarus,
   yearSummaries,
 } from '../state/store';
-import { isStoryPlaying, stopStory, STORY_MILESTONES, storyStepIndex } from '../state/story';
 import { ALL_CATEGORY_IDS } from '../state/types';
 import {
   buildMinorTicks,
@@ -48,7 +48,6 @@ import {
 } from '../state/vernier';
 import { EmptyState } from './EmptyState';
 
-const STORY_STEP_MS = 2600;
 const WHEEL_STEP_THRESHOLD = 36;
 const DRAG_CLICK_THRESHOLD_PX = 5;
 
@@ -204,50 +203,7 @@ export function TimelineBar() {
     nextVerticalScrollPx,
     28,
   );
-  const playing = isStoryPlaying.value;
-  const currentStoryStep = storyStepIndex.value;
-  const activeMilestone = playing ? (STORY_MILESTONES[currentStoryStep] ?? null) : null;
-
-  useEffect(() => {
-    if (!playing) return;
-    const ms = STORY_MILESTONES[currentStoryStep];
-    if (ms) {
-      timelineMode.value = 'years';
-      selectedDayIndex.value = ms.dayIndex;
-    }
-    const timer = setTimeout(() => {
-      if (currentStoryStep + 1 < STORY_MILESTONES.length) {
-        storyStepIndex.value = currentStoryStep + 1;
-      } else {
-        isStoryPlaying.value = false;
-      }
-    }, STORY_STEP_MS);
-    return () => clearTimeout(timer);
-  }, [playing, currentStoryStep]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent): void => {
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
-      ) {
-        return;
-      }
-      if (e.code === 'Space' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        e.preventDefault();
-        if (isStoryPlaying.value) {
-          stopStory();
-        } else {
-          selectedPanel.value = null;
-          storyStepIndex.value = 0;
-          isStoryPlaying.value = true;
-        }
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  const modernVisible = showModernBelarus.value;
 
   useEffect(() => {
     if (isDesktopSidebar) {
@@ -290,31 +246,18 @@ export function TimelineBar() {
     setIsDragging(false);
   }, [mode, isDesktopSidebar]);
 
-  const toggleStoryPlay = (): void => {
-    if (isStoryPlaying.value) {
-      stopStory();
-      return;
-    }
-    selectedPanel.value = null;
-    storyStepIndex.value = 0;
-    isStoryPlaying.value = true;
-  };
-
   const selectYearPoint = (pt: YearPoint): void => {
-    stopStory();
     selectedDayIndex.value = pt.dayIndex;
   };
 
   const handleStepKeyDate = (targetDay: number | null): void => {
     if (targetDay === null) return;
-    stopStory();
     selectedDayIndex.value = targetDay;
   };
 
   const handleNativeDateChange = (e: Event): void => {
     const parsed = isoToDayIndex((e.currentTarget as HTMLInputElement).value);
     if (parsed !== null) {
-      stopStory();
       selectedDayIndex.value = parsed;
     }
   };
@@ -335,7 +278,6 @@ export function TimelineBar() {
   };
 
   const stepVernierBy = (delta: number): void => {
-    stopStory();
     if (mode === 'years') {
       const next = clamp(year + delta, MIN_YEAR, MAX_YEAR);
       if (next !== year) {
@@ -360,7 +302,6 @@ export function TimelineBar() {
       stepVernierBy(1);
     } else if (e.key === 'Home') {
       e.preventDefault();
-      stopStory();
       if (mode === 'years') {
         selectYear(MIN_YEAR);
       } else if (yearPoints[0]) {
@@ -368,7 +309,6 @@ export function TimelineBar() {
       }
     } else if (e.key === 'End') {
       e.preventDefault();
-      stopStory();
       if (mode === 'years') {
         selectYear(MAX_YEAR);
       } else {
@@ -382,7 +322,6 @@ export function TimelineBar() {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     if (mode === 'year_events' && yearPoints.length <= 1) return;
 
-    stopStory();
     dragRef.current = {
       pointerId: e.pointerId,
       startCoord: isDesktopSidebar ? e.clientY : e.clientX,
@@ -505,46 +444,6 @@ export function TimelineBar() {
 
   return (
     <>
-      {activeMilestone && (
-        <div
-          key={activeMilestone.iso}
-          class="story-caption"
-          role="status"
-          aria-live="polite"
-          aria-label="Воспроизведение истории границ"
-        >
-          <div class="story-caption-head">
-            <span class="story-caption-step tabular">
-              {currentStoryStep + 1} / {STORY_MILESTONES.length}
-            </span>
-            <strong class="story-caption-title">{activeMilestone.title}</strong>
-            <button
-              type="button"
-              class="icon-btn-sm"
-              aria-label="Остановить показ истории"
-              onClick={stopStory}
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <p class="story-caption-sub">{activeMilestone.subtitle}</p>
-          <div class="story-progress-track" aria-hidden="true">
-            <div class="story-progress-fill" />
-          </div>
-        </div>
-      )}
-
       {isDesktopSidebar ? (
         <aside class="timeline-sidebar" aria-label="Временная лента 1918–1939">
           {/* Protruding green notched ribbon mode tabs (exact assets from site.zip Group 64–68) */}
@@ -781,7 +680,6 @@ export function TimelineBar() {
                                 setHoveredYear((cur) => (cur?.year === item.year ? null : cur))
                               }
                               onClick={() => {
-                                stopStory();
                                 selectYear(item.year);
                               }}
                             >
@@ -822,34 +720,31 @@ export function TimelineBar() {
             <div class="date-row">
               <button
                 type="button"
-                class={`story-play-btn ${playing ? 'is-playing' : ''}`}
-                onClick={toggleStoryPlay}
-                aria-pressed={playing}
-                aria-label={playing ? 'Пауза показа истории' : 'Проиграть историю границ 1918–1939'}
-                title={playing ? 'Пауза (Пробел)' : 'Проиграть историю (Пробел)'}
+                class={`story-play-btn ${modernVisible ? 'is-playing' : ''}`}
+                onClick={toggleModernBelarus}
+                aria-pressed={modernVisible}
+                aria-label={
+                  modernVisible
+                    ? 'Скрыть границы современной Беларуси'
+                    : 'Наложить границы современной Беларуси'
+                }
+                title="Границы современной Беларуси"
               >
-                {playing ? (
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <rect x="6" y="5" width="4" height="14" rx="1" />
-                    <rect x="14" y="5" width="4" height="14" rx="1" />
-                  </svg>
-                ) : (
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z" />
-                  </svg>
-                )}
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6" />
+                  <line x1="9" y1="3" x2="9" y2="18" />
+                  <line x1="15" y1="6" x2="15" y2="21" />
+                </svg>
               </button>
 
               <button
@@ -996,7 +891,6 @@ export function TimelineBar() {
                         style={{ left: `${leftPx}px` }}
                         aria-label={`${item.year} год: событий ${item.eventCount}${hasBorders ? ', смена границ' : ''}`}
                         onClick={() => {
-                          stopStory();
                           selectYear(item.year);
                         }}
                       >

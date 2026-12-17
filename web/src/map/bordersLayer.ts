@@ -15,11 +15,18 @@ const BORDERS_CASING_ID = 'bssr-casing';
 const BORDERS_LINE_SOLID_ID = 'bssr-outline-solid';
 const BORDERS_LINE_DASHED_ID = 'bssr-outline-dashed';
 
+const MODERN_BELARUS_SOURCE_ID = 'modern-belarus-border';
+const MODERN_BELARUS_FILL_ID = 'modern-belarus-fill';
+const MODERN_BELARUS_CASING_ID = 'modern-belarus-casing';
+const MODERN_BELARUS_LINE_ID = 'modern-belarus-line';
+const MODERN_BELARUS_ARCS = [0, 1, 2, 12, 4, 5, 6, 7];
+
 const FLAG_RASTER_OPACITY = 0.72;
 const NO_MATCH_FILTER: ['==', ['get', string], string] = ['==', ['get', 'geometry_id'], '__none__'];
 
 export interface BordersLayerController {
   setActiveStage: (stage: RuntimeBorderStage | null, dayIndex: number) => void;
+  setModernBelarusVisible: (visible: boolean) => void;
 }
 
 export function addBordersLayers(
@@ -158,10 +165,79 @@ export function addBordersLayers(
     },
   });
 
+  // Modern Republic of Belarus border overlay (reuses existing OSM/geoBoundaries arcs in borders.topo.json)
+  const modernGeo = feature(topology, {
+    type: 'Polygon',
+    arcs: [MODERN_BELARUS_ARCS],
+  } as Parameters<typeof feature>[1]);
+
+  map.addSource(MODERN_BELARUS_SOURCE_ID, {
+    type: 'geojson',
+    data: modernGeo,
+  });
+
+  map.addLayer({
+    id: MODERN_BELARUS_FILL_ID,
+    type: 'fill',
+    source: MODERN_BELARUS_SOURCE_ID,
+    layout: {
+      visibility: 'none',
+    },
+    paint: {
+      'fill-color': '#007C30',
+      'fill-opacity': 0.12,
+    },
+  });
+
+  map.addLayer({
+    id: MODERN_BELARUS_CASING_ID,
+    type: 'line',
+    source: MODERN_BELARUS_SOURCE_ID,
+    layout: {
+      visibility: 'none',
+      'line-join': 'round',
+      'line-cap': 'round',
+    },
+    paint: {
+      'line-color': '#FFFFFF',
+      'line-width': 4.6,
+      'line-opacity': 0.9,
+    },
+  });
+
+  map.addLayer({
+    id: MODERN_BELARUS_LINE_ID,
+    type: 'line',
+    source: MODERN_BELARUS_SOURCE_ID,
+    layout: {
+      visibility: 'none',
+      'line-join': 'round',
+      'line-cap': 'round',
+    },
+    paint: {
+      'line-color': '#007C30',
+      'line-width': 2.5,
+      'line-opacity': 0.98,
+      'line-dasharray': [5, 3],
+    },
+  });
+
   let lastKey = '__uninitialized__';
   let loadedFlagId: FlagId | null = defaultFlag?.id ?? null;
 
   return {
+    setModernBelarusVisible(visible: boolean): void {
+      const vis = visible ? 'visible' : 'none';
+      for (const layerId of [
+        MODERN_BELARUS_FILL_ID,
+        MODERN_BELARUS_CASING_ID,
+        MODERN_BELARUS_LINE_ID,
+      ]) {
+        if (map.getLayer(layerId)) {
+          map.setLayoutProperty(layerId, 'visibility', vis);
+        }
+      }
+    },
     setActiveStage(stage: RuntimeBorderStage | null, dayIndex: number): void {
       const geoId = stage?.geometry_id ?? null;
       const lineStyle = stage?.line_style ?? 'solid';

@@ -16,7 +16,7 @@
 | **На территории современной РБ** | нет (исторический центр эпохи) |
 
 ![Торжества по случаю включения Виленского края в состав Польши, 1922 год](images/01.png)
-*Торжественная церемония в Вильно по случаю присоединения Виленского края к Польше в 1922 году.* — Файл: `File:Celebration of incorporation of Vilnius Region to Poland 1922.PNG`, лицензия `Public domain`, автор/источник: Anonymous Unknown author, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Celebration_of_incorporation_of_Vilnius_Region_to_Poland_1922.PNG)
+*Торжественная церемония в Вильно по случаю присоединения Виленского края к Польше в 1922 году.*
 
 ## Исторический контекст и предпосылки
 
@@ -57,13 +57,7 @@
 ## Фотогалерея
 
 ![Почтовые марки Срединной Литвы выпуска 1920 года](images/02.jpg)
-*Почтовые марки Срединной Литвы 1920 года.* — Файл: `File:Centrallithuania1920stamps.jpg`, лицензия `Public domain`, автор/источник: Kiejstut9, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Centrallithuania1920stamps.jpg)
+*Почтовые марки Срединной Литвы 1920 года.*
 
 ![Люциан Желиговский перед Кафедральным собором в Вильно, 1920 год](images/03.jpg)
-*Генерал Люциан Желиговский у Кафедрального собора в Вильно после занятия города в октябре 1920 года.* — Файл: `File:Lucjan Żeligowski in front of the Vilnius Cathedral following the military annexation of Vilnius from the Lithuanians, 1920.jpg`, лицензия `Public domain`, автор/источник: автор не указан (Wikimedia Commons), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lucjan_%C5%BBeligowski_in_front_of_the_Vilnius_Cathedral_following_the_military_annexation_of_Vilnius_from_the_Lithuanians,_1920.jpg)
-
-## Источники и атрибуция
-
-- Базовая энциклопедическая статья: [Срединная Литва (Википедия)](https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B5%D0%B4%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%9B%D0%B8%D1%82%D0%B2%D0%B0)
-- Территориальный и историко-географический справочник: [Хроника изменения границ Беларуси (1919–1939)](../../docs/borders_1919_1939.md)
-- Примечание о лицензировании: текстовые материалы основаны на открытых энциклопедических источниках (`CC BY-SA 4.0`), архивные иллюстрации находятся в общественном достоянии (`Public domain`).
+*Генерал Люциан Желиговский у Кафедрального собора в Вильно после занятия города в октябре 1920 года.*

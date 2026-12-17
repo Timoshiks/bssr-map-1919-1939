@@ -15,6 +15,7 @@ import {
   pickMainEventForYear,
   selectedDayIndex,
   selectedPanel,
+  showModernBelarus,
   timelineMode,
   visibleEvents,
 } from '../state/store';
@@ -152,6 +153,9 @@ export function MapCanvas({ topology }: MapCanvasProps) {
         const stopBordersEffect = effect(() => {
           bordersCtrl.setActiveStage(activeBorderStage.value, selectedDayIndex.value);
         });
+        const stopModernEffect = effect(() => {
+          bordersCtrl.setModernBelarusVisible(showModernBelarus.value);
+        });
         const stopEventsEffect = effect(() => {
           eventsCtrl.update(visibleEvents.value, mainEventIds.value);
         });
@@ -212,6 +216,7 @@ export function MapCanvas({ topology }: MapCanvasProps) {
 
         cleanupFns.push(
           stopBordersEffect,
+          stopModernEffect,
           stopEventsEffect,
           stopResizeEffect,
           () => eventsCtrl.destroy(),

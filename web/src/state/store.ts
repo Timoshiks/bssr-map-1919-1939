@@ -288,6 +288,7 @@ function readInitialTheme(): AppTheme {
 export const selectedDayIndex = signal<number>(DEFAULT_DAY_INDEX);
 export const timelineMode = signal<TimelineMode>('years');
 export const mobilePreview = signal<boolean>(false);
+export const showModernBelarus = signal<boolean>(false);
 export const appTheme = signal<AppTheme>(readInitialTheme());
 export const activeCategories = signal<Set<CategoryId>>(createDefaultCategories());
 export const selectedPanel = signal<ActivePanel>(null);
@@ -377,6 +378,10 @@ export function selectYear(year: number): void {
 
 export function toggleMobilePreview(): void {
   mobilePreview.value = !mobilePreview.value;
+}
+
+export function toggleModernBelarus(): void {
+  showModernBelarus.value = !showModernBelarus.value;
 }
 
 export function setAppTheme(next: AppTheme): void {

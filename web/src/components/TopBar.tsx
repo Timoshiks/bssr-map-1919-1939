@@ -10,12 +10,13 @@ import {
   selectedPanel,
   setAllCategories,
   setAppTheme,
+  showModernBelarus,
   toggleCategory,
   toggleMobilePreview,
+  toggleModernBelarus,
 } from '../state/store';
 import { ALL_CATEGORY_IDS, CATEGORY_META } from '../state/types';
 import type { CategoryId } from '../state/types';
-import { isStoryPlaying, stopStory, storyStepIndex } from '../state/story';
 import { buildShareUrl } from '../state/urlSync';
 import { CategoryIcon } from './CategoryBadge';
 
@@ -92,17 +93,7 @@ export function TopBar() {
   const totalCats = ALL_CATEGORY_IDS.length;
   const currentTheme = appTheme.value;
   const isMobilePreview = mobilePreview.value;
-  const playing = isStoryPlaying.value;
-
-  const toggleStoryPlay = (): void => {
-    if (isStoryPlaying.value) {
-      stopStory();
-      return;
-    }
-    selectedPanel.value = null;
-    storyStepIndex.value = 0;
-    isStoryPlaying.value = true;
-  };
+  const modernVisible = showModernBelarus.value;
 
   const categoryCounts = new Map<CategoryId, number>();
   for (const id of ALL_CATEGORY_IDS) {
@@ -155,23 +146,32 @@ export function TopBar() {
       <div class="top-bar-actions desktop-toolbar">
         <button
           type="button"
-          class={`ui-btn ${playing ? 'is-active' : ''}`}
-          aria-pressed={playing}
-          aria-label={playing ? 'Пауза показа истории' : 'Проиграть историю границ 1918–1939'}
-          title={playing ? 'Пауза (Пробел)' : 'Проиграть историю (Пробел)'}
-          onClick={toggleStoryPlay}
+          class={`ui-btn ${modernVisible ? 'is-active' : ''}`}
+          aria-pressed={modernVisible}
+          aria-label={
+            modernVisible
+              ? 'Скрыть границы современной Беларуси'
+              : 'Наложить границы современной Беларуси'
+          }
+          title="Наложить контур современной Беларуси поверх исторической карты"
+          onClick={toggleModernBelarus}
         >
-          {playing ? (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="5" width="4" height="14" rx="1" />
-              <rect x="14" y="5" width="4" height="14" rx="1" />
-            </svg>
-          ) : (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z" />
-            </svg>
-          )}
-          <span>{playing ? 'Пауза' : 'История'}</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6" />
+            <line x1="9" y1="3" x2="9" y2="18" />
+            <line x1="15" y1="6" x2="15" y2="21" />
+          </svg>
+          <span>Современная РБ</span>
         </button>
 
         <button
