@@ -27,7 +27,13 @@ import {
   selectedPanel,
 } from './state/store';
 import type { BordersTopology, EventsJsonPayload } from './state/types';
-import { parseInitialUrl, scheduleUrlReplace } from './state/urlSync';
+import {
+  isArticleHistoryState,
+  isSheetHistoryState,
+  parseInitialUrl,
+  pushSheetHistoryEntry,
+  scheduleUrlReplace,
+} from './state/urlSync';
 
 export function App() {
   const [topology, setTopology] = useState<BordersTopology | null>(null);
@@ -112,6 +118,33 @@ export function App() {
   const isMobilePreview = mobilePreview.value;
   const theme = appTheme.value;
   const hasOpenSheet = panel !== null;
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isMobileViewport = window.innerWidth < 768 || isMobilePreview;
+    if (!isMobileViewport) return;
+
+    if (hasOpenSheet) {
+      pushSheetHistoryEntry();
+    } else if (isSheetHistoryState(window.history.state)) {
+      window.history.back();
+    }
+  }, [hasOpenSheet, isMobilePreview]);
+
+  useEffect(() => {
+    const onPopState = (): void => {
+      if (selectedPanel.value === null) return;
+      if (
+        isSheetHistoryState(window.history.state) ||
+        isArticleHistoryState(window.history.state)
+      ) {
+        return;
+      }
+      selectedPanel.value = null;
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   return (
     <div class={`viewport-frame ${isMobilePreview ? 'is-mobile-preview' : ''}`} data-theme={theme}>

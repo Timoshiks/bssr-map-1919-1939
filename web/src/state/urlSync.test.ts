@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_DAY_INDEX, isoToDayIndex } from './dateIndex';
 import { createDefaultCategories, DEFAULT_CAMERA } from './store';
-import { buildShareUrl, parseInitialUrl } from './urlSync';
+import {
+  buildShareUrl,
+  isArticleHistoryState,
+  isSheetHistoryState,
+  parseInitialUrl,
+} from './urlSync';
 
 describe('urlSync (AC-26..29)', () => {
   it('returns default 1919-01-01 state when URL has no params (AC-26)', () => {
@@ -52,5 +57,15 @@ describe('urlSync (AC-26..29)', () => {
     expect(url).toBe(
       'https://map.example/?d=1939-09-17&lat=53.9000&lng=27.5600&z=6.2&ev=EV-1939-05&cat=culture',
     );
+  });
+
+  it('recognizes sheet and article history state markers', () => {
+    expect(isSheetHistoryState({ bssrSheet: true })).toBe(true);
+    expect(isSheetHistoryState({ bssrArticle: 'EV-1919-01' })).toBe(false);
+    expect(isSheetHistoryState(null)).toBe(false);
+
+    expect(isArticleHistoryState({ bssrArticle: 'EV-1919-01' })).toBe(true);
+    expect(isArticleHistoryState({ bssrSheet: true })).toBe(false);
+    expect(isArticleHistoryState(undefined)).toBe(false);
   });
 });

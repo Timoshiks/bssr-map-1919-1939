@@ -101,6 +101,37 @@ export function buildShareUrl(
 
 let replaceTimer: ReturnType<typeof setTimeout> | null = null;
 
+export function isSheetHistoryState(state: unknown): boolean {
+  return (
+    typeof state === 'object' &&
+    state !== null &&
+    (state as Record<string, unknown>).bssrSheet === true
+  );
+}
+
+export function isArticleHistoryState(state: unknown): boolean {
+  return (
+    typeof state === 'object' &&
+    state !== null &&
+    typeof (state as Record<string, unknown>).bssrArticle === 'string'
+  );
+}
+
+/**
+ * Pushes a same-URL history entry when opening the mobile bottom sheet so mobile Back
+ * button / edge-swipe closes the sheet instead of leaving the site.
+ */
+export function pushSheetHistoryEntry(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (isSheetHistoryState(window.history.state)) return true;
+  try {
+    window.history.pushState({ bssrSheet: true }, '', window.location.href);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Pushes a same-URL history entry when opening the full article reader so browser Back
  * (desktop button / mobile edge-swipe) closes the article instead of leaving the site.
