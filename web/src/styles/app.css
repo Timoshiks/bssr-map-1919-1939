@@ -38,11 +38,22 @@
 }
 
 @font-face {
-  font-family: 'ISOCPEUR';
+  font-family: 'Advent Pro';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
-  src: url('/fonts/isocpeur.ttf') format('truetype');
+  src: url('/fonts/advent-pro-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Advent Pro';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/advent-pro-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -86,7 +97,7 @@
 :root {
   --font-display: 'Unbounded', sans-serif;
   --font-text: 'Golos Text', sans-serif;
-  --font-ribbon: 'ISOCPEUR', 'Golos Text', sans-serif;
+  --font-ribbon: 'Advent Pro', 'Golos Text', sans-serif;
   --radius-sheet: 20px 20px 0 0;
   --radius-card: 14px;
   --radius-control: 10px;
@@ -94,7 +105,7 @@
   --radius-fab: 21px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --timeline-height: 172px;
-  --sidebar-width: clamp(220px, 17vw, 286px);
+  --sidebar-width: clamp(206px, 16vw, 256px);
 }
 
 :root,
@@ -1788,27 +1799,54 @@ input:focus-visible,
   padding: 4px 12px;
 }
 
-/* Modal Editorial Article Reader (ref 04 — 660px column + Unbounded headings) */
+/* Modal Editorial Article Reader (Frame 7 desktop + Android Compact - 1 mobile, keeping user fonts & 660px column) */
 .reader-overlay {
   position: fixed;
   inset: 0;
   z-index: 30;
-  background: var(--surface-1);
+  overflow-y: auto;
+  background: #1a120d url('/images/article-bg.webp') center / cover no-repeat fixed;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  padding: 36px 0;
   animation: readerReveal 240ms var(--ease-out) both;
 }
 
-.reader-topbar {
+.reader-sheet {
+  width: 100%;
+  min-height: calc(100% - 72px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.reader-header {
   flex: 0 0 auto;
-  height: 56px;
+  background: rgba(164, 9, 9, 0.9);
+  color: #ffffff;
+  border-radius: 15px 15px 0 0;
+  padding: 14px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reader-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 16px;
-  border-bottom: none;
-  background: var(--surface-1);
+}
+
+.reader-header-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  color: #ffffff;
 }
 
 .reader-back-btn {
@@ -1818,10 +1856,10 @@ input:focus-visible,
   width: 38px;
   height: 38px;
   padding: 0;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 9999px;
-  background: var(--surface-2);
-  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
   cursor: pointer;
   flex: 0 0 auto;
   transition:
@@ -1830,7 +1868,7 @@ input:focus-visible,
 }
 
 .reader-back-btn:hover {
-  background: var(--surface-3);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .reader-back-btn:active {
@@ -1849,14 +1887,88 @@ input:focus-visible,
 .reader-topbar-date {
   font-size: 13px;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: rgba(255, 255, 255, 0.9);
   white-space: nowrap;
+}
+
+.reader-header .cat-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.reader-header .cat-badge-icon {
+  color: #ffffff;
 }
 
 .reader-body {
   flex: 1 1 auto;
-  overflow-y: auto;
-  padding: 28px 20px 56px;
+  background: var(--surface-1);
+  padding: 24px 18px 44px;
+}
+
+.reader-mobile-footer {
+  flex: 0 0 28px;
+  background: rgba(164, 9, 9, 0.9);
+  border-radius: 0 0 15px 15px;
+}
+
+.article-prose > h1:first-child {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .reader-overlay {
+    padding: 0 24px;
+  }
+
+  .reader-sheet {
+    width: min(756px, 100%);
+    min-height: 100vh;
+  }
+
+  .reader-header {
+    padding: 18px 48px 26px;
+    border-radius: 15px 15px 0 0;
+    gap: 14px;
+  }
+
+  .reader-header-title {
+    font-size: 26px;
+  }
+
+  .reader-body {
+    padding: 32px 48px 64px;
+  }
+
+  .reader-mobile-footer {
+    display: none;
+  }
+
+  .app-shell.is-mobile-preview .reader-overlay {
+    padding: 36px 0;
+  }
+
+  .app-shell.is-mobile-preview .reader-sheet {
+    width: 100%;
+    min-height: calc(100% - 72px);
+  }
+
+  .app-shell.is-mobile-preview .reader-header {
+    padding: 14px 18px 20px;
+  }
+
+  .app-shell.is-mobile-preview .reader-header-title {
+    font-size: 20px;
+  }
+
+  .app-shell.is-mobile-preview .reader-body {
+    padding: 24px 18px 44px;
+  }
+
+  .app-shell.is-mobile-preview .reader-mobile-footer {
+    display: block;
+  }
 }
 
 .reader-skeleton,
@@ -2298,7 +2410,7 @@ input:focus-visible,
 /* Left column inside sidebar: white bordered upright-stacked vertical date box */
 .sidebar-date-col {
   position: relative;
-  flex: 0 0 clamp(42px, 3.8vw, 56px);
+  flex: 0 0 clamp(38px, 3.4vw, 48px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2329,12 +2441,11 @@ input:focus-visible,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(10px, 2.1vh, 24px);
+  gap: clamp(10px, 2.2vh, 24px);
   font-family: var(--font-ribbon);
-  font-size: clamp(28px, 4.7vh, 52px);
-  font-weight: 400;
-  font-synthesis: none;
-  line-height: 0.88;
+  font-size: clamp(26px, 3.7vh, 42px);
+  font-weight: 500;
+  line-height: 0.94;
   color: var(--ink-primary);
 }
 
@@ -2343,19 +2454,19 @@ input:focus-visible,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(1px, 0.2vh, 2px);
+  gap: clamp(1px, 0.25vh, 3px);
 }
 
 .vdate-slot-day {
-  height: clamp(56px, 9.2vh, 102px);
+  height: clamp(50px, 8.2vh, 92px);
 }
 
 .vdate-slot-month {
-  height: clamp(210px, 34vh, 370px);
+  height: clamp(195px, 31.5vh, 345px);
 }
 
 .vdate-slot-year {
-  height: clamp(106px, 17.5vh, 192px);
+  height: clamp(98px, 16vh, 176px);
 }
 
 .vdate-char {
@@ -2500,7 +2611,7 @@ input:focus-visible,
 
 .v-vernier-label {
   font-family: var(--font-ribbon);
-  font-size: clamp(25px, 4.1vh, 46px);
+  font-size: clamp(22px, 3vh, 34px);
   font-weight: 400;
   font-synthesis: none;
   line-height: 1;

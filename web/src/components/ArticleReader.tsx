@@ -130,57 +130,71 @@ export function ArticleReader({ event }: ArticleReaderProps) {
       aria-label={`Полная статья: ${event.title}`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          closeReader();
+        }
+      }}
     >
-      <div class="reader-topbar">
-        <button
-          type="button"
-          class="reader-back-btn"
-          aria-label="Вернуться к карте"
-          onClick={closeReader}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-        <div class="reader-topbar-meta">
-          <span class="reader-topbar-date">{formatRuLong(event.startDayIndex)}</span>
-          <CategoryBadge category={event.category} compact />
-        </div>
-      </div>
+      <div class="reader-sheet">
+        <header class="reader-header">
+          <div class="reader-topbar">
+            <button
+              type="button"
+              class="reader-back-btn"
+              aria-label="Вернуться к карте"
+              onClick={closeReader}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <div class="reader-topbar-meta">
+              <span class="reader-topbar-date">{formatRuLong(event.startDayIndex)}</span>
+              <CategoryBadge category={event.category} compact />
+            </div>
+          </div>
+          <h1 class="reader-header-title">{event.title}</h1>
+        </header>
 
-      <article class="reader-body">
-        {html === null && error === null && (
-          <div class="reader-skeleton" role="status" aria-label="Загрузка статьи">
-            <div class="reader-skel-title" />
-            <div class="reader-skel-line" />
-            <div class="reader-skel-line" />
-            <div class="reader-skel-line is-short" />
-          </div>
-        )}
-        {error !== null && (
-          <div class="reader-empty-wrap">
-            <EmptyState
-              icon="alert"
-              title={error}
-              description="Проверьте подключение и запросите материал повторно"
-              actionLabel="Повторить загрузку"
-              onAction={() => setRetryNonce((n) => n + 1)}
-            />
-          </div>
-        )}
-        {/* html comes exclusively from build-time escaped & sanitized scripts/export_web_data.py */}
-        {html !== null && <div class="article-prose" dangerouslySetInnerHTML={{ __html: html }} />}
-      </article>
+        <article class="reader-body">
+          {html === null && error === null && (
+            <div class="reader-skeleton" role="status" aria-label="Загрузка статьи">
+              <div class="reader-skel-title" />
+              <div class="reader-skel-line" />
+              <div class="reader-skel-line" />
+              <div class="reader-skel-line is-short" />
+            </div>
+          )}
+          {error !== null && (
+            <div class="reader-empty-wrap">
+              <EmptyState
+                icon="alert"
+                title={error}
+                description="Проверьте подключение и запросите материал повторно"
+                actionLabel="Повторить загрузку"
+                onAction={() => setRetryNonce((n) => n + 1)}
+              />
+            </div>
+          )}
+          {/* html comes exclusively from build-time escaped & sanitized scripts/export_web_data.py */}
+          {html !== null && (
+            <div class="article-prose" dangerouslySetInnerHTML={{ __html: html }} />
+          )}
+        </article>
+
+        <div class="reader-mobile-footer" aria-hidden="true" />
+      </div>
     </div>
   );
 }
