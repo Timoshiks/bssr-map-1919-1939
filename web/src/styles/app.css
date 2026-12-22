@@ -1799,54 +1799,47 @@ input:focus-visible,
   padding: 4px 12px;
 }
 
-/* Modal Editorial Article Reader (Frame 7 desktop + Android Compact - 1 mobile, keeping user fonts & 660px column) */
+/* Modal Editorial Article Reader:
+   - Mobile (<768px & .is-mobile-preview): original minimalist full-screen reader
+   - Desktop (>=768px): Frame 7 design (background photo + red #a40909 header + 660px prose column) */
 .reader-overlay {
   position: fixed;
   inset: 0;
   z-index: 30;
   overflow-y: auto;
-  background: #1a120d url('/images/article-bg.webp') center / cover no-repeat fixed;
+  background: var(--surface-1);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 36px 0;
   animation: readerReveal 240ms var(--ease-out) both;
 }
 
 .reader-sheet {
   width: 100%;
-  min-height: calc(100% - 72px);
+  min-height: 100%;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
 .reader-header {
   flex: 0 0 auto;
-  background: rgba(164, 9, 9, 0.9);
-  color: #ffffff;
-  border-radius: 15px 15px 0 0;
-  padding: 14px 18px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  background: var(--surface-1);
+  color: var(--ink-primary);
+  padding: 0;
 }
 
 .reader-topbar {
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-1);
 }
 
 .reader-header-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.24;
-  color: #ffffff;
+  display: none;
 }
 
 .reader-back-btn {
@@ -1856,10 +1849,10 @@ input:focus-visible,
   width: 38px;
   height: 38px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid var(--border-subtle);
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background: var(--surface-2);
+  color: var(--ink-primary);
   cursor: pointer;
   flex: 0 0 auto;
   transition:
@@ -1868,7 +1861,7 @@ input:focus-visible,
 }
 
 .reader-back-btn:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: var(--surface-3);
 }
 
 .reader-back-btn:active {
@@ -1887,87 +1880,91 @@ input:focus-visible,
 .reader-topbar-date {
   font-size: 13px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--ink-secondary);
   white-space: nowrap;
-}
-
-.reader-header .cat-badge {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-}
-
-.reader-header .cat-badge-icon {
-  color: #ffffff;
 }
 
 .reader-body {
   flex: 1 1 auto;
   background: var(--surface-1);
-  padding: 24px 18px 44px;
+  padding: 28px 20px 56px;
 }
 
 .reader-mobile-footer {
-  flex: 0 0 28px;
-  background: rgba(164, 9, 9, 0.9);
-  border-radius: 0 0 15px 15px;
-}
-
-.article-prose > h1:first-child {
   display: none;
 }
 
 @media (min-width: 768px) {
-  .reader-overlay {
+  .app-shell:not(.is-mobile-preview) .reader-overlay {
+    background: #1a120d url('/images/article-bg.webp') center / cover no-repeat fixed;
+    align-items: center;
     padding: 0 24px;
   }
 
-  .reader-sheet {
+  .app-shell:not(.is-mobile-preview) .reader-sheet {
     width: min(756px, 100%);
     min-height: 100vh;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   }
 
-  .reader-header {
-    padding: 18px 48px 26px;
+  .app-shell:not(.is-mobile-preview) .reader-header {
+    background: rgba(164, 9, 9, 0.9);
+    color: #ffffff;
     border-radius: 15px 15px 0 0;
+    padding: 18px 48px 26px;
+    display: flex;
+    flex-direction: column;
     gap: 14px;
   }
 
-  .reader-header-title {
-    font-size: 26px;
+  .app-shell:not(.is-mobile-preview) .reader-topbar {
+    height: auto;
+    padding: 0;
+    border-bottom: none;
+    background: transparent;
   }
 
-  .reader-body {
+  .app-shell:not(.is-mobile-preview) .reader-header-title {
+    display: block;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+    color: #ffffff;
+  }
+
+  .app-shell:not(.is-mobile-preview) .reader-back-btn {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+
+  .app-shell:not(.is-mobile-preview) .reader-back-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .app-shell:not(.is-mobile-preview) .reader-topbar-date {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .app-shell:not(.is-mobile-preview) .reader-header .cat-badge {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+  }
+
+  .app-shell:not(.is-mobile-preview) .reader-header .cat-badge-icon {
+    color: #ffffff;
+  }
+
+  .app-shell:not(.is-mobile-preview) .reader-body {
     padding: 32px 48px 64px;
   }
 
-  .reader-mobile-footer {
+  .app-shell:not(.is-mobile-preview) .article-prose > h1:first-child {
     display: none;
-  }
-
-  .app-shell.is-mobile-preview .reader-overlay {
-    padding: 36px 0;
-  }
-
-  .app-shell.is-mobile-preview .reader-sheet {
-    width: 100%;
-    min-height: calc(100% - 72px);
-  }
-
-  .app-shell.is-mobile-preview .reader-header {
-    padding: 14px 18px 20px;
-  }
-
-  .app-shell.is-mobile-preview .reader-header-title {
-    font-size: 20px;
-  }
-
-  .app-shell.is-mobile-preview .reader-body {
-    padding: 24px 18px 44px;
-  }
-
-  .app-shell.is-mobile-preview .reader-mobile-footer {
-    display: block;
   }
 }
 
